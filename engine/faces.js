@@ -1,13 +1,13 @@
 // Distinct, named facial identities: features remain the same in every outfit and pose.
 // Ordinary stories without explicit profiles use a stable name-based identity.
 const FACE_PROFILES={
- angular:{headX:.98,headY:1.06,spacing:22,eyeY:-4,eyeW:1.02,eyeH:.77,tilt:.02,brow:3.7,browArch:0,browW:11,nose:'bridge',mouthW:1.0,lip:0},
- gentle:{headX:.94,headY:1.02,spacing:23,eyeY:-3,eyeW:1.12,eyeH:1.12,tilt:-.10,brow:2.0,browArch:-5,browW:10,nose:'button',mouthW:1.07,lip:1},
- roundish:{headX:1.08,headY:.91,spacing:24,eyeY:-6,eyeW:.94,eyeH:1.18,tilt:.05,brow:2.6,browArch:-4,browW:9,nose:'small',mouthW:.82,lip:1},
- broad:{headX:1.15,headY:.96,spacing:25,eyeY:-7,eyeW:1.15,eyeH:.82,tilt:.12,brow:4.5,browArch:-1,browW:12,nose:'wide',mouthW:1.22,lip:0},
- slender:{headX:.91,headY:1.14,spacing:21,eyeY:-9,eyeW:.94,eyeH:.92,tilt:-.03,brow:2.3,browArch:-3,browW:9,nose:'long',mouthW:.94,lip:1},
- cheerful:{headX:1.06,headY:.99,spacing:24,eyeY:-4,eyeW:1.04,eyeH:.94,tilt:-.04,brow:3.0,browArch:-6,browW:10,nose:'round',mouthW:1.2,lip:1},
- classic:{headX:1,headY:.95,spacing:22,eyeY:-3,eyeW:1,eyeH:1,tilt:0,brow:2.8,browArch:-3,browW:9,nose:'small',mouthW:1,lip:0}
+ angular:{headX:.96,headY:.98,spacing:22,eyeY:-5,eyeW:1.07,eyeH:1.03,tilt:0,brow:3.2,browArch:-2,browW:12,nose:'bridge',mouthW:1.05,lip:0},
+ gentle:{headX:.94,headY:.97,spacing:23,eyeY:-5,eyeW:1.02,eyeH:.94,tilt:-.05,brow:2.5,browArch:-4,browW:11,nose:'button',mouthW:1.02,lip:1},
+ roundish:{headX:1.02,headY:.94,spacing:23,eyeY:-5,eyeW:.99,eyeH:1.0,tilt:.015,brow:2.5,browArch:-3,browW:10,nose:'small',mouthW:.95,lip:1},
+ broad:{headX:1.08,headY:.98,spacing:25,eyeY:-6,eyeW:1.04,eyeH:.99,tilt:.025,brow:3.7,browArch:-1,browW:12,nose:'wide',mouthW:1.14,lip:0},
+ slender:{headX:.93,headY:1.04,spacing:22,eyeY:-7,eyeW:.98,eyeH:.98,tilt:-.015,brow:2.6,browArch:-2,browW:10,nose:'long',mouthW:.96,lip:1},
+ cheerful:{headX:1.02,headY:.98,spacing:24,eyeY:-5,eyeW:1.03,eyeH:1.03,tilt:-.02,brow:3.0,browArch:-4,browW:11,nose:'round',mouthW:1.1,lip:1},
+ classic:{headX:.98,headY:.98,spacing:22,eyeY:-5,eyeW:1,eyeH:1,tilt:0,brow:2.8,browArch:-3,browW:10,nose:'small',mouthW:1,lip:0}
 };
 function faceIdentity(q){
  if(FACE_PROFILES[q.faceProfile])return FACE_PROFILES[q.faceProfile];
@@ -21,11 +21,11 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
  const edge='#302522', hairEdge='#2f2425', shade=shadeColor, warm=shade(skin,-.16), identity=faceIdentity(q);
  // Anchor the jaw to the collar. Keep the head broad but not oversized, with a real chin.
  at(0,-193,()=>{
-  c.translate(0,-51);
+  c.translate(0,-47);
   const shapes={
    round:'M-55 -43C-52 -73 50 -78 56 -43C63 -22 62 17 51 37Q35 54 0 57Q-36 56 -51 37C-62 15 -65 -17 -55 -43Z',
-   square:'M-56 -48Q-51 -74 -3 -74Q46 -74 56 -50Q63 -21 59 23Q58 44 38 53Q0 61 -39 53Q-58 45 -59 20Q-64 -14 -56 -48Z',
-   heart:'M-59 -44Q-51 -75 0 -74Q53 -75 59 -44Q62 -19 53 18Q42 42 14 55Q0 63 -14 55Q-44 42 -53 18Q-62 -18 -59 -44Z',
+   square:'M-56 -48Q-51 -73 0 -74Q46 -73 55 -48C61 -31 58 -3 55 19Q52 37 35 49Q16 59 0 59Q-18 59 -35 49Q-52 37 -55 19C-59 -2 -62 -31 -56 -48Z',
+   heart:'M-55 -48Q-48 -74 0 -74Q48 -74 55 -48C62 -25 58 1 50 20Q41 42 21 54Q0 65 -21 54Q-42 42 -50 20C-59 0 -61 -25 -55 -48Z',
    oval:'M-48 -47Q-36 -78 0 -78Q39 -78 49 -45Q59 -14 52 20Q40 57 0 59Q-40 57 -52 20Q-59 -14 -48 -47Z',
    wide:'M-65 -40Q-56 -70 -1 -70Q54 -70 65 -42Q70 -10 60 28Q46 54 0 55Q-45 54 -61 28Q-71 -10 -65 -40Z',
    narrow:'M-43 -46Q-37 -76 0 -76Q38 -76 43 -46Q53 -8 45 30Q31 60 0 62Q-32 59 -45 30Q-54 -8 -43 -46Z',
@@ -44,7 +44,7 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
   // Neck blends into head and shirt; ears are placed behind the face.
   rect(-15,38,30,29,grad(-15,38,15,67,warm,skin),8,edge,3);
   for(let d of [-1,1]){oval(d*56,1,10,14,grad(d*64,-8,d*52,15,warm,skin),edge,3);path('M'+d*59+' -4q'+d*5+' 4 0 10',null,shade(skin,-.32),1.6)}
-  path(shape,grad(-54,-52,53,60,shade(skin,.18),skin,shade(skin,-.20)),edge,4);
+  path(shape,grad(-54,-52,53,60,shade(skin,.18),skin,shade(skin,-.12)),edge,3.2);
   c.save();c.clip(new Path2D(shape));
   // gentle ambient light, subtle paper-like freckles not heavy anime blush lines
   let g=c.createRadialGradient(-28,-24,4,-28,-24,72);g.addColorStop(0,'#fff5df38');g.addColorStop(1,'#fff5df00');rect(-70,-80,140,150,g);
@@ -74,9 +74,9 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
    path(crown,hairFill,hairEdge,4);
    c.save();c.clip(new Path2D(crown));
    // Fine, layered curved strands; rooted in different directions by haircut.
-   for(let i=0;i<39;i++){let x=-66+i*3.4, root=hs==='sidepart'||hs==='swept'?-14:4, direction=x<root?-1:1;
+   for(let i=0;i<21;i++){let x=-65+i*6.4, root=hs==='sidepart'||hs==='swept'?-14:4, direction=x<root?-1:1;
     let endY=-5-20*abs((x-root)/70);if(hs==='buzzcut'||hs==='crop')endY=-27;
-    path('M'+(root+(x-root)*.22)+' '+(-82+abs(x-root)*.16)+'C'+(x+direction*19)+' -73 '+(x+direction*9)+' -38 '+x+' '+endY,null,shade(dark,i%5===0?.20:i%3===0?.12:-.09),i%5===0?1.4:.85);
+    path('M'+(root+(x-root)*.22)+' '+(-82+abs(x-root)*.16)+'C'+(x+direction*19)+' -73 '+(x+direction*9)+' -38 '+x+' '+endY,null,shade(dark,i%5===0?.16:i%3===0?.08:-.05),i%5===0?1.5:.8);
    }
    path('M-48 -53Q-24 -74 8 -66M20 -67Q41 -61 53 -43',null,shade(dark,.26),2.3);
    c.restore();
@@ -90,33 +90,33 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
   if(q.accessory==='headband'){path('M-54 -37Q-2 -83 54 -37',null,'#c58f55',6)}
   // Expressive, modest-sized almond/rounded eye openings; aligned pupils.
   const blink=abs((t+phase+.65)%3.15-1.49)<.075;
-  const gaze=1.5+sin(t*.85+phase)*.65, spacing=identity.spacing;
+  const gaze=.65+sin(t*.85+phase)*.55, spacing=identity.spacing;
   for(let d of [-1,1]){
-   at(3+d*spacing,identity.eyeY,()=>{
-    let w={round:11.5,almond:12.5,soft:11,small:9,large:13,narrow:12,droopy:11,bright:12}[q.eyes]||11.5;
-    let h={round:9.5,almond:7,soft:8,small:7,large:11,narrow:5,droopy:6,bright:10}[q.eyes]||8;
+   at(d*spacing,identity.eyeY,()=>{
+    let w={round:12,almond:13,soft:12,small:10.8,large:13,narrow:12.5,droopy:11.8,bright:12.6}[q.eyes]||12;
+    let h={round:8.5,almond:7.8,soft:8,small:7.0,large:8.8,narrow:6.5,droopy:7.2,bright:8.4}[q.eyes]||8;
     w*=identity.eyeW;h*=identity.eyeH;
-    if(wow){w*=1.10;h*=1.18}if(mature)h*=elder?.74:.90;
+    if(wow){w*=1.06;h*=1.17}if(mature)h*=elder?.74:.90;
     const closed=blink||q.action==='sleep'||mood==='sleepy'||laugh||mood==='relieved'||(crying&&sin(t*5)>.28);
     if(closed)path(sad?'M-'+w+' 0Q0 6 '+w+' 0':'M-'+w+' 1Q0 -10 '+w+' 1',null,edge,2.8);
     else {
       const eye='M-'+w+' 1C-'+(w*.90)+' -'+(h*.75)+' -'+(w*.49)+' -'+h+' 0 -'+h+'C'+(w*.56)+' -'+h+' '+(w*.9)+' -'+(h*.5)+' '+w+' 1Q'+(w*.4)+' '+h+' 0 '+(h*.8)+'Q-'+(w*.65)+' '+(h*.7)+' -'+w+' 1Z';
-      path(eye,'#fff7e8',edge,2);
+      path(eye,'#fff9ee',edge,1.6);
       c.save();c.clip(new Path2D(eye));
-      oval(gaze,0,h*.57,h*.80,grad(0,-h,0,h,'#3a2b27','#806044','#43312a'),edge,1.0);oval(gaze+.4,-.15,h*.33,h*.52,'#2d2624');oval(gaze-1.7,-h*.32,1.8,1.8,'#fff5e4');c.restore();
-      path('M-'+w+' 1C-'+(w*.90)+' -'+(h*.75)+' -'+(w*.49)+' -'+h+' 0 -'+h+'C'+(w*.56)+' -'+h+' '+(w*.9)+' -'+(h*.5)+' '+w+' 1',null,edge,girl?2.7:2.2);
+      oval(gaze,0,4.7,h*.83,grad(0,-h,0,h,'#49362b','#8d6544','#51382b'),edge,.65);oval(gaze+.25,-.25,2.6,h*.49,'#2d2624');oval(gaze-1.5,-h*.32,1.6,1.6,'#fff5e4');c.restore();
+      path('M-'+w+' 1C-'+(w*.90)+' -'+(h*.75)+' -'+(w*.49)+' -'+h+' 0 -'+h+'C'+(w*.56)+' -'+h+' '+(w*.9)+' -'+(h*.5)+' '+w+' 1',null,edge,girl?2.25:1.9);
       if(girl)line(d*w*.82,-h*.35,d*(w+2),-h*.75,edge,1.7);
     }
-    const browY=-h-11-(wow?3:0), angle=d*(angry?-.38:sad?.30:.03),bw=identity.browW;
+    const browY=-h-10-(wow?3:0), angle=d*(angry?-.28:sad?.17:.025),bw=identity.browW;
     at(0,browY,()=>path('M-'+bw+' 1Q0 '+identity.browArch+' '+bw+' 0',null,shade(dark,-.11),identity.brow),angle);
     if(elder){path('M-11 11Q0 15 11 10',null,shade(skin,-.29),1.4);line(d*13,5,d*17,8,shade(skin,-.24),1.2)}
     if(crying){let drop=(t*1.15+phase+d*.2+10)%1,dy=11+drop*26;path('M1 8Q4 15 2 '+dy,null,'#8cc3d7c8',2.2);oval(2,dy,2.5,4.3,'#a5d8e9','#6da9c0',.7)}
    },d*identity.tilt)
   }
   // Small nose, restrained mouth and cheek contours; mouth uses audio-driven amplitude.
-  const noseInk=shade(skin,-.36);
-  if(identity.nose==='bridge'){path('M5 -1L2 14Q4 17 11 14',null,noseInk,2.0);path('M0 15Q4 19 9 17',null,shade(skin,-.25),1.1)}
-  else if(identity.nose==='button'){path('M4 5Q0 12 5 13Q9 14 12 10',null,noseInk,1.7);oval(7,10,3,2,shade(skin,.16))}
+  const noseInk=shade(skin,-.31);
+  if(identity.nose==='bridge'){path('M2 1Q-1 7 -2 12Q1 15 7 12',null,noseInk,2.0);path('M-2 14Q1 16 5 14',null,shade(skin,-.25),.9)}
+  else if(identity.nose==='button'){path('M1 5Q-2 11 2 12Q5 13 8 10',null,noseInk,1.7);oval(3,9,2.8,1.8,shade(skin,.13))}
   else if(identity.nose==='wide'){path('M4 1Q-1 10 -6 13Q-7 18 0 18Q5 21 11 17Q17 18 18 13',null,noseInk,1.9);oval(0,16,2.1,1.2,noseInk);oval(11,16,2.1,1.2,noseInk)}
   else if(identity.nose==='long'){path('M5 -6Q1 8 1 17Q5 20 12 16',null,noseInk,1.9)}
   else if(identity.nose==='round'){path('M4 2Q-3 12 2 15Q7 19 13 13',null,noseInk,1.8)}
@@ -124,16 +124,16 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
   if(elder){for(let d of [-1,1]){path('M'+(3+d*11)+' 22Q'+(3+d*14)+' 28 '+(3+d*15)+' 35',null,shade(skin,-.26),1.25)}path('M-12 -31Q0 -34 12 -31',null,shade(skin,-.24),1.2)}
   if(q.mustache){path('M4 21Q-7 13 -14 24Q-3 26 4 23Q10 27 22 23Q13 13 4 21Z',dark,edge,1.1)}
   const amp=talk?power:0;
-  at(4,identity.nose==='long'?34:31,()=>{
+  at(1,identity.nose==='long'?34:30,()=>{
     if(wow&&!talk)oval(0,1,5,6,'#583c35',edge,1.8);
-    else if(crying||sad||angry){if(amp>.25||crying){path('M-10 3Q0 -5 10 3Q0 9 -10 3Z','#63423b',edge,1.8)}else path('M-10 4Q0 -4 10 4',null,edge,2.5)}
+    else if(crying||sad||angry){if(amp>.25||crying){path('M-10 3Q0 -5 10 3Q0 9 -10 3Z','#63423b',edge,1.8)}else path('M-10 3Q0 -2 10 3',null,edge,2.5)}
     else if(laugh||amp>.18){let h=laugh?11:4+amp*6;path('M-12 -3Q0 1 12 -3Q10 '+h+' 0 '+h+'Q-10 '+h+' -12 -3Z','#49302e',edge,1.7);path('M-10 -2Q0 1 10 -2L8 2Q0 4 -8 2Z','#fff2da');if(h>7)oval(0,h-2,5,2.6,'#c77b70')}
     else if(mood==='calm'||mood==='serious')path('M-8 1Q0 1 8 0',null,edge,2.3);
     else {path('M-11 -1Q0 8 11 -1',null,edge,2.3);if(identity.lip)path('M-5 4Q0 6 5 4',null,shade(skin,-.18),1.1)}
   },0,identity.mouthW,1);
-  if(q.glasses){for(let d of [-1,1]){let x=3+d*spacing,y=identity.eyeY;
+  if(q.glasses){for(let d of [-1,1]){let x=d*spacing,y=identity.eyeY;
     if(q.faceProfile==='roundish')oval(x,y,16,14,'#faffff15',edge,2.7);else rect(x-15,y-12,30,24,'#faffff15',6,edge,2.7);
-    line(x+d*15,y-4,d*53,y-4,edge,2)}line(3-spacing+15,identity.eyeY-4,3+spacing-15,identity.eyeY-4,edge,2)}
+    line(x+d*15,y-4,d*53,y-4,edge,2)}line(-spacing+15,identity.eyeY-4,spacing-15,identity.eyeY-4,edge,2)}
   if(q.accessory==='earrings'){for(let d of [-1,1])oval(d*57,13,5,7,'#dfa747',edge,1.5)}
  },hinge,identity.headX,identity.headY)
 }
