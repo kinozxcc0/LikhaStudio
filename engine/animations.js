@@ -68,6 +68,14 @@ const take=(src=$('code').value)=>{
  }
  if(r.hold&&!objects.includes(r.hold))err('Unknown held prop.');
  if(!Number.isFinite(r.seconds)||r.seconds<.5||r.seconds>60)err('Set seconds between 0.5 and 60.');
+ if(r.captionCues!=null){
+  if(!Array.isArray(r.captionCues)||!r.captionCues.length||r.captionCues.length>100)err('captionCues must contain 1–100 timed phrases.');
+  let last=0;
+  for(const q of r.captionCues){
+   if(!obj(q)||typeof q.text!=='string'||!q.text.trim()||q.text.length>140||!Number.isFinite(q.start)||!Number.isFinite(q.end)||q.start<last-.001||q.end<=q.start||q.end>r.seconds+.001)err('Invalid captionCues: use ordered relative start/end seconds and text.');
+   last=q.end;
+  }
+ }
  function check(v){for(const [field,allowed] of Object.entries(options))if(field in v&&!allowed.includes(v[field]))err('Choose '+field+' from '+allowed.join(', ')+'.')}
  r.action=ACTION_ALIAS[r.action]||r.action;r.emotion=EMOTION_ALIAS[r.emotion]||r.emotion;check(r);
  const actors=Array.isArray(r.cast)?r.cast:r.cast==='both'?['Miguel','Tina']:r.cast==='none'?[]:[r.cast];

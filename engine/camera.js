@@ -16,7 +16,7 @@ function build(){
  shots=data.scenes.map((r,i)=>{
  const seconds=times[i]-t0,focus=!cameras.includes(r.camera),pan=['pan','pan_left','pan_right'].includes(r.camera),group=r.people.length>=3;
  const detail=focus?2.30:group?1.075:r.people.length===2?1.16:1.36;
- let from={zoom:1,pos:0,dip:0},to={zoom:1.032,pos:0,dip:0};
+ let from={zoom:1,pos:0,dip:0},to={zoom:1,pos:0,dip:0};
  if(focus){from={zoom:2.06,pos:0,dip:-12};to={zoom:2.33,pos:0,dip:-18}}
  else if(['push','slow_zoom'].includes(r.camera)){to.zoom=r.camera==='slow_zoom'?(1+detail)/2:detail}
  else if(r.camera==='pull'){from.zoom=detail;to.zoom=1}
@@ -49,6 +49,10 @@ function build(){
    for(const [a,b] of voiced){if(remain<=b-a)return s((a+remain-shot.start)/seconds);remain-=b-a}
    return 1
   });
+ }
+ // Supplied cue times are relative to the original scene, then scaled only with the scene.
+ if(Array.isArray(r.captionCues)&&r.captionCues.length){
+  shot.cues=r.captionCues.map(q=>({text:q.text,start:q.start/r.seconds*seconds,end:q.end/r.seconds*seconds}));
  }
  t0+=seconds;return shot
  });

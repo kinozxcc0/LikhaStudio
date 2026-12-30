@@ -14,7 +14,7 @@ async function sound(){
 function step(){
  if(!playing)return;
  let now=(performance.now()-zero)/1000;
- if(voiceOn&&!audio.paused&&!audio.ended){now=audio.currentTime;zero=performance.now()-1000*now}
+ if(voiceOn){now=audio.ended?total:audio.currentTime;zero=performance.now()-1000*now}
  paintFrame(now);
  if(t>=total){stop();if(recording)finish(false);return}
  raf=requestAnimationFrame(step)

@@ -50,9 +50,9 @@ $('removeMusic').onclick=()=>{stop();bg=null;$('musicRow').hidden=true};
 let sampleOn=false,voiceLoading=false,align=null;
 function syncUI(){
  $('clear').hidden=!voiceOn&&!voiceLoading;
- $('sync').textContent=voiceLoading?'Syncing…':voiceOn?(data?.scenes?.every(v=>v.timing==='manual')?'Manual scene sync':'Estimated sync'):'Auto-sync';
+ $('sync').textContent=voiceLoading?'Syncing…':voiceOn?(data?.scenes?.every(v=>v.timing==='manual')?(data.scenes.every(v=>v.captionCues?.length)?'Timed phrase sync':'Manual scene sync'):'Estimated sync'):'Auto-sync';
  $('sync').classList.toggle('ready',voiceOn);
- $('sync').title=data?.scenes?.every(v=>v.timing==='manual')?'Scene timing supplied by JSON; captions are estimated from speech gaps':align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
+ $('sync').title=data?.scenes?.every(v=>v.timing==='manual')?(data.scenes.every(v=>v.captionCues?.length)?'Scene and phrase cue times supplied by JSON':'Scene timing supplied by JSON; captions are estimated from speech gaps'):align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
  $('export').disabled=voiceLoading;
 }
 function timings(scenes){
