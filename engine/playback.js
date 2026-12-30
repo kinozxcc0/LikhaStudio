@@ -9,7 +9,7 @@ async function sound(){
  src.connect(analyser);analyser.connect(speakerOut);speakerOut.connect(ac.destination);analyser.connect(out);
  gainMusic=ac.createGain();gainFx=ac.createGain();gainMusic.gain.value=$('musicVol').value/100;gainFx.gain.value=$('fxVol').value/100;
  for(const gain of [gainMusic,gainFx]){gain.connect(speakerOut);gain.connect(out)}}
- await ac.resume()
+ await ac.resume();await BUILTIN_AUDIO.prepare()
 }
 function step(){
  if(!playing)return;
@@ -59,6 +59,8 @@ samples.story.scenes.forEach((v,i)=>{v.signboard='LUTONG MIGUEL';if(i===0||i===5
 function setSample(name){
  $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');generate()
 }
+audio.addEventListener('waiting',()=>{if(playing&&voiceOn)stopBeds()});
+audio.addEventListener('playing',()=>{if(playing&&voiceOn){stopBeds();cueBeds(audio.currentTime)}});
 $('generate').onclick=()=>generate(true);$('play').onclick=()=>playing?stop():start(t);
 $('replay').onclick=()=>start(0);$('scrub').oninput=e=>seek(+e.target.value);
 $('mute').onclick=()=>{muted=!muted;if(speakerOut)speakerOut.gain.value=muted?0:1;$('mute').textContent=muted?'Unmute':'Mute'};

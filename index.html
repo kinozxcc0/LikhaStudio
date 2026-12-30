@@ -111,13 +111,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <article><div class="row"><h2>2. Voice</h2><small id="duration"></small></div>
 <div class="row gap"><label class="btn fill" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 6A3 3 0 0 1 15 6V11A3 3 0 0 1 9 11ZM5 10A7 7 0 0 0 19 10M12 17V21M9 21H15"/></svg> Voice-over<input type="file" id="audioFile" hidden accept="audio/*"></label><span id="sync" role="status">Auto-sync</span></div>
 <div class="file"><span id="audioName"></span><button id="clear" class="text">Remove</button></div></article>
-<article><h2>3. Music</h2><label class="btn full gap" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 17V6L20 3V15M9 17A3 3 0 1 1 3 17A3 3 0 1 1 9 17M20 15A3 3 0 1 1 14 15A3 3 0 1 1 20 15"/></svg> Background music<input type="file" id="musicFile" hidden accept="audio/*"></label>
+<article><h2>3. Music</h2>
+<div class="row gap" style="margin-bottom:9px"><label class="fill" for="builtinMusic" style="font-size:14px;color:var(--soft)">Built-in soundtrack</label><select id="builtinMusic" style="flex:1;background:#272a30;color:inherit;border:1px solid var(--border);padding:9px;border-radius:6px"><option value="random">Random</option><option value="warm">Warm moments</option><option value="reflective">Quiet reflection</option><option value="off">Off</option></select></div><label class="btn full gap" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 17V6L20 3V15M9 17A3 3 0 1 1 3 17A3 3 0 1 1 9 17M20 15A3 3 0 1 1 14 15A3 3 0 1 1 20 15"/></svg> Background music<input type="file" id="musicFile" hidden accept="audio/*"></label>
 <div class="file" hidden id="musicRow"><span id="musicName"></span><button id="removeMusic" class="text">Remove</button></div>
 <label class="vol">Music volume<input type="range" min="0" max="100" value="20" id="musicVol"><output id="musicVal">20%</output></label></article>
-<article><h2>4. Sound effects</h2><label class="btn full gap" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10V14M7 6V18M12 3V21M17 7V17M22 10V14"/></svg> Custom SFX<input type="file" id="fxFiles" hidden multiple accept="audio/*"></label><div id="fxList"></div>
+<article><h2>4. Sound effects</h2>
+<div style="display:grid;gap:10px;margin:0 0 12px"><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="autoAmbience" checked> Automatic background ambience</label><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="autoSfx" checked> Automatic action sound effects</label>
+<label class="vol" style="margin:0">Ambience<input type="range" id="ambienceVol" min="0" max="100" value="25"><output id="ambienceVal">25%</output></label>
+<button id="shuffleSound" class="full">Randomize sound mix</button><small id="autoSoundStatus" role="status" style="color:var(--soft);line-height:1.4"></small></div><label class="btn full gap" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10V14M7 6V18M12 3V21M17 7V17M22 10V14"/></svg> Custom SFX<input type="file" id="fxFiles" hidden multiple accept="audio/*"></label><div id="fxList"></div>
 <label class="vol">SFX volume<input type="range" min="0" max="100" value="65" id="fxVol"><output id="fxVal">65%</output></label>
 <details><summary>Timing and export</summary>
-<p>Move the playhead to the point where you want the sound effect to start, then choose Custom SFX. You can adjust the start time in seconds. Background music loops until the video ends.</p>
+<p>Move the playhead to the point where you want the sound effect to start, then choose Custom SFX. You can adjust the start time in seconds. Background music loops until the video ends. Automatic ambience follows the location and weather. Built-in action effects follow visible character actions. Randomize sound mix changes the selection, not the voice timing.</p>
 <p>Voice-over uploads automatically fit the timeline. Detected pauses help place cuts. Check the result and adjust each shot’s <code>seconds</code> for finer timing.</p>
 <p>Exports include voice, music and sound effects unless you mute the preview. Keep this tab open during export. Video format and frame rate depend on your browser and device.</p>
 <p>Keep a copy of your scene JSON and audio files before refreshing.</p></details>
@@ -158,6 +162,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script src="./engine/props.js"></script>
 <script src="./engine/faces.js"></script>
 <script src="./engine/characters.js"></script>
+<script src="./engine/builtin-audio.js"></script>
 <script src="./engine/audio-sync.js"></script>
 <script src="./engine/studio.js"></script>
 <script src="./engine/animations.js"></script>

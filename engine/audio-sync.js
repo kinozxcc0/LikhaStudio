@@ -1,10 +1,10 @@
 let bg=null, fx=[], nodes=[], gainMusic,gainFx, pending, revision=0;
-const hasMix=()=>Boolean(voiceOn||bg||fx.length);
+const hasMix=()=>Boolean(voiceOn||bg||fx.length||BUILTIN_AUDIO.has());
 const canMP4=window.MediaRecorder&&MediaRecorder.isTypeSupported('video/mp4');
 const exportName=canMP4?'Export MP4':'Export video';
 const exportLabel=()=>{$('export').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3V15M6 9L12 15L18 9M4 15V21H20V15"/></svg>'+exportName};
 exportLabel();
-function stopBeds(){for(const n of nodes){try{n.stop()}catch{}n.disconnect()}nodes=[]}
+function stopBeds(){for(const n of nodes){try{n.stop()}catch{}n.disconnect();n._builtinGain?.disconnect()}nodes=[]}
 function cueBeds(v){
  if(!ac)return;
  const when=ac.currentTime;
@@ -14,6 +14,7 @@ function cueBeds(v){
  n.start(when+delay,offset%buf.duration);nodes.push(n)
  }
  if(bg)cue(bg,0,v,true,gainMusic);
+ BUILTIN_AUDIO.cue(v,when);
  for(const f of fx){if(f.at<total)cue(f.buffer,max(0,f.at-v),max(0,v-f.at),false,gainFx)}
 }
 for(const k of ['music','fx'])$(k+'Vol').oninput=()=>{
@@ -40,13 +41,13 @@ async function importTrack(e,music){
  for(const file of files){const buf=await ac.decodeAudioData(await file.arrayBuffer());
  if(music){bg=buf;$('musicName').textContent=file.name;$('musicRow').hidden=false}
  else{fx.push({at:point,buffer:buf,name:file.name});fxUI()}}
- msg();
+ BUILTIN_AUDIO.refresh();msg();
  }catch(err){msg('Unable to read this audio file. Try an MP3 or WAV file.')}
  finally{$('export').disabled=voiceLoading}
 }
 $('musicFile').onchange=e=>importTrack(e,true);
 $('fxFiles').onchange=e=>importTrack(e,false);
-$('removeMusic').onclick=()=>{stop();bg=null;$('musicRow').hidden=true};
+$('removeMusic').onclick=()=>{stop();bg=null;$('musicRow').hidden=true;BUILTIN_AUDIO.refresh()};
 let sampleOn=false,voiceLoading=false,align=null;
 function syncUI(){
  $('clear').hidden=!voiceOn&&!voiceLoading;

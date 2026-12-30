@@ -28,5 +28,5 @@ $('export').onclick=async()=>{
  }catch(e){stream?.getVideoTracks().forEach(tr=>tr.stop());lock(false);msg('Export failed. '+e.message)}
 };
 const demoVoice=null;
-samples.story=DEMO_SCENE;setSample('story');
+samples.story=DEMO_SCENE;BUILTIN_AUDIO.connectUI();setSample('story');
 document.fonts.load('1000 37px LikhaRound').then(()=>{if(!playing)paintFrame(t)});

@@ -57,6 +57,6 @@ function build(){
  t0+=seconds;return shot
  });
  total=t0;$('scrub').max=total;syncUI();
- cache.clear();plate('sky',sky);
+ cache.clear();plate('sky',sky);BUILTIN_AUDIO.refresh();
  paintFrame(0)
 }
