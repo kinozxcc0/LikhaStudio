@@ -7,7 +7,67 @@ function sceneLook(v){
  for(const key of ['bodyWidth','bodyHeight'])if(v[key]!=null){if(!Number.isFinite(v[key])||v[key]<.75||v[key]>1.25)throw Error(key+' must be 0.75–1.25');o[key]=v[key]}
  return o
 }
+// Original college-story backgrounds selected by existing place + signboard values.
+function collegeBackground(place,light,signboard){
+ const tag=String(signboard||'').toUpperCase();
+ if(place==='school_gate'&&tag==='UNIVERSITY CAMPUS'){
+  rect(-170,0,880,960,grad(0,0,0,960,'#87b7d0','#dbe1c5','#cebca7'));
+  rect(-170,395,880,260,'#9bb68e');
+  for(let i=0;i<8;i++){const x=-100+i*105;oval(x,345,72,113,'#708e6e');rect(x-7,349,15,214,'#78654c',4)}
+  rect(-115,191,770,312,'#cdb8a0',3,'#6c7472',3);rect(-130,176,800,20,'#536d81',3);
+  for(let floor=0;floor<2;floor++)for(let j=0;j<7;j++){
+   let x=-84+j*100,y=226+floor*120;rect(x,y,78,85,'#f2e8d5',3,'#687985',3);rect(x+6,y+6,66,73,'#7799ab',2);line(x+39,y+6,x+39,y+79,'#d9e9e5',3);line(x+6,y+42,x+72,y+42,'#d9e9e5',3);
+  }
+  rect(173,337,194,166,'#eee5ca',4,'#8d8779',3);rect(190,358,160,145,'#526a76',2);line(270,365,270,500,'#e1dbc7',4);
+  rect(74,148,392,70,'#374f67',7,'#e7d7b3',3);label('UNIVERSITY CAMPUS',270,191,25,'#fff4d8',367);
+  for(let i=0;i<4;i++)rect(156-i*11,503+i*10,228+i*22,12,'#a6a294',1);
+  rect(-170,559,880,401,grad(0,559,0,960,'#d6c7a9','#ecdfc1','#b7a990'));
+  for(let i=0;i<8;i++)line(-170,570+i*i*5,710,570+i*i*5,'#a59b8b55',2);
+  return true
+ }
+ if(place==='school_hall'&&['UNIVERSITY AUDITORIUM','UNIVERSITY AUDIENCE'].includes(tag)){
+  const audience=tag==='UNIVERSITY AUDIENCE';
+  rect(-170,0,880,960,grad(0,0,0,960,'#322e48','#624257','#ab856d'));
+  if(audience){
+   for(let row=0;row<4;row++){let y=292+row*65;for(let j=0;j<11;j++){let x=-140+j*77;rect(x,y,66,55,'#763745',12,'#49283a',2);rect(x+5,y+44,56,13,'#ab5960',4)}}
+   rect(-170,570,880,390,grad(0,570,0,960,'#906f5c','#57464e'));label('UNIVERSITY AUDITORIUM',270,138,23,'#f9e1b0',480);return true
+  }
+  rect(-170,141,880,467,'#78534d',4);rect(22,182,496,364,'#4c5370',5);
+  // Original theatrical curtains and warm spotlight wash.
+  for(let i=0;i<7;i++){let x=-165+i*33;path('M'+x+' 142Q'+(x+39)+' 303 '+(x+10)+' 590L'+(x+42)+' 590Q'+(x+70)+' 288 '+(x+32)+' 142Z','#9c3f55','#633047',2)}
+  for(let i=0;i<7;i++){let x=492+i*33;path('M'+x+' 142Q'+(x+39)+' 303 '+(x+10)+' 590L'+(x+42)+' 590Q'+(x+70)+' 288 '+(x+32)+' 142Z','#9c3f55','#633047',2)}
+  for(let i=0;i<10;i++)oval(-140+i*90,151,57,43,'#913c53','#683044',2);
+  rect(-170,88,880,38,'#583044');label('UNIVERSITY AUDITORIUM',270,112,23,'#ffe6bb',480);
+  poly([95,155,150,155,350,595,110,595],'#ffe1a22d');poly([390,155,445,155,430,590,190,590],'#ffe1a22d');
+  rect(-170,570,880,390,grad(0,570,0,960,'#d5a471','#b28061','#765650'));
+  for(let i=0;i<9;i++)line(-170,590+i*i*4,710,590+i*i*4,'#835c4a66',2);
+  return true
+ }
+ if(place==='school_hall'&&tag==='UNIVERSITY CANTEEN'){
+  rect(-170,0,880,960,grad(0,0,0,960,'#e5dab8','#c8d4c2','#e8cfa6'));
+  rect(-170,120,880,400,'#d8c5a2');rect(25,160,490,70,'#476d69',6);label('UNIVERSITY CANTEEN',270,203,25,'#fff0cc',465);
+  rect(12,266,8,235,'#95734d');rect(520,266,8,235,'#95734d');rect(20,268,500,26,'#98764d');
+  for(let i=0;i<8;i++){let x=34+i*60;rect(x,320,37,84,'#d7e0d0',3,'#90785d',2);oval(x+18,329,18,6,'#edd6a6');}
+  rect(-170,480,880,32,'#865a40');rect(-170,512,880,93,'#d2a66a');
+  for(let i=0;i<8;i++)line(-160+i*110,518,-160+i*110,602,'#9b734c',2);
+  rect(-170,605,880,355,grad(0,605,0,960,'#e0cba7','#c4b5a1'));return true
+ }
+ if(place==='roadside'&&tag==='FISHBALL STALL'){
+  ground();
+  rect(-170,596,880,364,grad(0,596,0,960,'#d4bb96','#e4d2b0','#c4b49b'));
+  rect(-170,534,880,57,'#a88a64');rect(-170,591,880,12,'#7c775e');
+  // Stall cart sits behind the foreground eating table, on a pedestrian area.
+  rect(46,264,448,35,'#783f39',4);rect(56,300,428,43,'#b84e3b',3);label('FISHBALL',270,325,26,'#fff2ce',405);
+  for(let j=0;j<8;j++)rect(56+j*53,343,53,24,j%2?'#f7dfae':'#d27248',4);
+  rect(70,367,10,202,'#8e5c41');rect(462,367,10,202,'#8e5c41');rect(88,484,362,27,'#ac7851',4);
+  rect(99,510,340,59,'#c58a58',4);for(let i=0;i<3;i++){oval(150+i*120,481,37,12,'#b8bdba','#6a6d68',2);for(let j=0;j<4;j++)oval(135+i*120+j*10,479,5,5,'#dfb276','#926b49',1)}
+  return true
+ }
+ return false
+}
+
 function drawExtraBackground(place,light,signboard){
+ if(collegeBackground(place,light,signboard))return true;
  if(['hospital','hospital_ward','hospital_corridor'].includes(place))return drawPaintedMedical(place,light,signboard);
  if(place==='garden')return drawPaintedGarden(place);
  if(place==='sari_sari'||place==='closed_shop')return drawPaintedShop(place,signboard);

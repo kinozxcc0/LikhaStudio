@@ -6,6 +6,25 @@ const objects='envelope letter money coins sign bayong vegetables basket meal ri
 objects.push(...PROP_IDS);
  const backgrounds=['eatery','village','market','house','kitchen','alley','city','closed_shop','terminal','sari_sari',...extraPlaces];
 function item(v,time=0,title='LUTONG MIGUEL'){
+ const foodLabel=String(title||'').toUpperCase();
+ if(v==='bread'&&(foodLabel==='SANDWICH'||foodLabel==='UNIVERSITY CANTEEN')){
+  oval(0,10,33,8,'#38242036');
+  poly([-30,2,30,2,0,-30],'#c78d4e',ink,2);
+  poly([-26,-1,25,-1,0,-25],'#fff0c1',ink,1);
+  poly([-27,5,27,5,0,-20],'#75a556','#426f42',1);
+  poly([-28,7,28,7,0,-17],'#c9664b','#9b523a',1);
+  poly([-31,11,31,11,0,-20],'#efc47e',ink,2);
+  line(-24,8,22,8,'#fff0c5',2);return
+ }
+ if(v==='meal'&&foodLabel==='FISHBALL'){
+  oval(0,5,44,13,'#d1cab2',ink,2);oval(0,1,44,12,'#fff4db','#42655d',2);
+  for(let row=0;row<2;row++){
+   let y=-8+row*12;line(-33,y+7,35,y-6,'#9a6337',3);
+   for(let j=0;j<4;j++)oval(-20+j*12,y+3-j*2,7,7,'#e4bd78','#a57d44',1.5);
+  }
+  oval(30,1,9,5,'#84a87a','#596d42',1);return
+ }
+
  if(detailedProp(v,time)||drawExtraProp(v,time))return;
  const cream='#fff5d3',gold='#edb456';
  switch(v){
