@@ -6,7 +6,7 @@ const objects='envelope letter money coins sign bayong vegetables basket meal ri
 objects.push(...PROP_IDS);
  const backgrounds=['eatery','village','market','house','kitchen','alley','city','closed_shop','terminal','sari_sari',...extraPlaces];
 function item(v,time=0,title='LUTONG MIGUEL'){
- if(drawExtraProp(v,time))return;
+ if(detailedProp(v,time)||drawExtraProp(v,time))return;
  const cream='#fff5d3',gold='#edb456';
  switch(v){
  case 'envelope':case 'letter':

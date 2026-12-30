@@ -1,6 +1,6 @@
-# LikhaStudio 2.5D Maker — V9 modular foundation
+# LikhaStudio 2.5D Maker — V10 Illustrated Asset Refresh
 
-Built from the supplied LikhaStudio V8 source. Your original ZIP and published site have not been changed.
+Built from the V9 modular upgrade of the supplied LikhaStudio V8 source. Your original ZIP and published site have not been changed.
 
 ## Run locally
 Extract this ZIP, open the LikhaStudio folder, and launch index.html in Chrome/Edge. Alternatively run `python -m http.server 8000` in the folder, then open http://localhost:8000.
@@ -12,7 +12,7 @@ Example commands after copying the files:
 ```
 git status
 git add .
-git commit -m "Upgrade LikhaStudio V9 modular engine"
+git commit -m "Upgrade LikhaStudio V10 illustrated assets"
 git push
 ```
 If Vercel auto-deployment is enabled, inspect the new deployment before sharing. If not, deploy from its project dashboard.
@@ -50,4 +50,13 @@ If Vercel auto-deployment is enabled, inspect the new deployment before sharing.
 Use the catalog JavaScript files as the supported ID reference. Objects support x/y in the internal 540×960 logical coordinate system and scale; animals and vehicles can be strings or objects. Vehicles can use move: "drive". Characters can use bodyWidth and bodyHeight between 0.75 and 1.25 and custom hex skin, hair, shirt and bottom colors. A named character's global profile can be overridden per scene. Original V8 renderer and black stick limbs are preserved. Some new backgrounds and props use shared procedural templates; IDs do not represent hand-painted unique assets. New emotion names include aliases to existing animated expressions. Distinct faces/hair/eyes have procedural vector geometry.
 
 ## Verification
-Run `node tests/smoke.cjs` (no dependencies). Tests use actual bundled GSAP and engine JavaScript, simulated DOM/Canvas, and cover startup, frame generation calls, registered background IDs, new props, animals, vehicles, effects, hair and clothing presets, and rejection of invalid location IDs. The supplied 74-shot V8 story also passed the parser and a representative frame-call test. Browser visual and real MediaRecorder export verification remain pending because local Chromium's executable was missing. This is a modular foundation, not the completed thousand-asset target. No new audio or copyrighted reference art is included.
+Run `node tests/smoke.cjs` (no dependencies). Tests use actual bundled GSAP and engine JavaScript, simulated DOM/Canvas, and cover startup, frame generation calls, registered background IDs, new props, animals, vehicles, effects, hair and clothing presets, and rejection of invalid location IDs. The supplied 74-shot V8 story also passed the parser and a representative frame-call test. Actual offscreen Canvas pixel rendering passed for all 58 location IDs and 86 prop IDs, including preview scenes. Browser MediaRecorder export verification remains pending because local Chromium's executable was missing. This is an illustrated refresh, not the completed thousand-asset target. No new audio or copyrighted reference art is included.
+
+## V10 illustrated refresh
+V10 keeps the original static website UI, GSAP 3.15.1, existing scene IDs and the voice/music/SFX workflow. It introduces a new portrait renderer (engine/faces.js), six reusable starting profiles (assets/characters/presets.js), painted-look scene art (engine/art-direction.js), and more descriptive prop silhouettes (engine/prop-art.js). All designs are original. The style is simplified hand-drawn-inspired cartoon with slim black limbs, not an exact recreation of a third-party reel.
+
+New character fields: `preset` accepts `binata`, `dalaga`, `tatay`, `nanay`, `lolo`, `lola`. You can override hairStyle, faceShape, eyes, skin, hair, top, outfit, and ageStyle (young_adult, adult, senior). Use the included Character_Presets_Example.json to see all six.
+
+The hospital, hospital ward, hospital corridor, garden, sari-sari and closed shop have individually revised backdrop layouts. Other existing backgrounds get a subtle common baked texture and shading; they are not all individually redrawn. Refined prop artwork includes medical items, flowers, tools, bags, camera, radio and more. Most remaining props are still legacy procedural artwork. Animal and vehicle bodies have improved shading in applicable categories, with existing motion retained. The original asset target counts remain outstanding.
+
+Visual validation: tests/render.cjs uses real offscreen Canvas pixels with the optional development-only @napi-rs/canvas package. It renders 1080×1920 frames from actual engine code and GSAP. Browser playback/audio/export still needs device-level verification; this is not a real-time browser MediaRecorder test. To run the browser-free smoke test: node tests/smoke.cjs. To run the actual render harness if you have installed @napi-rs/canvas in a separate development setup: node tests/render.cjs rendered Character_Presets_Example.json.

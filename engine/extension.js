@@ -1,13 +1,16 @@
 const ACTION_ALIAS={wipe_tears:'wipe',walking:'walk',running:'run',waving:'wave',speaking:'talk',laughing:'laugh',sitting:'sit',crying:'cry',pointing:'point',reading:'read',writing:'write'};
 const EMOTION_ALIAS={crying:'cry',sadness:'sad',surprised:'shocked',neutral:'calm',smiling:'happy',fearful:'worried'};
 function sceneLook(v){
- const o={};for(const key of ['top','eyes','hairStyle','faceShape','outfit','glasses','pattern','accessory','mustache']){
- if(v[key]!=null){let allowed={top:tops,eyes:EYE_IDS,hairStyle:haircuts,faceShape:faces,outfit:['shorts','skirt','dress'],accessory:ACCESSORY_IDS}[key];if(allowed&&!allowed.includes(v[key]))throw Error('Unknown '+key+': '+v[key]);o[key]=v[key]}}
+ const o={};for(const key of ['top','eyes','hairStyle','faceShape','outfit','glasses','pattern','accessory','mustache','ageStyle']){
+ if(v[key]!=null){let allowed={top:tops,eyes:EYE_IDS,hairStyle:haircuts,faceShape:faces,outfit:['shorts','skirt','dress'],accessory:ACCESSORY_IDS,ageStyle:['young_adult','adult','senior']}[key];if(allowed&&!allowed.includes(v[key]))throw Error('Unknown '+key+': '+v[key]);o[key]=v[key]}}
  for(const [src,dest] of [['shirt','cloth'],['bottom','hem'],['skin','skin'],['hair','hair']])if(v[src]!=null){if(!/^#[0-9a-f]{6}$/i.test(v[src]))throw Error('Invalid color '+src);o[dest]=v[src]}
  for(const key of ['bodyWidth','bodyHeight'])if(v[key]!=null){if(!Number.isFinite(v[key])||v[key]<.75||v[key]>1.25)throw Error(key+' must be 0.75–1.25');o[key]=v[key]}
  return o
 }
 function drawExtraBackground(place,light,signboard){
+ if(['hospital','hospital_ward','hospital_corridor'].includes(place))return drawPaintedMedical(place,light,signboard);
+ if(place==='garden')return drawPaintedGarden(place);
+ if(place==='sari_sari'||place==='closed_shop')return drawPaintedShop(place,signboard);
  const spec=NEW_PLACES[place];if(!spec)return false;
  const [type,wall,accent,title]=spec;
  if(['field','water','street'].includes(type)){

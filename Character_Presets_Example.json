@@ -1,0 +1,17 @@
+{
+  "title": "LikhaStudio Character Showcase",
+  "characters": {
+    "Nico": {"preset":"binata"},
+    "Lina": {"preset":"dalaga"},
+    "Ramon": {"preset":"tatay"},
+    "Eva": {"preset":"nanay"},
+    "Tomas": {"preset":"lolo"},
+    "Pilar": {"preset":"lola"}
+  },
+  "subtitleMode": "none",
+  "scenes": [
+    {"place":"garden","light":"afternoon","cast":[{"name":"Nico","action":"wave","emotion":"happy"},{"name":"Lina","action":"hold","hold":"flowers","emotion":"happy"}],"camera":"wide","seconds":3,"speaker":"Narrator","text":""},
+    {"place":"sari_sari","light":"day","signboard":"Tindahan ni Eva","cast":[{"name":"Ramon","action":"hold","hold":"cup"},{"name":"Eva","action":"wave","emotion":"happy"}],"camera":"wide","seconds":3,"speaker":"Narrator","text":""},
+    {"place":"hospital_ward","light":"day","cast":[{"name":"Tomas","action":"hold","hold":"book"},{"name":"Pilar","action":"talk","emotion":"happy"}],"camera":"wide","seconds":3,"speaker":"Narrator","text":""}
+  ]
+}

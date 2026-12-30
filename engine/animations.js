@@ -27,6 +27,7 @@ const take=(src=$('code').value)=>{
  function profile(name,config={}){
  const fail=m=>{throw Error('Character '+name.slice(0,40)+' — '+m)};
  if(!nameOK(name)||!obj(config))fail('Use a unique name of 1–40 characters and an object for its design.');
+ if(config.preset){if(!CHARACTER_PRESETS[config.preset])fail('Unknown character preset: '+config.preset);config={...CHARACTER_PRESETS[config.preset],...config}}
  for(const key of ['skin','hair','shirt','bottom'])if(key in config&&(typeof config[key]!=='string'||!/^#[0-9a-f]{6}$/i.test(config[key])))fail('Use a color like #278174 for '+key+'.');
  if('style' in config&&!['male','female'].includes(config.style))fail('Choose male or female.');
  if(CLOTHING_PRESETS[config.outfit])config={...config,...CLOTHING_PRESETS[config.outfit]};
@@ -79,7 +80,7 @@ const take=(src=$('code').value)=>{
  const name=v.name;if(names.has(name))err('Duplicate cast member '+name+'.');names.add(name);
  check(v);
  const base=roster.get(name)||profile(name,v);
- const config={...v};if(CLOTHING_PRESETS[config.outfit]){Object.assign(config,CLOTHING_PRESETS[config.outfit]);}
+ const config={...(v.preset?CHARACTER_PRESETS[v.preset]:{}),...v};if(CLOTHING_PRESETS[config.outfit]){Object.assign(config,CLOTHING_PRESETS[config.outfit]);}
  const look={...base,...sceneLook(config)},active=speaker===name||speaker==='Narrator';
  const hold=v.hold??((speaker===name||speaker==='Narrator'&&j===0)?r.hold:undefined);
  if(hold&&!objects.includes(hold))err('Unknown held prop on '+name+'.');

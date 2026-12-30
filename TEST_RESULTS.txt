@@ -12,4 +12,8 @@ Initial feedback:
   clothingPresets: 12
 }
 PASS: legacy JSON accepted, shots: 74
-PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 1242513
+PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 1786381
+Actual Canvas sweep: all 58 location IDs rendered
+Actual Canvas prop sweep: all 86 prop IDs rendered (separate process).
+Actual Canvas preview: three demo shots and three character showcase shots rendered at 1080×1920.
+Browser MediaRecorder, browser audio sync, and live Vercel deployment not tested.

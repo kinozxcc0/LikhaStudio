@@ -19,7 +19,7 @@ function paintFrame(sec,forced){
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
- plate(r.bgKey,()=>stall(r.place,r.signboard,r.light));plate('sky',sky);
+ plate(r.bgKey,()=>{stall(r.place,r.signboard,r.light);sceneFinish(r.place)});plate('sky',sky);
  c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
@@ -63,10 +63,10 @@ function paintFrame(sec,forced){
  const txt=r.chunks[j]||'',elapsed=(p-(r.breaks[j-1]||0))*r.seconds;
  if(r.subtitleMode==='bubble'&&r.text)drawSpeechBubble(r);
  if(txt&&r.subtitleMode==='chunk')at(270,778,()=>{
- c.font='normal 1000 37px LikhaRound, "Arial Rounded MT Bold", Arial, sans-serif';
+ c.font='900 35px Arial';
  c.textAlign='center';c.lineJoin=c.lineCap='round';c.lineWidth=9;
  c.strokeStyle='#140f17';c.shadowColor='#26192399';c.shadowBlur=6;c.shadowOffsetY=5;
- c.strokeText(txt,0,0,460);c.shadowColor='transparent';c.fillStyle='#fff';c.fillText(txt,0,0,460)
+ const tw=c.measureText(txt).width;if(tw>460)c.scale(460/tw,1);c.strokeText(txt,0,0);c.shadowColor='transparent';c.fillStyle='#fff';c.fillText(txt,0,0)
  },0,.965+.035*s(elapsed*12));
  $('scrub').value=t;$('clock').textContent=fmt(t)+' / '+fmt(total)
 }
