@@ -1,0 +1,6 @@
+function drawAnimal(v,t){
+ const kind=v.type||v, x=v.x??390,y=v.y??712,k=v.scale??.85;
+ at(x,y,()=>{const flap=sin(t*7);if(kind==='butterfly'){for(let d of [-1,1])oval(d*13,-5,12+flap*3,18,'#edbb57',ink,2,d*.35);line(0,-19,0,13,ink,3);return}if(kind==='fish'){oval(0,-14,27,15,'#78b6b8',ink,2);poly([-22,-14,-41,-30,-41,1],'#78b6b8',ink,2);oval(14,-18,3,3,ink);return}if(['bird','chicken','duck'].includes(kind)){oval(0,-25,27,20,'#ecd7a6',ink,2);oval(22,-45,15,15,'#f9e7bd',ink,2);poly([33,-45,48,-39,34,-35],'#e6a144',ink,2);oval(26,-49,3,3,ink);oval(-5,-26,13,9,'#d4b989',ink,1,flap*.2);for(let d of [-1,1])line(d*9,-8,d*13,0,ink,3);return}
+ const color={dog:'#bc865a',cat:'#a5998d',goat:'#e7dfca',cow:'#e1d8be',carabao:'#71808a',rabbit:'#e3dbcf',pig:'#eca99f'}[kind]||'#c4a885';oval(0,-28,43,26,color,ink,3);for(let d of [-1,1]){line(d*23,-13,d*24+flap*3,1,ink,5)}oval(37,-53,22,23,color,ink,3);oval(50,-51,4,4,ink);oval(53,-40,9,5,'#73554e',ink,1);if(kind==='rabbit'){oval(25,-84,7,22,color,ink,2,-.18);oval(43,-84,7,22,color,ink,2,.15)}else{for(let d of [-1,1])poly([36+d*13,-65,36+d*20,-84,36+d*3,-69],color,ink,2)}path('M-39 -33Q-64 -55 -55 -67',null,color,7)},0,k)
+}
+function drawWorldObjects(r,t){for(const v of r.vehicles)drawVehicle(v,t);for(const v of r.animals)drawAnimal(v,t)}

@@ -1,0 +1,66 @@
+const fmt=v=>{let n=Math.floor((v+.00001)*10);return Math.floor(n/600)+':'+String(Math.floor(n/10)%60).padStart(2,'0')+'.'+(n%10)};
+function msg(m=''){$('msg').textContent=m}
+function seek(v){if(recording)return;stop();paintFrame(v)}
+function stop(){cancelAnimationFrame(raf);playing=false;audio.pause();stopBeds();$('playText').textContent='Play';$('play').dataset.playing='false'}
+async function sound(){
+ if(!ac){
+ ac=new AudioContext();src=ac.createMediaElementSource(audio);speakerOut=ac.createGain();speakerOut.gain.value=muted?0:1;
+ analyser=ac.createAnalyser();analyser.fftSize=1024;bins=new Uint8Array(1024);out=ac.createMediaStreamDestination();
+ src.connect(analyser);analyser.connect(speakerOut);speakerOut.connect(ac.destination);analyser.connect(out);
+ gainMusic=ac.createGain();gainFx=ac.createGain();gainMusic.gain.value=$('musicVol').value/100;gainFx.gain.value=$('fxVol').value/100;
+ for(const gain of [gainMusic,gainFx]){gain.connect(speakerOut);gain.connect(out)}}
+ await ac.resume()
+}
+function step(){
+ if(!playing)return;
+ let now=(performance.now()-zero)/1000;
+ if(voiceOn&&!audio.paused&&!audio.ended){now=audio.currentTime;zero=performance.now()-1000*now}
+ paintFrame(now);
+ if(t>=total){stop();if(recording)finish(false);return}
+ raf=requestAnimationFrame(step)
+}
+async function start(v){
+ if(voiceLoading){msg('Wait for the voice-over to finish syncing.');return}
+ stop();msg();v=v>=total?0:v;paintFrame(v);
+ if(hasMix())await sound();if(voiceOn&&v<audio.duration){
+ try{await sound();audio.currentTime=v;await audio.play()}catch(e){msg('Audio playback failed. '+e.message);if(recording)finish(true);return}}
+ zero=performance.now()-1000*v;playing=true;cueBeds(v);$('playText').textContent='Pause';$('play').dataset.playing='true';step()
+}
+function generate(play=false){
+ clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build();msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
+}
+function dropSample(next){
+ if(sampleOn&&(next.scenes.length!==samples.story.scenes.length||next.scenes.some((r,i)=>r.text!==samples.story.scenes[i].text)))setAudio(null,'No audio selected')
+}
+function setAudio(url,name){
+ const version=++revision,file=typeof url!=='string'?url:null;
+ sampleOn=typeof url==='string';voiceLoading=!!url;align=null;
+ stop();voiceOn=false;audio.onloadedmetadata=audio.onerror=null;
+ audio.removeAttribute('src');$('audioName').textContent=name;$('duration').textContent='';msg();syncUI();
+ if(voiceURL){URL.revokeObjectURL(voiceURL);voiceURL=null}
+ if(!url){audio.load();return}
+ if(file){voiceURL=URL.createObjectURL(file);url=voiceURL}
+ audio.onerror=()=>{
+ if(version!==revision)return;
+ setAudio(null,'No audio selected');build();msg('Unable to read this audio file. Try an MP3 or WAV file.')
+ };
+ audio.onloadedmetadata=async()=>{
+ if(version!==revision)return;
+ if(!Number.isFinite(audio.duration)||audio.duration<=0){audio.onerror();return}
+ $('duration').textContent=fmt(audio.duration);
+ let gaps=null;
+ if(file)try{gaps=await pauses(file)}catch{}
+ if(version!==revision)return;
+ align=gaps;voiceLoading=false;voiceOn=true;syncUI();build()
+ };
+ audio.src=url
+}
+samples.story.scenes.forEach((v,i)=>{v.signboard='LUTONG MIGUEL';if(i===0||i===5)v.props=['table','meal','cup']});
+function setSample(name){
+ $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');generate()
+}
+$('generate').onclick=()=>generate(true);$('play').onclick=()=>playing?stop():start(t);
+$('replay').onclick=()=>start(0);$('scrub').oninput=e=>seek(+e.target.value);
+$('mute').onclick=()=>{muted=!muted;if(speakerOut)speakerOut.gain.value=muted?0:1;$('mute').textContent=muted?'Unmute':'Mute'};
+$('audioFile').onchange=e=>{let f=e.target.files[0];if(!f)return;setAudio(f,f.name);build();e.target.value=''};
+$('clear').onclick=()=>{setAudio(null,'No audio selected');build()};

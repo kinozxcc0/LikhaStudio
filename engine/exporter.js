@@ -1,0 +1,32 @@
+function lock(val){
+ recording=val;document.body.classList.toggle('recording',val);$('lock').inert=val;
+ for(const el of document.querySelectorAll('figure button,#scrub'))el.disabled=val;
+ if(val)$('export').textContent='Cancel export';else exportLabel()
+}
+let cancel=false;
+function finish(abort){cancel=abort;stop();if(rec&&rec.state!=='inactive'){rec.stop()}else lock(false)}
+$('export').onclick=async()=>{
+ if(recording){finish(true);return}
+ if(voiceLoading||!generate())return;
+ if(!window.MediaRecorder||!canvas.captureStream){msg('Use an up-to-date version of Chrome to export videos.');return}
+ let stream;
+ try{
+ cancel=false;$('dl').hidden=true;if(hasMix()&&!muted)await sound();if(voiceOn){audio.currentTime=0;if(audio.readyState<3)await Promise.race([new Promise(done=>audio.addEventListener('canplay',done,{once:true})),new Promise(done=>setTimeout(done,1600))])}stream=canvas.captureStream(30);if(hasMix()&&!muted)stream.addTrack(out.stream.getAudioTracks()[0]);
+ let mime=['video/mp4;codecs=avc1.42E028,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ if(!mime)throw Error('This browser does not support a compatible video format.');
+ rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});
+ const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onerror=()=>{finish(true);msg('Video encoding failed in this browser.')};
+ rec.onstop=()=>{
+ stream.getVideoTracks().forEach(tr=>tr.stop());lock(false);
+ if(cancel||!chunks.length){msg('No video was saved.');return}
+ let ext=mime.includes('mp4')?'mp4':'webm';
+ if(lastURL)URL.revokeObjectURL(lastURL);lastURL=URL.createObjectURL(new Blob(chunks,{type:mime.split(';')[0]}));
+ let a=$('dl');a.href=lastURL;a.download='LikhaStudio2.5DMaker.'+ext;a.textContent='Download '+ext.toUpperCase();a.hidden=false;msg('Export complete.');a.click()
+ };
+ lock(true);rec.start(1000);await start(0);if(recording)msg('Exporting '+(mime.includes('mp4')?'MP4':'WebM')+'. Keep this tab open.'+(muted?' Audio is muted.':''))
+ }catch(e){stream?.getVideoTracks().forEach(tr=>tr.stop());lock(false);msg('Export failed. '+e.message)}
+};
+const demoVoice=null;
+samples.story=DEMO_SCENE;setSample('story');
+document.fonts.load('1000 37px LikhaRound').then(()=>{if(!playing)paintFrame(t)});

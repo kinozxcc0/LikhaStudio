@@ -1,0 +1,44 @@
+function layout(r,focus){
+ const list=focus?r.people.filter(a=>a.name===r.camera):r.people,n=list.length;
+ const rows=n<=3?1:n<=8?2:3,cols=Math.ceil(n/rows);
+ const k=n<3?1:n===3?.78:n<=4?.72:n<=6?.64:n<=8?.54:.46;
+ return list.map((person,i)=>{
+ const row=Math.floor(i/cols),count=min(cols,n-row*cols),depth=rows-1-row;
+ const x=270+(i%cols-(count-1)/2)*(count===1?0:count===2?238:count===3?174:129);
+ const left=x===270?person.left:x>270;
+ return {...person,left,x,y:716-depth*(k*347+4),k:k*(person.girl?.965:1)*(1-depth*.042)}
+ })
+}
+function build(){
+ $('dl').hidden=true;stop();t=0;idx=-1;let t0=0;
+ const times=timings(data.scenes);
+ if(tl)tl.kill();tl=gsap.timeline({paused:true});cam={zoom:1,pos:0,dip:0};
+ shots=data.scenes.map((r,i)=>{
+ const seconds=times[i]-t0,focus=!cameras.includes(r.camera),pan=['pan','pan_left','pan_right'].includes(r.camera),group=r.people.length>=3;
+ const detail=focus?2.30:group?1.075:r.people.length===2?1.16:1.36;
+ let from={zoom:1,pos:0,dip:0},to={zoom:1.032,pos:0,dip:0};
+ if(focus){from={zoom:2.06,pos:0,dip:-12};to={zoom:2.33,pos:0,dip:-18}}
+ else if(['push','slow_zoom'].includes(r.camera)){to.zoom=r.camera==='slow_zoom'?(1+detail)/2:detail}
+ else if(r.camera==='pull'){from.zoom=detail;to.zoom=1}
+ else if(pan){let shift=group?7:26;if(r.camera==='pan_right')shift=-shift;from={zoom:1.13,pos:shift,dip:0};to={zoom:1.13,pos:-shift,dip:0}}
+ else if(['tilt_up','tilt_down'].includes(r.camera)){const d=r.camera==='tilt_up'?24:-24;from={zoom:1.12,pos:0,dip:-d};to={zoom:1.12,pos:0,dip:d}}
+ tl.set(cam,from,t0);tl.to(cam,{...to,duration:seconds,ease:'sine.inOut'},t0);
+ r.layout=layout(r,focus);
+ let shot={...r,seconds,start:t0,end:t0+seconds,chunks:[]};
+ let words=r.text.replace(/,/g,' ').replace(/["“”„«»]/g,'').trim().split(/\s+/).flatMap(w=>w.match(/.{1,23}/gu)||[]);let line='';
+ for(const word of words){if(line&&(line.length+word.length>17||line.split(' ').length===3)){shot.chunks.push(line);line=''}line+=(line?' ':'')+word}
+ shot.chunks.push(line);
+ if(shot.chunks.length>1&&line.length<=4){
+ const before=shot.chunks.at(-2);
+ if((before+' '+line).length<=23){shot.chunks.pop();shot.chunks[shot.chunks.length-1]=before+' '+line}
+ else if(before.includes(' ')){let a=before.split(' ');shot.chunks[shot.chunks.length-1]=a.pop()+' '+line;shot.chunks[shot.chunks.length-2]=a.join(' ')}
+ }
+ let weight=0;
+ shot.breaks=shot.chunks.map(line=>weight+=wordWeight(line));
+ shot.breaks=shot.breaks.map(v=>v/weight);
+ t0+=seconds;return shot
+ });
+ total=t0;$('scrub').max=total;
+ cache.clear();plate('sky',sky);
+ paintFrame(0)
+}

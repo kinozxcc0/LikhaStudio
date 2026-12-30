@@ -1,0 +1,15 @@
+Initial feedback: 
+{
+  places: 58,
+  props: 86,
+  animals: 12,
+  vehicles: 10,
+  effects: 14,
+  hair: 17,
+  faces: 9,
+  eyes: 8,
+  actions: 35,
+  clothingPresets: 12
+}
+PASS: legacy JSON accepted, shots: 74
+PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 1242513

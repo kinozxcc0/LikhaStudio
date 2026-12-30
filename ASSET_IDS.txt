@@ -1,0 +1,40 @@
+Locations (58):
+karinderya, baryo, palengke, terminal, sari_sari, closed_shop, house, kitchen, city, alley, classroom, library, office, cafe, restaurant, clinic, bedroom, living_room, grocery, bakery, beach, farm, park, forest, mountain, riverside, hospital, hospital_ward, hospital_corridor, pharmacy, bookstore, hardware_store, convenience_store, school_hall, school_gate, municipal_hall, church, community_center, bus_stop, jeepney_stop, town_plaza, street_corner, roadside, fishing_dock, rice_field, garden, countryside, waterfall, lake, coast, playground, campground, computer_lab, science_lab, workshop, observatory, gym, laundry
+
+Props (88):
+envelope, letter, money, coins, sign, bayong, vegetables, basket, meal, rice, adobo, soup, plate, pot, lunchbox, tissue, heart, frame, gift, key, clock, book, phone, cup, laptop, pencil, spoon, broom, bag, bottle, bread, apple, ball, flower, hospital_bed, flowers, medicine, handkerchief, stethoscope, syringe, thermometer, medical_kit, clipboard, iv_stand, wheelchair, umbrella, backpack, school_board, notebook, calculator, camera, flashlight, hammer, wrench, paintbrush, scissors, potted_plant, water_bottle, microphone, headphones, radio, telescope, microscope, globe, banana, mango, coconut, fish, chicken, carrot, tomato, candle, lantern, traffic_cone, road_sign, bench, door, window, pillow, blanket, suitcase, shopping_bag, parcel, calendar, certificate, basketball, table, chair
+
+Animals (12):
+dog, cat, chicken, duck, bird, goat, cow, carabao, rabbit, pig, fish, butterfly
+
+Vehicles (10):
+jeepney, tricycle, bus, car, truck, ambulance, bicycle, motorcycle, boat, van
+
+Effects (14):
+rain, lightning, snow, fog, wind, dust, sparkles, fireflies, bubbles, confetti, leaves, sun_rays, vignette, steam
+
+Weather (6):
+clear, rain, storm, snow, fog, wind
+
+Hairstyles (17):
+messy, ponytail, bob, bun, sidepart, cap, bald, curls, long, crop, pixie, buzzcut, mohawk, braid, double_bun, swept, spiky
+
+Faces (9):
+round, oval, square, heart, wide, narrow, diamond, pear, long_face
+
+Eyes (8):
+round, almond, soft, small, large, narrow, droopy, bright
+
+Clothing (12):
+nurse_uniform, doctor_coat, student_uniform, teacher_outfit, chef_uniform, farmer_outfit, raincoat, mechanic_uniform, office_uniform, casual_dress, sportswear, security_uniform
+
+Tops (8):
+classic, tee, hoodie, cardigan, polo, apron, uniform, barong
+
+Accessories (8):
+none, tie, badge, earrings, headband, scarf, bowtie, necklace
+
+ExpressionAliases (6):
+proud, confused, excited, tired, serious, embarrassed
+
+Actions and cameras: see engine/animations.js. The asset IDs include shared template variants and aliases, not individually illustrated objects.
