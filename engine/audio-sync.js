@@ -50,9 +50,9 @@ $('removeMusic').onclick=()=>{stop();bg=null;$('musicRow').hidden=true};
 let sampleOn=false,voiceLoading=false,align=null;
 function syncUI(){
  $('clear').hidden=!voiceOn&&!voiceLoading;
- $('sync').textContent=voiceLoading?'Syncing…':voiceOn?'Estimated sync':'Auto-sync';
+ $('sync').textContent=voiceLoading?'Syncing…':voiceOn?(data?.scenes?.every(v=>v.timing==='manual')?'Manual scene sync':'Estimated sync'):'Auto-sync';
  $('sync').classList.toggle('ready',voiceOn);
- $('sync').title=align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
+ $('sync').title=data?.scenes?.every(v=>v.timing==='manual')?'Scene timing supplied by JSON; captions are estimated from speech gaps':align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
  $('export').disabled=voiceLoading;
 }
 function timings(scenes){
@@ -83,10 +83,10 @@ async function pauses(file){
  }
  const sorted=levels.slice().sort((a,b)=>a-b),pct=q=>sorted[Math.floor(q*sorted.length)];
  const threshold=max(.001,min(pct(.9)*.17,pct(.1)*2+pct(.9)*.055));
- let start=-1;const gaps=[];
+ let start=-1;const gaps=[],ranges=[];
  levels.forEach((v,i)=>{
  if(v<threshold){if(start<0)start=i}
- else{if(start>0&&i-start>=6)gaps.push((start+i)*.01);start=-1}
+ else{if(start>=0&&i-start>=6){gaps.push((start+i)*.01);ranges.push([start*.02,i*.02])}start=-1}
  });
- return gaps.length?gaps:null
+ gaps.ranges=ranges;return gaps.length?gaps:null
 }

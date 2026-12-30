@@ -42,18 +42,30 @@ function item(v,time=0,title='LUTONG MIGUEL'){
  default:smallProp(v)
  }
 }
-function furniture(props,r,t,p){
- let ids=props.map(o=>typeof o==='string'?o:o.type);
- if(ids.includes('chair')){rect(-66,17,132,115,'#905835',9,ink,3);for(let d of [-1,1])rect(49*d,134,9,92,'#96532e')}
- const tabletop=ids.some(o=>['table','rice','soup','pot','plate','meal','adobo','coins'].includes(o));
- if(tabletop){
- for(const d of [-1,1])rect(166*d-8,165,17,89,'#75452c',4,ink,2);
- rect(-198,138,396,32,'#8f502e',5,ink,3);rect(-207,106,414,49,'#dc9251',8,'#623526',3);
- for(let y of [120,138])line(-201,y,201,y,'#aa693e',2)
- }
+function tabletopIds(props){return props.some(o=>['table','rice','soup','pot','plate','meal','adobo','coins'].includes(o.type||o))}
+function sceneChair(x){
+ const y=239;
+ oval(x,y+4,48,7,'#47253740');
+ rect(x-40,48,80,84,'#925a39',5,ink,2);
+ for(const d of [-1,1])rect(x+d*32-4,126,8,y-126,'#795136',3,ink,1.5);
+ rect(x-47,118,94,16,'#c98b54',4,ink,2)
+}
+function furniture(props,r,t,p,objectOnly=false){
  const list=props.filter(o=>!['chair','table'].includes(o.type||o));
+ const tabletop=!objectOnly&&tabletopIds(props);
+ if(tabletop){
+ oval(0,247,206,13,'#47253738');
+ for(const d of [-1,1]){
+   rect(d*174-8,147,17,96,'#75452c',4,ink,2);
+   rect(d*145-5,147,10,84,'#895f40',3,ink,1.3);
+ }
+ rect(-198,136,396,28,'#8f502e',5,ink,3);
+ rect(-207,106,414,31,'#dc9251',8,'#623526',3);
+ line(-199,121,199,121,'#aa693e',2);
+ }
  list.forEach((o,j)=>{
- const kind=o.type||o,x=o.x!=null?o.x-270:(j-(list.length-1)/2)*min(106,348/list.length),y=o.y!=null?o.y-472:tabletop?119:145;
- at(x+(o.move==='slide'?(1-p)*94:0),y,()=>item(kind,t,o.label||r.signboard||undefined),0,o.scale??min(1.2,3.6/list.length))
+ const kind=o.type||o,x=o.x!=null?o.x-270:(j-(list.length-1)/2)*min(106,348/Math.max(1,list.length)),
+ y=o.y!=null?o.y-472:objectOnly?127:tabletop?119:145;
+ at(x+(o.move==='slide'?(1-p)*94:0),y,()=>item(kind,t,o.label||r.signboard||undefined),0,o.scale??min(1.2,3.6/Math.max(1,list.length)))
  })
 }

@@ -137,8 +137,8 @@ function stall(place,signboard,light){
  line(top,258,x,329,'#392a352e',1.6)}
  rect(6,262,528,11,'#392c30');rect(20,178,500,88,'#51322d',10);
  rect(24,172,492,86,market?'#983727':'#134b49',7,'#723824',4);rect(31,179,478,72,null,5,'#ffd678',2);
- label(signboard??(market?'PALENGKE':'KARINDERYA'),270,224,38,'#fff2bb',439);
- label(market?'G U L A Y   •   P R U T A S':'K A R I N D E R Y A',270,244,11,'#ffd072',405);
+ label(signboard??(market?'PALENGKE':'KARINDERYA'),270,market?224:231,market?38:32,'#fff2bb',439);
+ if(market)label('G U L A Y   •   P R U T A S',270,244,11,'#ffd072',405);
  pot(31,607,1.27);pot(525,600,1.42)
  }
  for(let i=-6;i<22;i++){let x=i*36,y=86-.00054*(x-249)**2;poly([x,y,x+31,y+(250-x)*.038,x+15,y+38],['#ef503b','#ffce54','#f6ede1','#147e79'][(i+8)%4])}

@@ -45,6 +45,7 @@ function paintFrame(sec,forced){
  if(voiceOn&&t>=audio.duration)a=0;
  if(r.camera==='feet')footsteps(p);
  else if(r.camera!=='object')at(270+cam.pos*z,472+cam.dip,()=>{
+ if(r.props?.some(o=>(o.type||o)==='chair')){const occupied=r.layout.some(a=>a.x>325);sceneChair(occupied?-119:119)}
  for(const {name,x,y,k,left,action} of r.layout){
  if(['sit','eat'].includes(action)){rect(x-270-44*k,y-472-78*k,88*k,12*k,'#875332',3);rect(x-270-35*k,y-472-68*k,9*k,68*k,'#875332');rect(x-270+26*k,y-472-68*k,9*k,68*k,'#875332');}
  const shift=action==='walk'?(left?1:-1)*(1-p)*(r.layout.length>2?12:r.layout.length===2?33:145):0;
@@ -52,8 +53,8 @@ function paintFrame(sec,forced){
  }
  },0,z);
  if(r.camera!=='feet'&&r.props?.length){
- if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
- else at(270,472,()=>furniture(r.props,r,t,p))
+ if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
+ else at(270+cam.pos*z,472+cam.dip,()=>furniture(r.props,r,t,p),0,z)
  }
  drawEffects(r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);

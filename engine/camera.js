@@ -36,9 +36,23 @@ function build(){
  let weight=0;
  shot.breaks=shot.chunks.map(line=>weight+=wordWeight(line));
  shot.breaks=shot.breaks.map(v=>v/weight);
+ // Approximate chunk boundaries in voiced time, not time spent in pauses.
+ if(voiceOn&&align?.ranges?.length&&shot.chunks.length>1){
+  const spans=align.ranges.filter(([a,b])=>b>shot.start&&a<shot.end).map(([a,b])=>[max(shot.start,a),min(shot.end,b)]);
+  let cursor=shot.start,voiced=[];
+  for(const [a,b] of spans){if(a>cursor)voiced.push([cursor,a]);cursor=max(cursor,b)}
+  if(cursor<shot.end)voiced.push([cursor,shot.end]);
+  const speech=voiced.reduce((n,[a,b])=>n+b-a,0);
+  if(speech>.3)shot.breaks=shot.breaks.map((frac,j)=>{
+   if(j===shot.breaks.length-1)return 1;
+   let remain=frac*speech;
+   for(const [a,b] of voiced){if(remain<=b-a)return s((a+remain-shot.start)/seconds);remain-=b-a}
+   return 1
+  });
+ }
  t0+=seconds;return shot
  });
- total=t0;$('scrub').max=total;
+ total=t0;$('scrub').max=total;syncUI();
  cache.clear();plate('sky',sky);
  paintFrame(0)
 }
