@@ -85,6 +85,15 @@ function furniture(props,r,t,p,objectOnly=false){
  list.forEach((o,j)=>{
  const kind=o.type||o,x=o.x!=null?o.x-270:(j-(list.length-1)/2)*min(106,348/Math.max(1,list.length)),
  y=o.y!=null?o.y-472:objectOnly?127:tabletop?119:145;
- at(x+(o.move==='slide'?(1-p)*94:0),y,()=>item(kind,t,o.label||r.signboard||undefined),0,o.scale??min(1.2,3.6/Math.max(1,list.length)))
+ const k=o.scale??min(1.2,3.6/Math.max(1,list.length));
+ // Paper/book assets lie flat on the tabletop, not upright over its front.
+ const flat=tabletop&&['book','notebook','letter','envelope','clipboard','certificate','calendar','money','pencil'].includes(kind)&&y>=95&&y<=150;
+ if(!tabletop&&['book','notebook'].includes(kind)&&y>195){
+  at(x,y,()=>item(kind,t,o.label||r.signboard||undefined),-.12,k,k*.5)
+ }else if(flat){
+  const fy=min(120,max(110,y));
+  at(x,fy+4,()=>oval(0,0,27,5,'#523b293b'),0,k);
+  at(x,fy,()=>item(kind,t,o.label||r.signboard||undefined),0,k,k*.43)
+ }else at(x+(o.move==='slide'?(1-p)*94:0),y,()=>item(kind,t,o.label||r.signboard||undefined),0,k)
  })
 }

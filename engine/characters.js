@@ -1,15 +1,15 @@
 function drawActor(name,x,y,k,r,t,p,power){
 const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfit,hem}=person,
  active=r.speaker===name||r.speaker==='Narrator',
- walk=['walk','run'].includes(action),laugh=action==='laugh',mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
+ walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action),mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
  crying=action==='cry'||action==='wipe'||mood==='cry',sad=crying||mood==='sad'||mood==='worried',angry=mood==='angry',shy=mood==='shy',wow=mood==='shocked',
  beat=Math.sin(PI*p),bounce=sin(t*3.7+phase),step=sin(t*(action==='run'?19:11)+phase),dark=person.hair,
  hop=action==='jump'?abs(sin(t*4))*65:action==='dance'?abs(sin(t*7))*18:walk?abs(step)*7:laugh?abs(sin(t*14))*9:wow?10*sin(PI*s(p*6)):0,
- up=hop+bounce*1.4+(crying?2.8*sin(t*12)+1.8*sin(t*18):0), talk=active&&r.speaker!=='Narrator'&&action!=='idle';
+ up=hop+bounce*1.4+(crying?2.8*sin(t*12)+1.8*sin(t*18):0), talk=active&&r.speaker!=='Narrator'&&!['idle','text_phone'].includes(action);
  oval(x-37*k,y+4,91*k,10*k,'#47253759',null,0,-.047);oval(x,y+2,51*k,6*k,'#31183245');
  at(x,y,()=>{
  for(const side of [-1,1]){
- const seated=['sit','eat'].includes(action);
+ const seated=['sit','eat','sit_laugh'].includes(action);
  const foot=side*17+(walk?side*30*step:0), lift=walk?max(0,side*cos(11*t+phase))*20:0;
  if(seated){poly([side*16,-103-up,side*43,-65,side*43,-6],null,'#000',7);oval(side*43,-5,13,6.5,'#000');continue;}
  poly([side*16,-103-up,side*18+(walk?14+side*step*15:0),-58-lift*.65,foot,-6-lift],null,'#000',7);
@@ -100,6 +100,7 @@ for(const d of [-1,1]){
  else if(action==='cook'&&right){x=48+26*sin(t*4);y=-139+12*cos(t*4)}
  else if(action==='eat'&&right){x=38-34*cycle;y=-118-80*cycle}
  else if(action==='drink'&&right){x=48-24*cycle;y=-135-64*cycle}
+ else if(action==='text_phone'){x=right?22:-15;y=-152+(right?0:3*sin(t*5));hand='fist'}
  else if((action==='phone'||action==='think')&&right){x=action==='phone'?65:19;y=action==='phone'?-221:-191+2*pulse}
  else if((action==='give'||action==='receive')&&right){x=57+(person.girl?66:62)*sin(PI*p);y=-135-22*sin(PI*p);hand='open'}
  else if(twoHand||action==='read'||action==='hold'&&!grip){x=d*(grip==='sign'?53:32);y=-141+4*bounce}
@@ -119,15 +120,15 @@ const {x:hx,y:hy}=joints[1];
 const transfer=r.layout.length===2&&r.layout.find(q=>q.action==='give'&&q.hold);
 const exchange=transfer&&r.layout.some(q=>q.action==='receive'&&!q.hold);
 const carried=exchange&&action==='give'?(p<.5?grip:null):exchange&&action==='receive'?(p>=.5?transfer.hold:null):grip;
-const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
+const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
 if(held){
  const lift=held==='bayong'?22:held==='cup'?-1:held==='phone'?-9:0;
- const center=twoHand||['read','type','count'].includes(action);
+ const center=twoHand||['read','type','count','text_phone'].includes(action);
  const roll=action==='cook'?PI+sin(t*4)*.4:action==='drink'?-.56*cycle:action==='eat'?-.7:action==='sweep'?-.32+pulse*.32:.055*pulse;
  at(center?0:hx,hy+lift,()=>{
  if(person.left&&['sign','money'].includes(held))c.scale(-1,1);
  item(held,t,r.signboard||undefined)
- },roll,held==='sign'?1.15:held==='broom'?1.75:held==='tissue'?.55:.88)
+ },roll,held==='sign'?1.15:held==='broom'?1.75:held==='tissue'?.55:action==='text_phone'?1.14:.88)
 }
 for(const {x,y,hand,d} of joints){
  at(x,y,()=>{

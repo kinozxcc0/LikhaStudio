@@ -26,7 +26,7 @@ function paintFrame(sec,forced){
  at(270+cam.pos*k*depth,472+cam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
  }
  layer('sky',.36);
- if(r.camera==='object'){layer(r.bgKey,.87);}else if(r.layout.length>3){
+ if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
  at(270+cam.pos*z*.7,472,()=>{
  c.drawImage(key,0,0,key.width,1332,-435,-472,870,edge);
@@ -44,15 +44,15 @@ function paintFrame(sec,forced){
  if(a==null)a=.22+.78*abs(sin(14*t)*cos(4*t));
  if(voiceOn&&t>=audio.duration)a=0;
  if(r.camera==='feet')footsteps(p);
- else if(r.camera!=='object')at(270+cam.pos*z,472+cam.dip,()=>{
+ else if(!['object','phone_screen'].includes(r.camera))at(270+cam.pos*z,472+cam.dip,()=>{
  if(r.props?.some(o=>(o.type||o)==='chair')){const occupied=r.layout.some(a=>a.x>325);sceneChair(occupied?-119:119)}
  for(const {name,x,y,k,left,action} of r.layout){
- if(['sit','eat'].includes(action)){rect(x-270-44*k,y-472-78*k,88*k,12*k,'#875332',3);rect(x-270-35*k,y-472-68*k,9*k,68*k,'#875332');rect(x-270+26*k,y-472-68*k,9*k,68*k,'#875332');}
+ if(['sit','eat','sit_laugh'].includes(action)){rect(x-270-44*k,y-472-78*k,88*k,12*k,'#875332',3);rect(x-270-35*k,y-472-68*k,9*k,68*k,'#875332');rect(x-270+26*k,y-472-68*k,9*k,68*k,'#875332');}
  const shift=action==='walk'?(left?1:-1)*(1-p)*(r.layout.length>2?12:r.layout.length===2?33:145):0;
  drawActor(name,x+shift-270,y-472,k,r,t,p,a)
  }
  },0,z);
- if(r.camera!=='feet'&&r.props?.length){
+ if(!['feet','phone_screen'].includes(r.camera)&&r.props?.length){
  if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
  else at(270+cam.pos*z,472+cam.dip,()=>furniture(r.props,r,t,p),0,z)
  }
@@ -60,6 +60,7 @@ function paintFrame(sec,forced){
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
  for(let j=0;j<21;j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
  
+ if(r.camera==='phone_screen')drawPhoneScreen(r);
  let j=r.breaks.findIndex(end=>end>p);if(j<0)j=r.chunks.length-1;
  const cue=r.cues?.find(q=>t-r.start>=q.start&&t-r.start<q.end);
  const txt=r.cues?(cue?.text||''):(r.chunks[j]||'');
@@ -80,4 +81,35 @@ function drawSpeechBubble(r){
  if(lineText)rows.push(lineText);const size=rows.length>7?18:22, rowH=size+6, h=rows.length*rowH+28, y=760-h/2;
  c.save();rect(36,y,468,h,'#fffaf0',17,ink,3);if(r.speaker!=='Narrator')poly([250,y,268,y-18,286,y],'#fffaf0',ink,2);
  c.font='bold '+size+'px Arial';c.textAlign='center';c.fillStyle=ink;for(let i=0;i<rows.length;i++)c.fillText(rows[i],270,y+22+i*rowH,430);c.restore();
+}
+
+function drawPhoneScreen(r){
+ const m=r.phoneMessage;
+ c.save();
+ rect(0,0,540,960,'#101525ab');
+ oval(270,720,151,18,'#0d122a66');
+ rect(100,85,340,648,'#21252b',39,'#11141a',4);
+ rect(109,94,322,630,'#f4f6f4',31);
+ rect(109,94,322,111,'#dfeae8',30);
+ rect(109,145,322,60,'#dfeae8');
+ rect(226,104,88,14,'#252a31',7);
+ c.font='600 15px Arial'; c.fillStyle='#364653';c.textAlign='left';c.fillText('9:41',131,127);
+ c.strokeStyle='#526c6e';c.lineWidth=2;c.strokeRect(386,118,20,9);rect(388,120,15,5,'#526c6e',1);
+ oval(151,166,20,20,'#638b88');
+ c.font='bold 22px Arial';c.textAlign='center';c.fillStyle='#fff';c.fillText(m.sender.charAt(0).toUpperCase(),151,173);
+ c.textAlign='left';c.fillStyle='#263942';c.font='bold 23px Arial';c.fillText(m.sender,182,174,216);
+ line(120,205,420,205,'#bdcfcb',1.5);
+ c.textAlign='center';c.font='15px Arial';c.fillStyle='#687b80';c.fillText('Ngayong gabi',270,239);
+ c.font='22px Arial';c.textAlign='left';
+ const lines=[];let lineText='';
+ for(const word of m.text.split(/\s+/)){let next=lineText?lineText+' '+word:word;if(c.measureText(next).width>244&&lineText){lines.push(lineText);lineText=word}else lineText=next}
+ if(lineText)lines.push(lineText);
+ let h=30+lines.length*31;
+ rect(126,266,273,h,'#dcebe7',15);
+ c.fillStyle='#203935';for(let i=0;i<lines.length;i++)c.fillText(lines[i],142,294+i*31,242);
+ c.font='14px Arial';c.fillStyle='#748684';c.fillText('Natanggap',131,266+h+24);
+ rect(125,647,290,43,'#e4e9e7',21);
+ c.font='17px Arial';c.fillStyle='#758381';c.fillText('Mensahe…',145,674);
+ rect(224,707,92,5,'#393c40',3);
+ c.restore();
 }
