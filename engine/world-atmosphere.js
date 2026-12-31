@@ -10,6 +10,8 @@ const WORLD_ATMOSPHERE={
   if(exterior&&!l.night&&l.blend<.6){
    const x=l.side<0?90:450,y=80+(1-l.elev)*210,g=c.createRadialGradient(x,y,10,x,y,420);
    g.addColorStop(0,l.sun+'25');g.addColorStop(.45,l.sun+'0c');g.addColorStop(1,l.sun+'00');rect(0,0,540,780,g);
+   // Wide, soft shafts: an inexpensive artistic atmospheric scattering effect, not a ray march.
+   c.globalCompositeOperation='screen';for(let j=0;j<3;j++){let xx=x+(j-1)*30,dx=(l.side<0?1:-1)*(58+j*35);let beam=c.createLinearGradient(xx,y,xx+dx,y+590);beam.addColorStop(0,l.sun+'20');beam.addColorStop(.45,l.sun+'0b');beam.addColorStop(1,l.sun+'00');poly([xx-3,y,xx+3,y,xx+dx+28,y+590,xx+dx-28,y+590],beam);}c.globalCompositeOperation='source-over';
   }
   if(l.blend>.4&&exterior){const g=c.createLinearGradient(0,255,0,790);g.addColorStop(0,l.horizon+'00');g.addColorStop(.36,l.horizon+'24');g.addColorStop(1,l.horizon+'00');rect(0,255,540,535,g)}
   c.restore()

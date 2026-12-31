@@ -17,7 +17,7 @@ function skyRGB(hex){return hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255)
 function skyMix(a,b,k){return '#'+skyRGB(a).map((x,i)=>Math.round((x*(1-k)+skyRGB(b)[i]*k)*255).toString(16).padStart(2,'0')).join('')}
 function getSkyLook(light,weather){
  const l=SKY_PRESETS[light]||SKY_PRESETS.day,w=SKY_WEATHER[weather]||SKY_WEATHER.clear;
- return {...l,...w,night:light==='night',top:skyMix(l.top,w.color,w.blend),mid:skyMix(l.mid,w.color,w.blend*.8),horizon:skyMix(l.horizon,w.color,w.blend*.65),opacity:Math.min(.48,l.opacity+w.blend*.16),tint:skyMix(l.tint,w.color,w.blend)};
+ return {...l,...w,weather:weather||"clear",night:light==='night',top:skyMix(l.top,w.color,w.blend),mid:skyMix(l.mid,w.color,w.blend*.8),horizon:skyMix(l.horizon,w.color,w.blend*.65),opacity:Math.min(.48,l.opacity+w.blend*.16),tint:skyMix(l.tint,w.color,w.blend)};
 }
 let skyBakeLook=getSkyLook('day','clear');
 function skyWindow(x,y,w,h){
@@ -37,12 +37,12 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*4375.45);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){float n=0.,a=.51;mat2 r=mat2(.80,-.60,.60,.80);for(int k=0;k<5;k++){n+=a*noise(p);p=r*p*2.03+vec2(8.7,4.1);a*=.50;}return n;}
 vec3 linearize(vec3 p){return pow(p,vec3(2.2));}
-void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 sky=mix(linearize(uHorizon),linearize(uMid),smoothstep(0.,.42,h));sky=mix(sky,linearize(uTop),smoothstep(.18,.95,h));vec3 sun=normalize(vec3(uLight.x*.32,uLight.y*.76,.85));float a=max(dot(d,sun),0.);float disk=smoothstep(.99982,.99995,a);float glow=pow(a,18.)*.25+pow(a,130.)*.50;vec3 radiance=sky+linearize(uSun)*(glow*(1.-uBlend)*(1.-uNight*.85)+disk*(uNight>.5?1.1:5.0));
+void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 sky=mix(linearize(uHorizon),linearize(uMid),smoothstep(0.,.42,h));sky=mix(sky,linearize(uTop),smoothstep(.18,.95,h));vec3 sun=normalize(vec3(uLight.x*.32,uLight.y*1.25,.85));float a=max(dot(d,sun),0.);float disk=smoothstep(.99978,.99993,a);float glow=pow(a,22.)*.31+pow(a,165.)*.72;if(uNight>.5){vec3 moonShift=normalize(sun+vec3(.015,.009,0.));disk*=1.-.88*smoothstep(.99979,.99996,dot(d,moonShift));}vec3 radiance=sky+linearize(uSun)*(glow*(1.-uBlend)*(1.-uNight*.85)+disk*(uNight>.5?1.1:5.0));
 vec2 q=vec2(atan(d.x,d.z),d.y);if(uNight>.5){vec2 cells=q*vec2(220.,180.);vec2 f=fract(cells)-.5;float star=step(.988,hash(floor(cells)))*(1.-smoothstep(.04,.18,length(f)));radiance+=star*vec3(.7,.82,1.)*smoothstep(.04,.26,h)*(1.-uBlend);}
 for(int i=0;i<3;i++){float j=float(i);vec2 p=vec2(q.x*5.4,q.y*8.1)*(1.+j*.46)+vec2(j*9.7+uTime*.006*uSpeed*(1.+j*.50),uTime*.003*uSpeed);p+=vec2(fbm(p*.7),fbm(p*.8+12.))*1.3;
 float n=fbm(p);float lit=fbm(p+vec2(-uLight.x*.16,.14));float cutoff=.61-uCover*.26;float band=smoothstep(.02+j*.055,.18+j*.06,h)*(1.-smoothstep(.72+j*.03,.99,h));float dens=smoothstep(cutoff,cutoff+.16,n)*band*(.56+j*.09);
-vec3 cc=mix(vec3(.34,.42,.52),vec3(1.12,1.08,.98),smoothstep(-.11,.13,n-lit+.025));cc=mix(cc,linearize(uHorizon)*.73+.09,.20+uBlend*.40);cc*=1.-uNight*.82;cc+=linearize(uSun)*pow(a,16.)*.28*(1.-uBlend);radiance=mix(radiance,cc,dens);}
-radiance=radiance/(1.+radiance*.23);gl_FragColor=vec4(pow(max(radiance,vec3(0.)),vec3(1./2.2)),1.);}`;
+float edge=smoothstep(cutoff,cutoff+.035,n)*(1.-smoothstep(cutoff+.035,cutoff+.13,n));vec3 cc=mix(vec3(.23,.32,.45),vec3(1.25,1.20,1.09),smoothstep(-.10,.12,n-lit+.025));cc+=linearize(uSun)*edge*pow(a,9.)*.48*(1.-uBlend);cc=mix(cc,linearize(uHorizon)*.73+.09,.20+uBlend*.40);cc*=1.-uNight*.82;cc+=linearize(uSun)*pow(a,16.)*.28*(1.-uBlend);radiance=mix(radiance,cc,dens);}
+radiance=radiance/(1.+radiance*.24);gl_FragColor=vec4(pow(max(radiance,vec3(0.)),vec3(1./2.2)),1.);}`;
 const SKY_DOME=(()=>{
  let cv,gl,program,loc,vertex,index,count=0,failed=false,stamp='',lastMode='canvas';
  function init(){

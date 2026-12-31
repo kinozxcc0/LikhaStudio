@@ -137,3 +137,6 @@ auto, wide, push, pan, object, phone_screen, feet, pull, pan_left, pan_right, ti
 SCRIPT: [paste narrator and dialogue]
 VOICE TIMESTAMPS: [paste measured shot or phrase times, if available]
 CHARACTER PRESETS: [choose matching characters]
+
+## Phase 1 R3 renderer notes
+Use the existing 58 place IDs and the unchanged story JSON schema. All 58 locations have a mesh layout; the default sample exercises them, and the Lighting & materials sample includes day/night/weather/water. Do not invent a JSON field for shader configuration. Use supported light/weather IDs, normal camera names and existing prop/action IDs. The renderer provides procedural materials, real static mesh shadows, water/wet-road planar reflections and atmospheric color with approved 2.5D characters. Reflections do not include moving actors; do not narrate a specific reflected character unless the user provides a corresponding visual. Do not claim photorealism, path tracing, or measured 60 FPS performance. The 1080 × 1920 60 FPS export target is unchanged.

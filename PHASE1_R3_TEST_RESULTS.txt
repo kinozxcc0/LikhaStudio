@@ -1,0 +1,152 @@
+R3 FINAL VALIDATION — native GLES shader rendering at 435 x 480 (all 58 mesh locations, background and foreground)
+PASS compile/link world and shadow shaders
+PASS native GLES render alley-fg 10902 10902
+PASS native GLES render alley 32361 32379
+PASS native GLES render bakery-fg 3342 3342
+PASS native GLES render bakery 18630 18648
+PASS native GLES render baryo-fg 11082 11082
+PASS native GLES render baryo 202029 202047
+PASS native GLES render beach-fg 1089 1089
+PASS planar mirrored geometry beach
+PASS native GLES render beach 16653 16653
+PASS native GLES render bedroom-fg 10902 10902
+PASS native GLES render bedroom 7380 7380
+PASS native GLES render bookstore-fg 3342 3342
+PASS native GLES render bookstore 17778 17796
+PASS native GLES render bus_stop-fg 11070 11076
+PASS native GLES render bus_stop 59949 59979
+PASS native GLES render cafe-fg 10902 10902
+PASS native GLES render cafe 12930 12960
+PASS native GLES render campground-fg 1953 1953
+PASS native GLES render campground 135783 135783
+PASS native GLES render church-fg 10902 10902
+PASS native GLES render church 20460 20460
+PASS native GLES render city-fg 11070 11076
+PASS planar mirrored geometry city
+PASS native GLES render city 70764 70788
+PASS native GLES render classroom-fg 3012 3012
+PASS native GLES render classroom 8484 8526
+PASS native GLES render clinic-fg 5664 5664
+PASS native GLES render clinic 10266 10272
+PASS native GLES render closed_shop-fg 3342 3342
+PASS native GLES render closed_shop 8730 8748
+PASS native GLES render coast-fg 1089 1089
+PASS planar mirrored geometry coast
+PASS native GLES render coast 20184 20184
+PASS native GLES render community_center-fg 3012 3012
+PASS native GLES render community_center 20442 20460
+PASS native GLES render computer_lab-fg 3012 3012
+PASS native GLES render computer_lab 9984 10020
+PASS native GLES render convenience_store-fg 3342 3342
+PASS native GLES render convenience_store 17622 17646
+PASS native GLES render countryside-fg 1953 1953
+PASS native GLES render countryside 88599 88611
+PASS native GLES render farm-fg 1953 1953
+PASS native GLES render farm 88599 88611
+PASS native GLES render fishing_dock-fg 1089 1089
+PASS planar mirrored geometry fishing_dock
+PASS native GLES render fishing_dock 178950 178950
+PASS native GLES render forest-fg 1953 1953
+PASS native GLES render forest 402420 402432
+PASS native GLES render garden-fg 3285 3285
+PASS native GLES render garden 265272 265272
+PASS native GLES render grocery-fg 690 690
+PASS native GLES render grocery 19752 19770
+PASS native GLES render gym-fg 390 390
+PASS native GLES render gym 4692 4716
+PASS native GLES render hardware_store-fg 690 690
+PASS native GLES render hardware_store 17022 17040
+PASS native GLES render hospital-fg 1953 1953
+PASS native GLES render hospital 71688 71718
+PASS native GLES render hospital_corridor-fg 5664 5664
+PASS native GLES render hospital_corridor 9984 9990
+PASS native GLES render hospital_ward-fg 5664 5664
+PASS native GLES render hospital_ward 16002 16008
+PASS native GLES render house-fg 10902 10902
+PASS native GLES render house 13812 13824
+PASS native GLES render jeepney_stop-fg 11070 11076
+PASS native GLES render jeepney_stop 61905 61947
+PASS native GLES render karinderya-fg 3342 3342
+PASS native GLES render karinderya 17520 17550
+PASS native GLES render kitchen-fg 3342 3342
+PASS native GLES render kitchen 9726 9726
+PASS native GLES render lake-fg 1089 1089
+PASS planar mirrored geometry lake
+PASS native GLES render lake 177762 177762
+PASS native GLES render laundry-fg 690 690
+PASS native GLES render laundry 10596 10596
+PASS native GLES render library-fg 3012 3012
+PASS native GLES render library 16860 16872
+PASS native GLES render living_room-fg 10902 10902
+PASS native GLES render living_room 14238 14238
+PASS native GLES render mountain-fg 1953 1953
+PASS native GLES render mountain 154542 154554
+PASS native GLES render municipal_hall-fg 3012 3012
+PASS native GLES render municipal_hall 14571 14595
+PASS native GLES render observatory-fg 10902 10902
+PASS native GLES render observatory 3786 3822
+PASS native GLES render office-fg 3012 3012
+PASS native GLES render office 9450 9468
+PASS native GLES render palengke-fg 690 690
+PASS native GLES render palengke 10665 10701
+PASS native GLES render park-fg 1953 1953
+PASS native GLES render park 131484 131484
+PASS native GLES render pharmacy-fg 3342 3342
+PASS native GLES render pharmacy 23640 23658
+PASS native GLES render playground-fg 1953 1953
+PASS native GLES render playground 131868 131868
+PASS native GLES render restaurant-fg 10902 10902
+PASS native GLES render restaurant 12984 13014
+PASS native GLES render rice_field-fg 1953 1953
+PASS native GLES render rice_field 89541 89553
+PASS native GLES render riverside-fg 1089 1089
+PASS planar mirrored geometry riverside
+PASS native GLES render riverside 178302 178302
+PASS native GLES render roadside-fg 10902 10902
+PASS native GLES render roadside 128097 128121
+PASS native GLES render sari_sari-fg 3342 3342
+PASS native GLES render sari_sari 10656 10662
+PASS native GLES render school_gate-fg 3012 3012
+PASS native GLES render school_gate 17385 17397
+PASS native GLES render school_hall-fg 10902 10902
+PASS native GLES render school_hall 20112 20130
+PASS native GLES render science_lab-fg 3012 3012
+PASS native GLES render science_lab 11748 11784
+PASS native GLES render street_corner-fg 10902 10902
+PASS native GLES render street_corner 59523 59553
+PASS native GLES render terminal-fg 11070 11076
+PASS native GLES render terminal 46176 46236
+PASS native GLES render town_plaza-fg 10902 10902
+PASS native GLES render town_plaza 120276 120300
+PASS native GLES render waterfall-fg 1089 1089
+PASS planar mirrored geometry waterfall
+PASS native GLES render waterfall 179715 179715
+PASS native GLES render workshop-fg 3012 3012
+PASS native GLES render workshop 15000 15006
+Full-size 1740 x 1920 GPU environment plate:
+PASS compile/link world and shadow shaders
+PASS native GLES render baryo 202029 202047
+PASS actual GLES shader day
+PASS actual GLES shader dawn
+PASS actual GLES shader night
+PASS actual GLES shader storm
+Canvas fallback, story, lighting, camera, and output raster validation:
+PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes
+PASS: sample selection (single, story, lighting, all) through mocked DOM
+classroom 29 authored groups 1965 projected primitives
+library 22 authored groups 3347 projected primitives
+office 22 authored groups 2122 projected primitives
+school_hall 34 authored groups 5811 projected primitives
+school_gate 45 authored groups 3635 projected primitives
+municipal_hall 19 authored groups 3180 projected primitives
+church 22 authored groups 5858 projected primitives
+community_center 36 authored groups 4353 projected primitives
+computer_lab 29 authored groups 2204 projected primitives
+science_lab 23 authored groups 2523 projected primitives
+workshop 25 authored groups 3595 projected primitives
+observatory 17 authored groups 2622 projected primitives
+gym 21 authored groups 797 projected primitives
+PASS: 48 actual Canvas lighting/weather/camera cases including study props
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual browser playback, audio and export FPS not verified.
+PASS all engine JavaScript syntax. PASS byte comparison of character assets and approved character, animation, camera, validation, playback, voice, built-in music/SFX, props, animals, vehicles and exporter source files against R2. No live browser playback/MP4 export/FPS or Vercel test was performed.

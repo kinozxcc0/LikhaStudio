@@ -24,9 +24,9 @@ function paintShots(){for(let i=0;i<run('shots.length');i++){run('paintFrame((sh
 paintShots();console.log('PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes');
 run("$('sampleSelect').value='place:observatory';$('loadSample').onclick()");assert.equal(run('shots.length'),1);assert.equal(run('shots[0].place'),'observatory');paintShots();
 run("$('sampleSelect').value='story';$('loadSample').onclick()");assert.equal(run('shots.length'),run('samples.story.scenes.length'));
-run("$('sampleSelect').value='lighting';$('loadSample').onclick()");assert.equal(run('shots.length'),10);
+run("$('sampleSelect').value='lighting';$('loadSample').onclick()");assert.equal(run('shots.length'),16);
 run("$('sampleSelect').value='locations';$('loadSample').onclick()");assert.equal(run('shots.length'),58);
-console.log('PASS: sample selection (single, story, all) through mocked DOM');
+console.log('PASS: sample selection (single, story, lighting, all) through mocked DOM');
 for(const id of phase5){context.id=id;const x=run('ROOM_WORLD.inspect({place:id,light:"day"})');assert(x.objectGroups>=12,id);console.log(id,x.objectGroups+' authored groups',x.faces+' projected primitives')}
 const lights=run('Object.keys(SKY_PRESETS)'),weather=run('Object.keys(SKY_WEATHER)'),cameras=run('cameras');
 const shot=(place,light,weather,camera='wide')=>({place,light,weather,camera,cast:[{name:'Nico',preset:'ls_student_male',action:'read'},{name:'Lia',preset:'ls_student_female',action:'write'}],speaker:'Narrator',seconds:1,subtitleMode:'none',props:['book','notebook'],phoneMessage:{sender:'Lia',text:'Tapos na ang assignment.'}});

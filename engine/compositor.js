@@ -19,8 +19,8 @@ function paintFrame(sec,forced){
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
- const skyLook=getSkyLook(r.light,r.weather),indoor=SKY_INDOOR.has(r.place);
- const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:null, fgKey='street-fg:'+r.bgKey;
+ const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
+ const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null, fgKey='street-fg:'+r.bgKey;
  plate(r.bgKey,()=>{skyBakeLook=skyLook;if(world)world.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
  if(world)plate(fgKey,()=>{world.paint(r,skyLook,true)});else if(!indoor)plate('sky',sky);
  c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
@@ -38,8 +38,8 @@ function paintFrame(sec,forced){
  },0,1+(z-1)*.87)
  }else layer(r.bgKey,.87);
  if(!world&&!indoor){let k=1+(z-1)*.87;at(270+cam.pos*k*.87,472+cam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
- skySceneLight(skyLook,indoor||room);
- if(world)WORLD_ATMOSPHERE.grade(skyLook,!room||ROOM_WORLD.facades.has(r.place));
+ if(!world||REAL_WORLD.mode()!=='webgl')skySceneLight(skyLook,indoor||room);
+ if(world)WORLD_ATMOSPHERE.grade(skyLook,!indoor||room&&ROOM_WORLD.facades.has(r.place));
  drawWorldObjects(r,t);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){

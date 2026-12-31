@@ -113,8 +113,13 @@ const ROOM_WORLD=(()=>{
  }
  function chair(M,x,z,col='#9c7856'){M.mark('chair');shadow(M,x,z,.50,.45);for(let sx of [-1,1])for(let sz of [-1,1])M.box(x+sx*.19,0,z+sz*.18,.055,.66,.055,col);M.box(x,.65,z,.49,.09,.48,col);M.box(x,.74,z+.21,.49,.48,.06,col)}
  function plate3(M,x,y,z){M.mark('plate');M.cylinder(x,y,z,.19,.036,'#e8dfc9',16);M.cylinder(x,y+.036,z,.14,.015,'#fff3d8',16)}
- function cup3(M,x,y,z,col='#c4d4c3'){M.mark('cup');M.cylinder(x,y,z,.12,.23,col,12);M.cylinder(x,y+.23,z,.102,.012,'#856a4f',12);M.ellipsoid(x+.13,y+.13,z,.055,.075,.034,col,10,5)}
- function dining(M,x,z,linen=false){table(M,x,z,1.62,.82,'#a47c55',linen);chair(M,x-.62,z+.58);chair(M,x+.62,z+.58);plate3(M,x-.43,1.23,z);plate3(M,x+.42,1.23,z);cup3(M,x,1.24,z+.22,'#d3a66a')}
+ function cup3(M,x,y,z,col='#c4d4c3'){
+  M.mark('cup');let n=24;
+  for(let i=0;i<n;i++){let a=i*TAU/n,b=(i+1)*TAU/n;const ring=(r,h,aa)=>P(x+r*cos(aa),y+h,z+r*sin(aa));let na=[cos(a),0,sin(a)],nb=[cos(b),0,sin(b)];M.face([ring(.085,0,a),ring(.085,0,b),ring(.12,.235,b),ring(.12,.235,a)],col,null,1,[na,nb,nb,na],6);
+   M.face([ring(.12,.235,a),ring(.12,.235,b),ring(.104,.235,b),ring(.104,.235,a)],'#e6e5d5',null,1,null,6);M.face([ring(.104,.235,a),ring(.104,.235,b),ring(.076,.025,b),ring(.076,.025,a)],tone(col,.68),null,1,null,6)}
+  M.cylinder(x,y+.145,z,.092,.005,'#76513a',24);for(let i=0;i<14;i++){let a=-PI*.72+i*PI*1.44/14,b=-PI*.72+(i+1)*PI*1.44/14;let A=P(x+.12+.071*cos(a),y+.124+.088*sin(a),z),B=P(x+.12+.071*cos(b),y+.124+.088*sin(b),z);M.stroke(A,B,col,.024)}
+ }
+  function dining(M,x,z,linen=false){table(M,x,z,1.62,.82,'#a47c55',linen);chair(M,x-.62,z+.58);chair(M,x+.62,z+.58);plate3(M,x-.43,1.23,z);plate3(M,x+.42,1.23,z);cup3(M,x,1.24,z+.22,'#d3a66a')}
  function basket3(M,x,z,y=0,col='#ac8d63'){
   M.mark('woven-basket');M.cylinder(x,y,z,.23,.30,col,12);M.cylinder(x,y+.29,z,.27,.055,'#d0ae7c',12);for(let j=0;j<3;j++)M.cylinder(x,y+.06+j*.08,z,.24,.025,tone(col,.77),12)
  }
@@ -366,8 +371,16 @@ const ROOM_WORLD=(()=>{
   if(id==='hardware_store'){M.mark('pegboard');M.box(0,4.8,back-.42,2.5,.36,.11,'#ad9a7d');for(let i=0;i<9;i++)M.stroke(P(-1.02+i*.25,4.85,back-.49),P(-1.02+i*.25,5.08,back-.49),'#687a77',.035)}
   return M
  }
- function paint(r,look,fg=false){
-  if(!fg)wall(r,themes[r.place]);let M=make(r,fg);M.paintShadows(look);if(!REAL_WORLD.render(M.faces,look,!facades.has(r.place)))M.paint();
+ function shellGeometry(r){
+  let M=new MeshScene(),id=r.place,ext=facades.has(id),q=themes[id],z=ext?14:12.2;
+  M.mark('tile-floor');
+  const material=id==='gym'?1:ext?9:13;
+  M.face([P(-20,0,2.05),P(20,0,2.05),P(20,0,z+.045),P(-20,0,z+.045)],q[3],null,1,[[0,1,0],[0,1,0],[0,1,0],[0,1,0]],material);
+  if(id==='gym'){for(let x of [-2.8,2.8])M.face([P(x-.025,.009,2.3),P(x+.025,.009,2.3),P(x+.025,.009,z),P(x-.025,.009,z)],'#f1e2bb',null,1,null,12);for(let i=0;i<48;i++){let a=i*TAU/48,b=(i+1)*TAU/48;M.face([P(1.32*cos(a),.009,7.2+1.32*sin(a)),P(1.38*cos(a),.009,7.2+1.38*sin(a)),P(1.38*cos(b),.009,7.2+1.38*sin(b)),P(1.32*cos(b),.009,7.2+1.32*sin(b))],'#f1e2bb',null,1,null,12)}}
+  return M.faces
+ }
+  function paint(r,look,fg=false){
+  if(!fg)wall(r,themes[r.place]);let M=make(r,fg);M.paintShadows(look);if(!REAL_WORLD.render(fg?M.faces:[...shellGeometry(r),...M.faces],look,!facades.has(r.place)))M.paint();
   if(fg&&look.opacity){c.save();c.globalCompositeOperation='source-atop';c.globalAlpha=look.opacity;rect(-170,0,880,960,look.tint);c.restore()}
  }
  function motion(r,t){
@@ -408,5 +421,5 @@ const ROOM_WORLD=(()=>{
   for(let j=0;j<3;j++)M.stroke(P(-w*.47,y+.163,z-d*.34+j*d*.31),P(w*.47,y+.163,z-d*.34+j*d*.31),'#98714c',.012);
   M.paintShadows(getSkyLook(r.light,r.weather));M.paint();return true
  }
- return {ids,facades,studyPlaces,has:id=>ids.includes(id),paint,motion,storyTable,geometry:(r,fg=false)=>make(r,fg).faces,inspect:r=>{const m=make(r),f=make(r,true);return {objectGroups:m.props.length+f.props.length,objects:[...m.props,...f.props],faces:m.faces.length+f.faces.length}}}
+ return {ids,facades,studyPlaces,has:id=>ids.includes(id),paint,motion,storyTable,geometry:(r,fg=false)=>fg?make(r,true).faces:[...shellGeometry(r),...make(r).faces],inspect:r=>{const m=make(r),f=make(r,true);return {objectGroups:m.props.length+f.props.length,objects:[...m.props,...f.props],faces:m.faces.length+f.faces.length}}}
 })();
