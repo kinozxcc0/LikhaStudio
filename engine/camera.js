@@ -9,7 +9,7 @@ function layout(r,focus){
  return {...person,left,x,y:716-depth*(k*347+4),k:k*(person.girl?.965:1)*(1-depth*.042)}
  })
 }
-function build(){
+function build(paint=true){
  $('dl').hidden=true;stop();t=0;idx=-1;let t0=0;
  const times=timings(data.scenes);
  if(tl)tl.kill();tl=gsap.timeline({paused:true});cam={zoom:1,pos:0,dip:0};
@@ -57,6 +57,6 @@ function build(){
  t0+=seconds;return shot
  });
  total=t0;$('scrub').max=total;syncUI();
- cache.clear();plate('sky',sky);BUILTIN_AUDIO.refresh();
- paintFrame(0)
+ syncRenderScale();BUILTIN_AUDIO.refresh();
+ if(paint)paintFrame(0)
 }

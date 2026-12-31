@@ -26,8 +26,8 @@ async function start(v){
  try{await sound();audio.currentTime=v;await audio.play()}catch(e){msg('Audio playback failed. '+e.message);if(recording)finish(true);return}}
  zero=performance.now()-1000*v;playing=true;cueBeds(v);$('playText').textContent='Pause';$('play').dataset.playing='true';step()
 }
-function generate(play=false){
- clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build();msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
+function generate(play=false,paint=true){
+ clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build(paint);msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
 }
 function dropSample(next){
  if(sampleOn&&(next.scenes.length!==samples.story.scenes.length||next.scenes.some((r,i)=>r.text!==samples.story.scenes[i].text)))setAudio(null,'No audio selected')
@@ -56,8 +56,8 @@ function setAudio(url,name){
  audio.src=url
 }
 samples.story.scenes.forEach((v,i)=>{v.signboard='LUTONG MIGUEL';if(i===0||i===5)v.props=['table','meal','cup']});
-function setSample(name){
- $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');generate()
+function setSample(name,paint=true){
+ $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');generate(false,paint)
 }
 audio.addEventListener('waiting',()=>{if(playing&&voiceOn)stopBeds()});
 audio.addEventListener('playing',()=>{if(playing&&voiceOn){stopBeds();cueBeds(audio.currentTime)}});

@@ -12,10 +12,21 @@ function house(x,y,z,roof,wall){at(x,y,()=>{
  rect(-17,-2,250,10,'#fff1c3');rect(-14,8,244,6,'#472c2a')
 },0,z)}
 const cache=new Map();
+// Physical pixels follow the size of the visible preview; exports always use the original 2x plate.
+let renderScale=1,exportQuality=false;
+function syncRenderScale(){
+ const h=canvas.clientHeight||0,dpr=window.devicePixelRatio||1;
+ const next=exportQuality||!h?1:h*dpr<=1000?.5:h*dpr<=1450?.75:1;
+ if(next!==renderScale){renderScale=next;cache.clear()}
+ return renderScale
+}
+function setExportQuality(on){if(exportQuality!==on){exportQuality=on;cache.clear()}syncRenderScale()}
+function plateLimit(){return renderScale===.5?8:renderScale===.75?6:5}
+
 function plate(id,bake){
  if(cache.has(id)){const hit=cache.get(id);cache.delete(id);cache.set(id,hit);return hit}
- const old=c,el=document.createElement('canvas');el.width=1740;el.height=1920;c=el.getContext('2d');c.scale(2,2);c.translate(165,0);c.lineJoin=c.lineCap='round';seed=56;bake();c=old;
- if(cache.size>=5)cache.delete(cache.keys().next().value);cache.set(id,el);return el
+ const old=c,oldSeed=seed,el=document.createElement('canvas');el.width=Math.round(1740*renderScale);el.height=Math.round(1920*renderScale);try{c=el.getContext('2d');c.scale(el.width/870,el.height/960);c.translate(165,0);c.lineJoin=c.lineCap='round';seed=56;bake()}finally{c=old;seed=oldSeed}
+ while(cache.size>=plateLimit())cache.delete(cache.keys().next().value);cache.set(id,el);return el
 }
 function sky(){
  for(let n=0;n<3;n++){let points=[-170,655];for(let x=-170;x<730;x+=10)points.push(x,346+40*n+42*sin(x/100+2*n)+rnd()*7);poly([...points,730,655],['#669ea4','#528a7e','#366c59'][n])}

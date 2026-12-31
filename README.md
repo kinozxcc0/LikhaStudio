@@ -68,3 +68,6 @@ All 58 legacy places now route to authored 3D mesh backgrounds; the GPU foundati
 
 ## Phase 1 R4 — contextual placement
 See [PHASE1_R4_LAYOUT_README.md](PHASE1_R4_LAYOUT_README.md) for the placement fixes and test scope.
+
+## Phase 1 R5 — fast reload
+See [PHASE1_R5_PERFORMANCE_README.md](PHASE1_R5_PERFORMANCE_README.md) for startup, adaptive preview and benchmark scope.

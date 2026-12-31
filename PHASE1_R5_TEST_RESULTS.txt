@@ -1,0 +1,56 @@
+R5 startup and quality regression tests
+
+R4 {"ms":1389,"shots":58,"plates":3,"first":"karinderya"}
+R5 {"ms":54,"shots":58,"plates":0,"first":"karinderya"}
+R4 {"ms":810,"shots":58,"plates":3,"first":"karinderya"}
+R5 {"ms":91,"shots":58,"plates":0,"first":"karinderya"}
+R4 {"ms":469,"shots":58,"plates":3,"first":"karinderya"}
+R5 {"ms":56,"shots":58,"plates":0,"first":"karinderya"}
+PASS startup: all 58 shots prepared, zero baked world plates, no render
+PASS bundled startup poster exists
+PASS adaptive render scale and first scene; cold 275 ms
+PASS cache hit; same-scene frame 13 ms
+PASS same story regenerate preserves existing background
+PASS preview-only LOD: 23802 faces vs 33966 full; export restored full plate and unchanged 1080x1920 film
+PASS return to adaptive preview after export
+PASS HiDPI adapts to 75% resolution
+PASS original 60 FPS capture request unchanged; real encoder FPS not benchmarked
+PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes
+PASS: sample selection (single, story, lighting, all) through mocked DOM
+classroom 28 authored groups 1373 projected primitives
+library 19 authored groups 2337 projected primitives
+office 19 authored groups 1112 projected primitives
+school_hall 30 authored groups 692 projected primitives
+school_gate 41 authored groups 1082 projected primitives
+municipal_hall 15 authored groups 627 projected primitives
+church 18 authored groups 739 projected primitives
+community_center 32 authored groups 747 projected primitives
+computer_lab 26 authored groups 1194 projected primitives
+science_lab 20 authored groups 1513 projected primitives
+workshop 22 authored groups 2585 projected primitives
+observatory 15 authored groups 589 projected primitives
+gym 19 authored groups 720 projected primitives
+PASS: 48 actual Canvas lighting/weather/camera cases including study props
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual browser playback, audio and export FPS not verified.
+
+Full-resolution packed mesh comparison: 116/116 byte-identical R4 mesh files (58 background/foreground pairs).
+
+PASS compile/link world and shadow shaders
+PASS intentionally empty automatic foreground baryo-fg
+PASS native GLES render baryo 120945 120963
+PASS intentionally empty automatic foreground city-fg
+PASS planar mirrored geometry city
+PASS native GLES render city 48960 48984
+PASS intentionally empty automatic foreground karinderya-fg
+PASS native GLES render karinderya 17520 17550
+PASS intentionally empty automatic foreground lake-fg
+PASS planar mirrored geometry lake
+PASS native GLES render lake 131940 131940
+
+Native software GLES full-resolution poster generation: 
+PASS compile/link world and shadow shaders
+PASS native GLES render karinderya 17520 17550
+
+All engine JavaScript syntax checked.
+Browser launch failed because Chromium executable was unavailable. Actual browser load, audio playback and encoder FPS not verified.

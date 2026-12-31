@@ -16,13 +16,14 @@ function footsteps(p){
  }
  
 function paintFrame(sec,forced){
+ syncRenderScale();
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
- const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null, fgKey='street-fg:'+r.bgKey;
+ const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;
  plate(r.bgKey,()=>{skyBakeLook=skyLook;if(world)world.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
- if(world)plate(fgKey,()=>{world.paint(r,skyLook,true)});else if(!indoor)plate('sky',sky);
+ if(!world&&!indoor)plate('sky',sky); // R4 worlds have no compulsory foreground geometry.
  c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
@@ -33,8 +34,8 @@ function paintFrame(sec,forced){
  if(world){layer(r.bgKey,1);at(270+cam.pos*z,472+cam.dip,()=>{c.translate(-270,-472);world.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
  at(270+cam.pos*z*.7,472,()=>{
- c.drawImage(key,0,0,key.width,1332,-435,-472,870,edge);
- c.drawImage(key,0,1332,key.width,588,-435,edge-473,870,962-edge);
+ c.drawImage(key,0,0,key.width,key.height*(1332/1920),-435,-472,870,edge);
+ c.drawImage(key,0,key.height*(1332/1920),key.width,key.height*(588/1920),-435,edge-473,870,962-edge);
  },0,1+(z-1)*.87)
  }else layer(r.bgKey,.87);
  if(!world&&!indoor){let k=1+(z-1)*.87;at(270+cam.pos*k*.87,472+cam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
@@ -61,7 +62,7 @@ function paintFrame(sec,forced){
  if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
  else at(270+cam.pos*z,472+cam.dip,()=>{let table3=false;if(room){c.save();c.translate(-270,-472);table3=ROOM_WORLD.storyTable(r);c.restore()}furniture(r.props,r,t,p,false,table3)},0,z)
  }
- if(world&&!['feet','phone_screen','object'].includes(r.camera))layer(fgKey,1);
+
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
  for(let j=0;j<(r.weather==='wind'||r.weather==='fog'?12:indoor?4:0);j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
@@ -77,7 +78,7 @@ function paintFrame(sec,forced){
  c.strokeStyle='#140f17';c.shadowColor='#26192399';c.shadowBlur=6;c.shadowOffsetY=5;
  const tw=c.measureText(txt).width;if(tw>460)c.scale(460/tw,1);c.strokeText(txt,0,0);c.shadowColor='transparent';c.fillStyle='#fff';c.fillText(txt,0,0)
  },0,1);
- $('scrub').value=t;$('clock').textContent=fmt(t)+' / '+fmt(total)
+ $('scrub').value=t;$('clock').textContent=fmt(t)+' / '+fmt(total);$('startupPoster').hidden=true
 }
 
 function drawSpeechBubble(r){

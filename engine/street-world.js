@@ -133,7 +133,7 @@ const STREET_WORLD=(()=>{
   for(let i=0;i<6;i++){let a=i*TAU/6;branch(M,[x+.65*cos(a),.02,z+.57*sin(a)],[x,.30,z],.025,h*.032,'#74543a',8)}
   for(let i=0;i<6;i++){let a=i*2.4+rand(seed+i),r=h*(.13+rand(i+seed+4)*.13),yy=h*(.73+rand(i+seed+17)*.23),tip=[x+dx+r*cos(a),yy,z+r*sin(a)];branch(M,fork,tip,h*.022,h*.009,'#75593d',9);M.tag='foliage';
    for(let j=0;j<7;j++){let aa=j*2.4,rr=h*(.07+rand(seed+i*7+j)*.08),cx=tip[0]+rr*cos(aa),cy=tip[1]+(rand(j+77+seed)-.25)*h*.20,cz=tip[2]+rr*sin(aa);
-    M.ellipsoid(cx,cy,cz,h*(.075+rand(j+18)*.052),h*(.07+rand(j+33)*.05),h*(.075+rand(j+47)*.045),['#355c30','#507c35','#739745','#496d34','#608b3b'][(j+i)%5],11,6);
+    M.ellipsoid(cx,cy,cz,h*(.075+rand(j+18)*.052),h*(.07+rand(j+33)*.05),h*(.075+rand(j+47)*.045),['#355c30','#507c35','#739745','#496d34','#608b3b'][(j+i)%5],renderScale<1&&z>15?8:11,renderScale<1&&z>15?4:6);
     for(let k=0;k<2;k++)blade(M,cx,cy,cz,aa+k*2.,h*.12,h*.022,.88,['#4f813c','#759e48','#447337'][(j+k)%3]);}
    M.tag='trunk'
   }
@@ -197,7 +197,7 @@ const STREET_WORLD=(()=>{
   if(x2<=x1||z2<=z1)return;let w=x2-x1,d=z2-z1;
   M.mark('lawn-bed');M.face([[x1,.018,z1],[x2,.018,z1],[x2,.018,z2],[x1,.018,z2]],'#63843e',null,1,[[0,1,0],[0,1,0],[0,1,0],[0,1,0]],19);
   if(edge){M.mark('planter-edge');for(let x of [x1,x2])M.box(x,.008,(z1+z2)/2,.085,.075,d,'#a39a80');for(let z of [z1,z2])M.box((x1+x2)/2,.008,z,w,.075,.085,'#a39a80')}
-  M.mark('dense-grass');let count=Math.min(2300,Math.ceil(w*d*density));for(let i=0;i<count;i++){
+  M.mark('dense-grass');let count=Math.min(2300,Math.ceil(w*d*density*(renderScale<1&&z1>9?.65:1)));for(let i=0;i<count;i++){
    let k=seed*241+i*13,x=x1+.035+rand(k)*(w-.07),z=z1+.035+rand(k+1)*(d-.07),a=rand(k+2)*TAU,h=.055+rand(k+3)*.19,ww=.008+rand(k+4)*.013;
    let dx=cos(a)*ww,dz=sin(a)*ww,tx=Math.max(x1+.01,Math.min(x2-.01,x+cos(a+1.57)*h*.33)),tz=Math.max(z1+.01,Math.min(z2-.01,z+sin(a+1.57)*h*.33));
    M.face([[x-dx,.020,z-dz],[x+dx,.020,z+dz],[tx,h+.020,tz]],['#547234','#719345','#496b32','#789949','#3e6532'][Math.floor(rand(k+5)*5)],null,1,null,3)

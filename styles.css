@@ -65,3 +65,8 @@ dialog h2{font-size:19px}dialog p{font-size:14px;color:#c4c7cf}
 .sample-tools select{flex:1;min-width:0;background:#272a30;color:inherit;border:1px solid var(--border);padding:9px 10px;border-radius:6px;font:inherit;font-size:14px}
 .sample-tools button{padding:8px 12px;white-space:nowrap;font-size:13px}
 .sample-help{font-size:11px;color:var(--soft);line-height:1.45}
+
+/* The first still is visible without compiling shaders or baking a world. */
+.well>canvas,.well>#startupPoster{grid-area:1/1}
+#startupPoster{display:block;height:min(100cqh,177.777cqw);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:5px;box-shadow:0 8px 40px #0005;object-fit:contain;pointer-events:none}
+#startupPoster[hidden]{display:none}

@@ -1,14 +1,14 @@
 function lock(val){
  recording=val;document.body.classList.toggle('recording',val);$('lock').inert=val;
  for(const el of document.querySelectorAll('figure button,#scrub'))el.disabled=val;
- if(val)$('export').textContent='Cancel export';else exportLabel()
+ if(val)$('export').textContent='Cancel export';else{setExportQuality(false);exportLabel()}
 }
 let cancel=false;
 function finish(abort){cancel=abort;stop();if(rec&&rec.state!=='inactive'){rec.stop()}else lock(false)}
 $('export').onclick=async()=>{
  if(recording){finish(true);return}
- if(voiceLoading||!generate())return;
- if(!window.MediaRecorder||!canvas.captureStream){msg('Use an up-to-date version of Chrome to export videos.');return}
+ if(voiceLoading)return;setExportQuality(true);if(!generate()){setExportQuality(false);return}
+ if(!window.MediaRecorder||!canvas.captureStream){setExportQuality(false);msg('Use an up-to-date version of Chrome to export videos.');return}
  let stream;
  try{
  cancel=false;$('dl').hidden=true;if(hasMix()&&!muted)await sound();if(voiceOn){audio.currentTime=0;if(audio.readyState<3)await Promise.race([new Promise(done=>audio.addEventListener('canplay',done,{once:true})),new Promise(done=>setTimeout(done,1600))])}stream=canvas.captureStream(60);if(hasMix()&&!muted)stream.addTrack(out.stream.getAudioTracks()[0]);
@@ -28,5 +28,7 @@ $('export').onclick=async()=>{
  }catch(e){stream?.getVideoTracks().forEach(tr=>tr.stop());lock(false);msg('Export failed. '+e.message)}
 };
 const demoVoice=null;
-samples.story=DEMO_SCENE;BUILTIN_AUDIO.connectUI();initEnvironmentSamples();setSample('locations');
-document.fonts.load('1000 37px LikhaRound').then(()=>{if(!playing)paintFrame(t)});
+samples.story=DEMO_SCENE;BUILTIN_AUDIO.connectUI();initEnvironmentSamples();setSample('locations',false);
+// Avoid GPU work and world mesh creation on reload. First actual interaction renders normally.
+const initialPoster=$('startupPoster');initialPoster.onerror=()=>{if(!initialPoster.hidden)paintFrame(t)};
+document.fonts.load('1000 37px LikhaRound').then(()=>{if(!playing&&initialPoster.hidden)paintFrame(t)});

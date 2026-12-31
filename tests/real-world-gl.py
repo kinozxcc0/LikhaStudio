@@ -11,7 +11,7 @@ def E(n,a,r=None):return bind(egl,n,a,r)
 def G(n,a,r=None):return bind(g,n,a,r)
 d=E('eglGetDisplay',[P],P)(None);maj=I();mi=I();assert E('eglInitialize',[P,C.POINTER(I),C.POINTER(I)],U)(d,C.byref(maj),C.byref(mi));assert E('eglBindAPI',[U],U)(0x30A0)
 cfg=P();n=I();attrs=(I*15)(0x3033,1,0x3040,4,0x3024,8,0x3023,8,0x3022,8,0x3021,8,0x3025,16,0x3038);assert E('eglChooseConfig',[P,C.POINTER(I),C.POINTER(P),I,C.POINTER(I)],U)(d,attrs,C.byref(cfg),1,C.byref(n)) and n.value
-W,H=(1740,1920) if os.environ.get("FULL_SIZE")=="1" else (435,480)
+W,H=(1740,1920) if os.environ.get("FULL_SIZE")=="1" else (870,960) if os.environ.get("PREVIEW_SIZE")=="1" else (435,480)
 surf=E('eglCreatePbufferSurface',[P,P,C.POINTER(I)],P)(d,cfg,(I*5)(0x3057,W,0x3056,H,0x3038))
 ctx=E('eglCreateContext',[P,P,P,C.POINTER(I)],P)(d,cfg,None,(I*3)(0x3098,2,0x3038));assert E('eglMakeCurrent',[P,P,P,P],U)(d,surf,surf,ctx)
 import sys,json
