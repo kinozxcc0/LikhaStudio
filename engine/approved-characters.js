@@ -63,7 +63,8 @@ const EMOTIONS={
  sad:[.71,-.28,.005,-.78,.6,.065,0,0],worried:[.95,-.33,.022,-.53,.65,.045,0,0],
  angry:[.59,.37,-.025,-.83,.8,.018,0,0],shocked:[1.44,-.12,.052,-.05,1.25,-.02,0,0],
  cry:[.53,-.36,.022,-.96,.72,.06,1,.08],shy:[.78,-.04,.012,.55,.65,-.06,0,.55],
- sleepy:[.12,.04,-.013,-.22,.25,0,0,0],relieved:[.7,.03,.014,.72,.6,-.025,0,.12]
+ sleepy:[.12,.04,-.013,-.22,.25,0,0,0],relieved:[.7,.03,.014,.72,.6,-.025,0,.12],
+ proud:[1.02,0,.025,.78,.86,-.025,0,.08],confused:[.96,-.18,.025,-.15,.7,.08,0,0],tired:[.38,-.08,-.012,-.22,.5,.04,0,0],serious:[.77,.11,-.01,-.18,.68,0,0,0],embarrassed:[.65,-.10,.005,.32,.6,.08,0,.7]
 };
 const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'shocked',scared:'shocked',fear:'shocked',embarrassed:'shy',proud:'happy',tired:'sleepy',sleep:'sleepy',crying:'cry',laughing:'laugh',smile:'happy'};
 
@@ -72,20 +73,28 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   const action=person.action||'idle',talk=r.speaker===person.name&&action!=='text_phone',local=t-r.start,phase=person.phase||0;
   const walk=['walk','run'].includes(action),seated=['sit','eat','sit_laugh'].includes(action),mood=action==='laugh'||action==='sit_laugh'?'laugh':action==='cry'||action==='wipe'?'cry':action==='sleep'?'sleepy':EMOTIONS[person.emotion]?person.emotion:moodAlias[person.emotion]||'calm';
   const e=EMOTIONS[mood],size=spec.size||1,hs=actor.hairStyle,outfit=actor.outfit,pants=actor.pants,female=['ponytail','bob','long','bun','pigtails'].includes(hs),skin=actor.skin,h=actor.hair,shirt=actor.shirt,bottom=actor.bottom,ink='#2b2027';
-  const envelope=smooth(local/.30)*smooth((r.end-t)/.30), strength=talk?envelope:0,lean=.014*strength*sin(local*3),m={strength}, bob=.006*sin(t*2.2+phase);
+  const envelope=smooth(local/.25)*smooth((r.end-t)/.25), strength=talk?envelope:0, exchangePose=handoverTarget(person,r,p);
   let upper=false,bodyOffset=0,commands=[],scale=k*137*size;
-  const hop=action==='jump'?.12*Math.abs(sin(local*5)):action==='dance'?.035*Math.abs(sin(local*6)):0;
-  const sitDrop=seated?.32:0;
-  function art(mesh,a,b,d,sx,ry,col,roll=0,paint=1){commands.push({mesh,a,b:b+bodyOffset+(upper?bob+hop-sitDrop:0),d,sx,ry,col,roll:roll+(upper?lean:0),paint})}
+  const gait=actorGait(r,person,t,scale),beatMotion=gestureBeat(local,phase),mouthPower=clamp(power||0);
+  const jumpCycle=phase9Mod(local*1.35,1),jumpLift=action==='jump'?Math.pow(Math.sin(PI*jumpCycle),2)*.18:0;
+  const danceLift=action==='dance'?.025*(1-Math.cos(local*7)):0;
+  const hop=jumpLift+danceLift;
+  const sitDrop=seated?.32:0, lean=exchangePose?0:walk?.027*gait.swing(1):action==='dance'?.045*sin(local*3.5):mood==='sad'?.025:.023*strength*beatMotion;
+  const sway=exchangePose?0:walk?.012*gait.swing(1):action==='dance'?.025*sin(local*3.5):.010*strength*beatMotion;
+  const bob=.005*sin(local*2.2+phase)+gait.rootBob+(action==='laugh'||action==='sit_laugh'?.018*Math.sin(local*12)**2:0)+(mood==='cry'?.008*Math.sin(local*10):0);
+  const m={strength};
+  function upperPoint(a,b,offset){let Y=b-.95;return {x:a*cos(lean)-Y*sin(lean)+sway,y:.95+a*sin(lean)+Y*cos(lean)+offset+bob+hop-sitDrop}}
+  function art(mesh,a,b,d,sx,ry,col,roll=0,paint=1){let q=upper?upperPoint(a,b,bodyOffset):{x:a,y:b+bodyOffset};commands.push({mesh,a:q.x,b:q.y,d,sx,ry,col,roll:roll+(upper?lean:0),paint})}
   function oval(a,b,d,sx,ry,col,roll=0){art(disc,a,b,d,sx,ry,col,roll)}
   function bar(a,b,c,d,depth,w,col){let dx=c-a,dy=d-b;art(rounded,(a+c)/2,(b+d)/2,depth,w,Math.hypot(dx,dy)/2+w*.30,col,Math.atan2(-dx,dy))}
   function outline(mesh,a,b,depth,sx,ry,col,edge=.031){art(mesh,a,b,depth,sx+edge,ry+edge,ink);art(mesh,a,b,depth+.006,sx,ry,col)}
   skyContactShadow(x,y,k*size,r);
   for(const side of [-1,1]){
-   const wave=walk?sin(local*(action==='run'?11:6)+side*Math.PI/2+phase):0;
-   const step=walk?side*wave*.12:0,lift=walk?Math.max(0,side*wave)*.055:0,hipX=.115*side,hipY=.905+hop-sitDrop,fx=side*.15+step,fy=.033+lift;
-   const kx=seated?side*.30:(hipX+fx)*.5+side*.015,ky=seated?.30:(hipY+fy)*.5;
-   bar(hipX,hipY,kx,ky,.011,.017,ink);bar(kx,ky,fx,fy,.012,.017,ink);oval(fx,fy,.014,.072,.031,ink)
+   const foot=gait.foot(side),danceStep=action==='dance'?side*.065*sin(local*3.5):0,danceFoot=action==='dance'?Math.max(0,side*sin(local*7))*.042:0;
+   const hipX=.115*side+sway,hipY=.905+bob+hop-sitDrop,fx=side*.15+foot.shift+danceStep,fy=.033+foot.lift+jumpLift+danceFoot;
+   // Knee bend follows the lifted foot; planted soles remain on the baseline.
+   const kx=seated?side*.30:(hipX+fx)*.5+side*(.015+foot.lift*.22),ky=seated?.30:(hipY+fy)*.5+foot.lift*.10;
+   bar(hipX,hipY,kx,ky,.011,.017,ink);bar(kx,ky,fx,fy,.012,.017,ink);oval(fx,fy,.014,.072,.031,ink,-foot.lift*.8)
   }
   upper=true;bodyOffset=-.035;
  const dress=['dress','floral_dress'].includes(outfit);
@@ -157,22 +166,22 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  if(outfit==='sweater'){for(let k=-5;k<=5;k++){let x=k*.027;line(x,.972,x,.998,dark,.003,.083);line(x,1.493,x,1.514,dark,.003,.091);}line(-.15,1.006,.15,1.006,dark,.008);}
  if(outfit==='hoodie'){neck();pocket(0,1.09,.13,.060,tone(shirt,.85));for(let k of [-1,1])line(k*.05,1.48,k*.06,1.29,lit,.005);}
 
- const exchange=handoverTarget(person,r,p);
+ const exchange=exchangePose;
  const twoHand=person.hold&&PROP_TWO_HAND.has(person.hold)&&!['give','receive'].includes(action);
  const carried=exchange?(exchange.carried?exchange.id:null):person.hold;
  const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
  let hands=[];
  for(const side of [-1,1]){
-  const right=side===1,cycle=(1-cos(local*4+phase))/2,pulse=sin(local*5+phase),beat=sin(PI*p),sx=side*.235,sy=1.46;
-  let hx=side*(.325+.008*pulse),hy=.94;
-  if(walk){hx+=side*.10*sin(local*6+phase);hy+=.07*Math.abs(sin(local*6+phase))}
-  else if(action==='wave'&&right){hx=.47+.06*pulse;hy=1.69;}
-  else if(action==='point'&&right){hx=.64;hy=1.34;}
-  else if(action==='clap'||action==='plead'||action==='cover'){hx=side*(action==='clap'?.025+.10*Math.abs(pulse):.05);hy=action==='cover'?1.70:1.25;}
-  else if(action==='cry'||action==='wipe'){hx=right?.12:-.13;hy=right?1.69:1.16;}
+  const right=side===1,cycle=(1-cos(local*4+phase))/2,pulse=gestureBeat(local,phase+side*.35),beat=sin(PI*p),sx=side*.235,sy=1.46;
+  let hx=side*(.325+.012*pulse),hy=.94,gesture='rest';
+  if(walk){const swing=-gait.swing(side);hx+=swing*(gait.run?.15:.09);hy+=Math.abs(swing)*(gait.run?.18:.065);if(held&&right){hx=.36;hy=1.10;gesture='grip'}}
+  else if(action==='wave'&&right){hx=.46+.07*sin(local*8);hy=1.70+.04*sin(local*4);gesture='open';}
+  else if(action==='point'&&right){hx=.53+.07*beat;hy=1.33+.06*pulse;gesture='point';}
+  else if(action==='clap'||action==='plead'||action==='cover'){hx=side*(action==='clap'?.022+.14*Math.abs(sin(local*5)):.052);hy=action==='cover'?1.76:1.25+.025*pulse;gesture='open';}
+  else if(action==='cry'||action==='wipe'){const u=.5+.5*sin(local*3.3);hx=right?.22-.07*u:-.15;hy=right?1.27+.43*u:1.16;gesture=right?'open':'rest';}
   else if(action==='cross'){hx=-side*.12;hy=1.22;}
-  else if(action==='comfort'||action==='knock'){if(right){hx=.58;hy=1.36+.03*pulse;}}
-  else if(action==='shrug'||action==='jump'||action==='dance'){hx=side*.48;hy=1.36+.09*pulse;}
+  else if(action==='comfort'||action==='knock'){if(right){hx=action==='knock'?.45+.11*sin(local*10):.54;hy=1.36+.035*pulse;gesture=action==='comfort'?'open':'grip';}}
+  else if(action==='shrug'||action==='jump'||action==='dance'){hx=side*(.43+.07*pulse);hy=action==='jump'?1.20+.45*Math.sin(PI*jumpCycle):1.36+.15*sin(local*4+side);gesture='open';}
   else if(action==='sweep'){hx=(right?.49:.32)+.04*pulse;hy=right?.82:1.03;}
   else if(held==='guitar'&&twoHand){hx=right?.27:-.20;hy=right?1.33:1.08;}
   else if(['type','write','read','count','text_phone'].includes(action)||twoHand){hx=side*.10+.012*pulse;hy=1.20+.02*sin(local*9+side);}
@@ -183,21 +192,23 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   else if(action==='think'&&right){hx=.11;hy=1.55;}
   else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;if(exchange){hx=mix(hx,exchange.x/scale,exchange.blend);hy=mix(hy,-exchange.y/scale+.035-bob-hop+sitDrop,exchange.blend)}}
   else if(held&&right){const tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(held);hx=tall?.49:.34;hy=tall?.88:1.14;}
-  else if(talk&&right){hx=.34+.14*cycle;hy=1.12+.12*strength*beat;}
+  else if(talk&&right){let amp=mood==='angry'?.13:mood==='sad'?.04:.10;hx=.34+amp*(.5+.5*beatMotion)*strength;hy=1.10+.20*strength*(.5+.5*beatMotion)*(.4+.6*mouthPower);gesture=mood==='angry'?'grip':'open';}
+  else if(talk&&!right){hx=-.31-.09*strength*Math.max(0,-beatMotion);hy=1.02+.12*strength*Math.max(0,-beatMotion);gesture='open';}
   else if(mood==='sad'||mood==='shy'){hx=side*.14;hy=1.10;}
-  const dx=hx-sx,dy=hy-sy,len=Math.max(.001,Math.hypot(dx,dy)),bend=Math.sqrt(Math.max(.002,.274**2-(len*.5)**2));
+  let dx=hx-sx,dy=hy-sy,len=Math.max(.001,Math.hypot(dx,dy));const maxReach=action==='sweep'?.65:.565;if(!exchange&&len>maxReach){hx=sx+dx*maxReach/len;hy=sy+dy*maxReach/len;dx=hx-sx;dy=hy-sy;len=maxReach}const bend=Math.sqrt(Math.max(.001,.285**2-(len*.5)**2));
   const elbow=side*Math.tanh((dy-side*dx-.05)*10),ex=(hx+sx)*.5+elbow*dy/len*bend,ey=(hy+sy)*.5-elbow*dx/len*bend;
   const depth=Math.abs(hx)<.24?.13:.028;
-  bar(sx,sy,ex,ey,depth,.016,ink);bar(ex,ey,hx,hy,depth+.002,.016,ink);oval(hx,hy,depth+.004,.023,.032,ink);hands.push({hx,hy});
+  bar(sx,sy,ex,ey,depth,.016,ink);bar(ex,ey,hx,hy,depth+.002,.016,ink);oval(hx,hy,depth+.004,gesture==='open'?.030:.023,gesture==='open'?.034:.029,ink);if(gesture==='point'&&right)bar(hx,hy,hx+.067,hy+.008,depth+.007,.009,ink);if(gesture==='open'&&!(held&&right)){for(let j=0;j<3;j++)bar(hx+(j-1)*.012,hy+.014,hx+(j-1)*.020,hy+.047,depth+.006,.006,ink)}hands.push({hx,hy});
   if(actor.accessory==='cane'&&side===-1&&!held){bar(hx,hy,hx-.018,.02,.043,.016,'#805b3c');}
  }
  oval(0,1.62,.051,.070,.080,ink);oval(0,1.62,.058,.058,.071,skin);
  bodyOffset=-.165;
  const hy=2.04,headScale=.655;
  let [eyeOpen,browAngle,browUp,smile,speech,tilt,tears,blush]=e;
- const nod=action==='nod'?.035*sin(local*6):action==='shake'?.055*sin(local*10):0,headRoll=tilt+nod+.026*strength*sin(local*5.2)+.015*sin(t*2.1+phase);
+ const nod=action==='nod'?.065*sin(local*5):action==='shake'?.095*sin(local*8):0,headRoll=tilt+nod+.030*strength*beatMotion+.009*sin(local*2.1+phase);
+ const expressiveLift=action==='nod'?.032*sin(local*5):mood==='shocked'?.022*smooth(local/.18):mood==='sad'?-.014:0;
  const C=cos(headRoll),S=sin(headRoll);
- function head(mesh,x,y,z,sx,sy,col,roll=0,paint=1){art(mesh,headScale*(C*x-S*y),hy+headScale*(S*x+C*y),z,sx*headScale,sy*headScale,col,roll+headRoll,paint)}
+ function head(mesh,x,y,z,sx,sy,col,roll=0,paint=1){art(mesh,headScale*(C*x-S*y),hy+expressiveLift+headScale*(S*x+C*y),z,sx*headScale,sy*headScale,col,roll+headRoll,paint)}
  function hOval(x,y,z,sx,sy,col,roll=0){head(disc,x,y,z,sx,sy,col,roll)}
  if(actor.hairStyle==='ponytail'){const swing=.045*Math.sin(t*3.1+phase)+lean*.3;head(ponyLock,0,0,-.027,1.035,1.035,ink,swing);head(ponyLock,0,0,-.02,1,1,h,swing);head(ponyShine,0,0,-.013,1,1,tone(h,1.25),swing);hOval(.53,.21,.002,.07,.048,'#ae7770')}
  if(hs==='long'||hs==='bob'){for(let k of [-1,1]){hOval(k*.43,hs==='long'?-.26:-.115,-.028,.18,hs==='long'?.53:.34,ink);hOval(k*.43,hs==='long'?-.26:-.115,-.021,.15,hs==='long'?.50:.31,h);}}
@@ -212,20 +223,20 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  else{head(hs==='spiky'?spikeHair:female?femaleHair:maleHair,0,0,.13,1.022,1.025,ink);head(hs==='spiky'?spikeHair:female?femaleHair:maleHair,0,0,.137,1,1,h);head(hairSweep,0,0,.143,1,1,tone(h,1.28));head(hairSweep2,0,0,.144,1,1,tone(h,1.19));head(hairSweep3,0,0,.145,1,1,tone(h,1.22));}
  if(actor.hat==='flatcap'){hOval(0,.49,.157,.62,.18,ink,-.06);hOval(0,.51,.163,.58,.15,'#8d7751',-.06);hOval(.12,.39,.167,.38,.075,ink);hOval(.12,.40,.171,.35,.055,'#a08962');}
  if(['basecap','helmet','straw'].includes(actor.hat)){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='helmet'?'#e5b94e':actor.accent||tone(shirt,.88);if(actor.hat==='scarf'){for(let k of [-1,1]){hOval(k*.48,-.04,.137,.13,.36,hc,k*.18);hOval(k*.06,-.48,.15,.13,.07,hc,k*.6);}hOval(0,.44,.152,.51,.16,hc);}else{hOval(0,.48,.153,.54,.22,ink);hOval(0,.49,.159,.51,.19,hc);hOval(.08,.36,.168,actor.hat==='straw'?.72:.52,.067,ink);hOval(.08,.37,.174,actor.hat==='straw'?.68:.48,.044,hc);}}
- const blink=(Math.abs((t+phase+.7)%3.85-1.82)>.095?1:Math.max(.055,Math.abs((t+phase+.7)%3.85-1.82)/.095)),eyeScale=Math.max(.035,eyeOpen*blink),eyeY=.02;
- const gaze=.008*Math.sin(t*1.1+phase);
+ const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),eyeScale=Math.max(.035,eyeOpen*blink),eyeY=.02;
+ const gaze=(action==='read'||action==='text_phone'?0:.013*Math.sin(local*1.1+phase))+(mood==='shy'?-.012:0),gazeY=['read','text_phone','write','type'].includes(action)?-.019:0;
  for(let side of [-1,1]){
   let ex=side*.166;
   if(mood==='laugh'&&eyeScale<.42)head(lashCurve,ex,eyeY,.155,1,1,ink);
-  else{hOval(ex+gaze,eyeY,.15,.036,Math.max(.006,.054*eyeScale),ink);if(eyeScale>.36)hOval(ex+gaze-.009,eyeY+.018*eyeScale,.155,.009,.011*eyeScale,'#fff7df')}
-  head(browShape,ex,.135+browUp,.151,.97,1,ink,side*browAngle);
+  else{hOval(ex+gaze,eyeY+gazeY,.15,.036,Math.max(.006,.054*eyeScale),ink);if(eyeScale>.36)hOval(ex+gaze-.009,eyeY+gazeY+.018*eyeScale,.155,.009,.011*eyeScale,'#fff7df')}
+  head(browShape,ex,.135+browUp+.012*strength*beatMotion,.151,.97,1,ink,side*(browAngle+.05*strength*beatMotion));
   if(blush>.08)hOval(side*.26,-.095,.145,.065*blush,.021*blush,tone(skin,.85))
   if(tears>.08){let down=(local*.52+phase*.16+side*.08)%1;hOval(ex,-.058-down*.16,.16,.016*tears,.030*tears,'#9cd0ed');head(tearShape,ex+.01,-.10-down*.26,.161,.65*tears,.65*tears,'#a9dcf3')}
  }
  if(actor.accessory==='glasses'){for(let k of [-1,1])head(lensRing,k*.166,.022,.167,.12,.105,ink);hOval(0,.028,.17,.052,.014,ink);}
  if(actor.mustache){hOval(-.056,-.105,.165,.080,.030,h,-.14);hOval(.056,-.105,.165,.080,.030,h,.14);}
  // Deterministic speech-mouth amplitude; no actual phoneme recognition.
- const voicing=talk?clamp(power||0):0;
+ const voicing=talk?clamp(power||0)*(.84+.16*Math.abs(sin(local*9+phase))):0;
  if(mood==='shocked'&&!talk){head(openMouth,0,-.186,.155,.71,.98,ink)}
  else if(mood==='laugh'){head(mouthWide,0,-.175,.155,1.02,1.05,ink);head(teeth,0,-.175,.157,.87,.8,'#fff4e5');head(tongue,0,-.189,.158,.85,.8,'#d28c82')}
  else if(voicing>.30){head(openMouth,0,-.182,.155,.70+.35*voicing,Math.max(.18,voicing*speech),ink);if(voicing>.52)head(tongue,0,-.187,.158,.70,voicing*.65,'#d28c82')}
@@ -242,10 +253,10 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   c.restore();
  }
  c.restore();
- if(held){const a=hands[1],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?0:a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy;
-  c.save();c.translate(x+(person.left?-1:1)*hx*scale,y-(hy-.035+bob+hop-sitDrop)*scale);
-  const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?(hy-.035+bob+hop-sitDrop)*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);at(0,0,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
-  const handDot=(xx,yy)=>{c.beginPath();c.ellipse(xx,yy,3.2*k,3.7*k,0,0,TAU);c.fillStyle=ink;c.fill()};if(!center)handDot(0,0);else for(const h of hands)handDot((person.left?-1:1)*(h.hx-hx)*scale,-(h.hy-hy)*scale);c.restore();
+ if(held){const a=hands[1],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?0:a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy,grip=upperPoint(hx,hy,-.035);
+  c.save();c.translate(x+(person.left?-1:1)*grip.x*scale,y-grip.y*scale);
+  const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?grip.y*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);at(0,0,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
+  const handDot=(xx,yy)=>{c.beginPath();c.ellipse(xx,yy,3.2*k,3.7*k,0,0,TAU);c.fillStyle=ink;c.fill()};if(!center)handDot(0,0);else for(const h of hands){let q=upperPoint(h.hx,h.hy,-.035);handDot((person.left?-1:1)*(q.x-grip.x)*scale,-(q.y-grip.y)*scale)}c.restore();
  }
  };
 })();

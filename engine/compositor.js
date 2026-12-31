@@ -44,7 +44,7 @@ function paintFrame(sec,forced){
  if(!world&&!indoor){let k=1+(z-1)*.87;at(270+cam.pos*k*.87,472+cam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
  if(!world||REAL_WORLD.mode()!=='webgl')skySceneLight(skyLook,indoor||room);
  if(world)WORLD_ATMOSPHERE.grade(skyLook,!indoor||room&&ROOM_WORLD.facades.has(r.place));
- drawWorldObjects(r,t);
+ if(!['phone_screen','feet','object'].includes(r.camera))at(270+cam.pos*z,472+cam.dip,()=>{c.translate(-270,-472);drawWorldObjects(r,t)},0,z);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){
  analyser.getByteTimeDomainData(bins);let sum=0;for(const n of bins)sum+=(n-128)**2;
@@ -58,7 +58,7 @@ function paintFrame(sec,forced){
  if(r.props?.some(o=>(o.type||o)==='chair')&&!r.layout.some(a=>['sit','eat','sit_laugh'].includes(a.action))){sceneChair(r.layout.some(a=>a.x>325)?-169:169)}
  for(const {name,x,y,k,left,action} of r.layout){
  if(['sit','eat','sit_laugh'].includes(action))sceneChair(x-270,y-472,k*1.45);
- const shift=action==='walk'?(left?1:-1)*(1-p)*(r.layout.length>2?12:r.layout.length===2?33:145):0;
+ const shift=actorTravel(r,r.layout.find(v=>v.name===name),p);
  drawActor(name,x+shift-270,y-472,k,r,t,p,a)
  }
  },0,z);
@@ -69,8 +69,6 @@ function paintFrame(sec,forced){
 
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
- for(let j=0;j<(r.weather==='wind'||r.weather==='fog'?12:indoor?4:0);j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
- 
  if(r.camera==='phone_screen')drawPhoneScreen(r);
  let j=r.breaks.findIndex(end=>end>p);if(j<0)j=r.chunks.length-1;
  const cue=r.cues?.find(q=>t-r.start>=q.start&&t-r.start<q.end);

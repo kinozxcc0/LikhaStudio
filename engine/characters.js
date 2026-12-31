@@ -1,19 +1,37 @@
+// Phase 9 shared locomotion. Local shot time keeps replay and seeking deterministic.
+// Travel direction and stance trajectory derive from the same root displacement.
+function actorDistance(r,actor){if(!actor||!['walk','run'].includes(actor.action))return 0;return r.layout.length>2?20:r.layout.length===2?(actor.action==='run'?85:63):(actor.action==='run'?180:145)}
+function actorTravel(r,actor,p){return actorDistance(r,actor)*(actor.left?1:-1)*(1-p)}
+function actorGait(r,person,t,k){
+ const local=Math.max(0,t-r.start),walk=person.action==='walk'||person.action==='run',run=person.action==='run',dist=actorDistance(r,person),duration=Math.max(.5,r.seconds||r.end-r.start||3);
+ const speed=dist/duration,cycles=run?Math.max(1.25,Math.min(2.5,speed/65)):Math.max(.65,Math.min(1.55,speed/47));
+ const stance=run?.51:.62,period=1/cycles,amplitude=Math.max(.018,Math.min(run?.23:.19,speed*period*stance/(2*Math.max(30,k))));
+ const q=local*cycles;
+ function foot(side){
+  const u=phase9Mod(q+(side===1?.5:0),1);let shift,lift;
+  if(u<stance){shift=amplitude*(1-2*u/stance);lift=0}
+  else{const v=(u-stance)/(1-stance),e=v*v*(3-2*v);shift=amplitude*(-1+2*e);lift=Math.sin(Math.PI*v)*(run?.20:.105)}
+  return {shift:walk?shift*(person.left?-1:1):0,lift:walk?lift:0,phase:u}
+ }
+ return {q,walk,run,foot,swing:side=>walk?Math.sin((q+(side===1?.5:0))*TAU):0,rootBob:walk?(run?.044:.016)*(1-Math.cos(q*TAU*2)):0}
+}
+function gestureBeat(local,phase){return .60*Math.sin(local*3.4+phase)+.27*Math.sin(local*5.3+phase*1.7)+.13*Math.sin(local*1.32)}
 function drawActor(name,x,y,k,r,t,p,power){
 const approved=r.layout.find(v=>v.name===name);if(approved.approvedDesign&&APPROVED_DESIGNS[approved.approvedDesign])return drawApprovedActor(approved,x,y,k,r,t,p,power);
 const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfit,hem}=person,
  active=r.speaker===name||r.speaker==='Narrator',
  walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action),mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
  crying=action==='cry'||action==='wipe'||mood==='cry',sad=crying||mood==='sad'||mood==='worried',angry=mood==='angry',shy=mood==='shy',wow=mood==='shocked',
- beat=Math.sin(PI*p),bounce=sin(t*3.7+phase),step=sin(t*(action==='run'?19:11)+phase),dark=person.hair,
- hop=action==='jump'?abs(sin(t*4))*65:action==='dance'?abs(sin(t*7))*18:walk?abs(step)*7:laugh?abs(sin(t*14))*9:wow?10*sin(PI*s(p*6)):0,
+ beat=Math.sin(PI*p),bounce=sin(t*3.7+phase),step=sin(t*(action==='run'?19:11)+phase),dark=person.hair,gait=actorGait(r,person,t,k*137),
+ hop=action==='jump'?Math.sin(PI*phase9Mod((t-r.start)*1.35,1))**2*38:action==='dance'?abs(sin(t*7))*8:walk?gait.rootBob*137:laugh?abs(sin(t*14))*6:0,
  up=hop+bounce*1.4+(crying?2.8*sin(t*12)+1.8*sin(t*18):0), talk=active&&r.speaker!=='Narrator'&&!['idle','text_phone'].includes(action);
  skyContactShadow(x,y,k,r);
  at(x,y,()=>{
  for(const side of [-1,1]){
  const seated=['sit','eat','sit_laugh'].includes(action);
- const foot=side*17+(walk?side*30*step:0), lift=walk?max(0,side*cos(11*t+phase))*20:0;
+ const f=gait.foot(side),foot=side*17+f.shift*137,lift=f.lift*137+(action==='jump'?hop:0);
  if(seated){poly([side*16,-103-up,side*43,-65,side*43,-6],null,'#000',7);oval(side*43,-5,13,6.5,'#000');continue;}
- poly([side*16,-103-up,side*18+(walk?14+side*step*15:0),-58-lift*.65,foot,-6-lift],null,'#000',7);
+ poly([side*16,-103-up,(side*16+foot)*.5+side*f.lift*11,-58-lift*.65,foot,-6-lift],null,'#000',7);
  oval(foot+side*4,-5-lift,13,6.5,'#1d1b1c');path('M'+(foot-4)+' '+(-7-lift)+'q7 -4 13 0',null,'#61534d',1.3)
  }
  c.translate(0,-up);
@@ -81,7 +99,7 @@ const joints=[];
 for(const d of [-1,1]){
  const right=d===1, ax=d*36,ay=-178;
  let x=d*(53+2*pulse),y=-102+2*bounce,hand='fist';
- if(walk){x+=d*step*(action==='run'?38:24);y-=abs(step)*21+(action==='run'?30:0)}
+ if(walk){const sw=-gait.swing(d);x+=sw*(action==='run'?28:16);y-=Math.abs(sw)*(action==='run'?24:9);if(grip&&right){x=63;y=-146}}
  else if(action==='wave'&&right){x=85+20*pulse;y=-225+9*abs(pulse);hand='open'}
  else if(action==='point'&&right){x=96+18*beat;y=-168-24*beat;hand='point'}
  else if(action==='wipe'||crying){
@@ -109,7 +127,7 @@ for(const d of [-1,1]){
  else if(twoHand||action==='read'||action==='hold'&&!grip){x=d*(grip==='sign'?53:32);y=-141+4*bounce}
  else if(action==='count'){x=d*21+(right?14*pulse:0);y=-138+(right?13*cycle:0)}
  else if(grip&&right){let tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(grip);x=tall?82:63+4*pulse;y=tall?-110:grip==='bayong'?-105:-153+6*bounce}
- else if(action==='talk'&&right&&!sad){x=59+18*cycle;y=-128-41*beat+9*pulse;hand='open'}
+ else if(action==='talk'&&right&&!sad){const g=gestureBeat(t-r.start,phase);x=57+16*g;y=-136-26*(.5+.5*g)*s(power||.3);hand='open'}
  else if(shy||sad){x=d*14;y=-132+4*bounce}
  else if(!right&&girl){x=-36;y=-132}
  if(grip&&action==='wave'&&right){x=84+10*pulse;y=-150;hand='fist'}

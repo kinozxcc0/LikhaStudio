@@ -1,0 +1,24 @@
+Phase 9 — Local offscreen Canvas verification
+
+PASS 22 unique animated animal/vehicle renders
+PASS alternating gait phase, stance support and direction
+PASS 14 distinct nonempty effect renders
+PASS 16 full scene compositions, zero live WebGL
+PASS 37 actions, 16 base emotions, 24 approved character presets
+PASS 1080x1920 compositor; actual MP4 encoding and live browser FPS not tested
+
+Phase 8 regression:
+PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and six-second startup unchanged
+PASS showcase 0 21.25 ms/frame local offscreen
+PASS showcase 1 13.21 ms/frame local offscreen
+PASS showcase 2 11.38 ms/frame local offscreen
+PASS showcase 3 6.16 ms/frame local offscreen
+PASS showcase 4 5.33 ms/frame local offscreen
+PASS showcase 5 1.72 ms/frame local offscreen
+PASS showcase 6 1.85 ms/frame local offscreen
+PASS showcase 7 14.00 ms/frame local offscreen
+PASS showcase 8 1.10 ms/frame local offscreen
+PASS showcase 9 1.34 ms/frame local offscreen
+PASS one prop in give/receive; midpoint grip displacement 0.000 px
+PASS 1080x1920 composition; MP4 encoding not tested
+PASS legacy character and object camera, explicit coordinates accepted

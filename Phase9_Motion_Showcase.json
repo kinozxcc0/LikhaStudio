@@ -1,0 +1,435 @@
+{
+  "title": "Likha Studio — Phase 9 Motion Showcase",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Nico",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "talk",
+          "emotion": "happy"
+        },
+        {
+          "name": "Lia",
+          "action": "nod",
+          "emotion": "relieved"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Natural na pagsasalita"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk",
+          "emotion": "calm"
+        },
+        {
+          "name": "Lia",
+          "action": "run",
+          "emotion": "excited"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Paglakad at pagtakbo"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "shrug",
+          "emotion": "confused"
+        },
+        {
+          "name": "Lia",
+          "action": "cross",
+          "emotion": "angry"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Magkaibang ekspresyon"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "give",
+          "emotion": "calm",
+          "hold": "medal"
+        },
+        {
+          "name": "Lia",
+          "action": "receive",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Abot ng medalya"
+    },
+    {
+      "place": "house",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "sweep",
+          "emotion": "calm",
+          "hold": "stick_broom"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Pagwawalis"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Aso at pusa",
+      "animals": [
+        {
+          "type": "dog",
+          "x": 110,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        },
+        {
+          "type": "cat",
+          "x": 265,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        }
+      ]
+    },
+    {
+      "place": "farm",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Manok, pato at kambing",
+      "animals": [
+        {
+          "type": "chicken",
+          "x": 110,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        },
+        {
+          "type": "duck",
+          "x": 265,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        },
+        {
+          "type": "goat",
+          "x": 420,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        }
+      ]
+    },
+    {
+      "place": "farm",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Baka, kalabaw at baboy",
+      "animals": [
+        {
+          "type": "cow",
+          "x": 110,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        },
+        {
+          "type": "carabao",
+          "x": 265,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        },
+        {
+          "type": "pig",
+          "x": 420,
+          "y": 690,
+          "scale": 0.66,
+          "move": "walk"
+        }
+      ]
+    },
+    {
+      "place": "garden",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Kuneho, ibon at paruparo",
+      "animals": [
+        {
+          "type": "rabbit",
+          "x": 140,
+          "y": 710,
+          "move": "hop"
+        },
+        {
+          "type": "bird",
+          "x": 270,
+          "y": 390,
+          "move": "fly"
+        },
+        {
+          "type": "butterfly",
+          "x": 370,
+          "y": 550,
+          "move": "fly"
+        }
+      ]
+    },
+    {
+      "place": "underwater",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Isda at bula",
+      "animals": [
+        {
+          "type": "fish",
+          "x": 110,
+          "y": 540,
+          "scale": 0.66,
+          "move": "swim"
+        }
+      ],
+      "effects": [
+        "bubbles"
+      ]
+    },
+    {
+      "place": "jeepney_stop",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Jeepney at tricycle",
+      "vehicles": [
+        {
+          "type": "jeepney",
+          "x": 110,
+          "y": 550,
+          "scale": 0.65,
+          "move": "drive"
+        },
+        {
+          "type": "tricycle",
+          "x": 265,
+          "y": 550,
+          "scale": 0.65,
+          "move": "drive"
+        }
+      ]
+    },
+    {
+      "place": "city",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Bus, kotse at truck",
+      "vehicles": [
+        {
+          "type": "bus",
+          "x": 110,
+          "y": 550,
+          "scale": 0.65,
+          "move": "drive"
+        },
+        {
+          "type": "car",
+          "x": 265,
+          "y": 550,
+          "scale": 0.65,
+          "move": "drive"
+        },
+        {
+          "type": "truck",
+          "x": 420,
+          "y": 550,
+          "scale": 0.65,
+          "move": "drive"
+        }
+      ]
+    },
+    {
+      "place": "roadside",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Bisikleta at motorsiklo",
+      "vehicles": [
+        {
+          "type": "bicycle",
+          "x": 110,
+          "y": 550,
+          "scale": 0.65,
+          "move": "ride"
+        },
+        {
+          "type": "motorcycle",
+          "x": 265,
+          "y": 550,
+          "scale": 0.65,
+          "move": "ride"
+        }
+      ]
+    },
+    {
+      "place": "hospital",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Ambulansiya at van",
+      "vehicles": [
+        {
+          "type": "ambulance",
+          "x": 110,
+          "y": 620,
+          "scale": 0.66,
+          "move": "drive"
+        },
+        {
+          "type": "van",
+          "x": 265,
+          "y": 620,
+          "scale": 0.66,
+          "move": "drive"
+        }
+      ]
+    },
+    {
+      "place": "fishing_dock",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Bangka",
+      "vehicles": [
+        {
+          "type": "boat",
+          "x": 110,
+          "y": 600,
+          "scale": 0.66,
+          "move": "sail"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "night",
+      "weather": "clear",
+      "text": "Mga alitaptap",
+      "effects": [
+        "fireflies"
+      ]
+    }
+  ]
+}

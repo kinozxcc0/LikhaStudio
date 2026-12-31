@@ -114,8 +114,30 @@ function drawExtraProp(v,t){
  else{let color=['backpack','shopping_bag','suitcase','parcel'].includes(v)?gold:a;rect(-27,-30,54,60,color,6,ink,2);if(['backpack','shopping_bag','suitcase'].includes(v))oval(0,-31,13,10,null,ink,3);else if(['camera','radio','calculator'].includes(v)){rect(-20,-23,40,27,b,4);oval(0,-10,10,10,ink);for(let i=0;i<3;i++)rect(-20+i*15,12,10,9,ink,2)}else{for(let i=0;i<4;i++)line(-18,-18+i*10,18,-18+i*10,b,2)}}
  return true
 }
+// Deterministic layered particles. Counts remain bounded and no canvas-sized
+// image or texture is generated in the render loop.
 function drawEffects(r,t){
- const set=new Set([r.weather,...r.effects]);if(set.has('storm')){set.add('rain');set.add('lightning')}
- for(const e of set){c.save();if(e==='rain'||e==='snow'||e==='wind'||e==='dust'||e==='leaves'||e==='confetti'||e==='sparkles'||e==='fireflies'||e==='bubbles'||e==='steam'){for(let i=0;i<(e==='rain'?95:35);i++){let x=((i*137+t*(e==='rain'?105:22))%580)-20,y=((i*83+t*(e==='rain'?660:e==='snow'?36:12))%1020)-30;if(e==='rain')line(x,y,x-13,y+32,'#c8e9ff88',1.7);else if(e==='wind')line(x,y,x+30,y-7,'#fff7',2);else if(e==='leaves')oval(x,y,6,2,'#b9a254',null,0,t+i);else if(e==='confetti')rect(x,y,5,9,['#e87b8b','#f6ce66','#75d7cc'][i%3],1);else if(e==='bubbles')oval(x,y,7,7,null,'#dcffffa0',1.5);else oval(x,y,e==='snow'?3:2.5,e==='snow'?3:2.5,e==='dust'?'#c3a77870':'#fff3c099')}}
- else if(e==='fog'){rect(0,0,540,960,grad(0,0,0,960,'#e5f1f100','#dbe7e89a','#edf9f93a'))}else if(e==='lightning'&&t%3.7<.16){rect(0,0,540,960,'#e4e9ff4a');path('M395 0L340 157H385L310 295L353 170H315Z','#fff6c1')}else if(e==='sun_rays'){for(let i=0;i<5;i++)poly([15,0,95+i*100,650,150+i*100,650],'#fff1a21c')}else if(e==='vignette'){let g=c.createRadialGradient(270,480,240,270,480,565);g.addColorStop(0,'#0000');g.addColorStop(1,'#0009');rect(0,0,540,960,g)}c.restore()}
+ const set=new Map();if(r.weather&&r.weather!=='clear')set.set(r.weather,{type:r.weather});for(const raw of r.effects||[]){const q=typeof raw==='string'?{type:raw}:raw;set.set(q.type,q)}
+ if(set.has('storm')){set.delete('storm');set.set('rain',{type:'rain',storm:true});set.set('lightning',{type:'lightning'})}
+ const wrap=phase9Mod,rand=phase9Seed,local=Math.max(0,t-(r.start||0)),quality=renderScale<1?.70:1;
+ for(const [e,o] of set){c.save();
+  const n=Math.ceil(({rain:o.storm?112:78,snow:45,wind:13,dust:27,leaves:16,confetti:46,sparkles:17,fireflies:18,bubbles:24,steam:9}[e]||0)*quality);
+  if(n)for(let i=0;i<n;i++){
+   const seed=i*17+e.length*79,depth=.35+rand(seed)*.65,px=rand(seed+1)*580-20,py=rand(seed+2)*980,speed=.6+rand(seed+3)*.8,phase=rand(seed+4)*TAU;
+   if(e==='rain'){let x=wrap(px-local*95*depth,580)-20,y=wrap(py+local*500*speed*depth,1020)-30;line(x,y,x-14*depth,y+37*depth,'#d7ecfd8b',.6+1.2*depth);continue}
+   if(e==='snow'){let x=wrap(px+sin(local*.75+phase)*24+local*9,580)-20,y=wrap(py+local*36*speed,1000);c.globalAlpha=.36+.46*depth;oval(x,y,1.3+depth*2,1.3+depth*2,'#f3f6f4');continue}
+   if(e==='wind'){let x=wrap(px+local*94*speed,620)-40,y=160+rand(seed+2)*510;c.globalAlpha=.12+.16*depth;path('M'+x+' '+y+'q18 -8 42 1t24 -2',null,'#f0e9d7',1.5*depth);continue}
+   if(e==='dust'){let x=wrap(px+local*35*speed,580)-20,y=620+wrap(py*.17-local*9,165);c.globalAlpha=.12+.15*depth;oval(x,y,3+4*depth,2+depth*2,'#cdb795');continue}
+   if(e==='leaves'){let x=wrap(px+local*38*speed+sin(local+phase)*17,580)-20,y=wrap(py+local*29*speed,960);at(x,y,()=>{path('M-7 0Q0 -6 8 0Q0 5 -7 0Z',['#b9a05b','#a17947','#839253'][i%3],'#645b394d',.7);line(-5,0,6,0,'#6a704b',.7)},phase+local*(.5+depth));continue}
+   if(e==='confetti'){let x=wrap(px+sin(local*1.8+phase)*17,580)-20,y=wrap(py+local*62*speed,980);at(x,y,()=>rect(-2.4,-4,4.8,8,['#d98c85','#edcb73','#77aea4','#9ab2d4'][i%4],1),phase+local*speed*2,Math.max(.25,Math.abs(cos(local*2+phase))),1);continue}
+   if(e==='sparkles'||e==='fireflies'){let x=wrap(px+sin(local*.8+phase)*26,580)-20,y=100+rand(seed+2)*600+sin(local+phase)*14,glow=.3+.7*(.5+.5*sin(local*2+phase));c.globalAlpha=glow*.22;oval(x,y,5*depth,5*depth,e==='fireflies'?'#e8d482':'#f8ecd1');c.globalAlpha=glow*.85;if(e==='sparkles')poly([x,y-4*depth,x+1.2,y-1,x+4*depth,y,x+1.2,y+1,x,y+4*depth,x-1.2,y+1,x-4*depth,y,x-1.2,y-1],'#f8ecd1');else oval(x,y,1.8*depth,1.8*depth,'#fff2a2');continue}
+   if(e==='bubbles'){let x=(o.x??(r.place==='underwater'?270:400))+(rand(seed+1)-.5)*(r.place==='underwater'?450:110)+sin(local*1.3+phase)*10,y=(o.y??660)-wrap(py*.65+local*42*speed,610),radius=2+5*depth;c.globalAlpha=.44*depth;oval(x,y,radius,radius,null,'#d3ebe5',.9);oval(x-radius*.33,y-radius*.35,radius*.22,radius*.18,'#f2fff7');continue}
+   if(e==='steam'){const source=r.props?.find(q=>['pot','soup','meal','cup'].includes(q.type||q)),xx=o.x??source?.x??270,yy=o.y??source?.y??565,u=wrap(rand(seed)+local*.33*speed,1);c.globalAlpha=(1-u)*.24;let x=xx+sin(u*5+phase)*12+((i%3)-1)*13,y=yy-u*83;path('M'+x+' '+y+'q-7 -8 0 -18t0 -15',null,'#f0f1e6',3+2*u);continue}
+  }
+  else if(e==='fog'){rect(0,310,540,400,grad(0,310,0,710,'#dce7e000','#dce7e060','#e6ebe62d','#e6ebe600'))}
+  else if(e==='lightning'){const a=wrap(local+.3,8.2);if(a<.28){c.globalAlpha=.14*Math.max(0,1-a/.28);rect(0,0,540,960,'#e4eef8');c.globalAlpha=.55*Math.max(0,1-a/.28);path('M390 0L358 77L378 76L345 155L385 106L369 106L406 24',null,'#e6edf8',2.2)}}
+  else if(e==='sun_rays'){for(let j=0;j<3;j++){let x=45+j*105+sin(local*.2+j)*6;poly([x,0,x+22,0,x+154,650,x+80,650],grad(0,0,0,650,'#fff2cc18','#fff2cc00'))}}
+  else if(e==='vignette'){let g=c.createRadialGradient(270,430,235,270,480,590);g.addColorStop(0,'#0000');g.addColorStop(1,'#19132155');rect(0,0,540,960,g)}
+  c.restore()
+ }
 }
