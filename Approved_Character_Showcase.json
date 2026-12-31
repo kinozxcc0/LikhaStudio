@@ -1,0 +1,464 @@
+{
+  "title": "Approved wardrobe showcase",
+  "subtitleMode": "none",
+  "characters": {
+    "casual_male": {
+      "preset": "ls_casual_male"
+    },
+    "curly_male": {
+      "preset": "ls_curly_male"
+    },
+    "tank_sample": {
+      "preset": "ls_tank_sample"
+    },
+    "basic_tee": {
+      "preset": "ls_basic_tee"
+    },
+    "businessman": {
+      "preset": "ls_businessman"
+    },
+    "cook": {
+      "preset": "ls_cook"
+    },
+    "delivery_rider": {
+      "preset": "ls_delivery_rider"
+    },
+    "teacher": {
+      "preset": "ls_teacher"
+    },
+    "nurse": {
+      "preset": "ls_nurse"
+    },
+    "student_male": {
+      "preset": "ls_student_male"
+    },
+    "student_female": {
+      "preset": "ls_student_female"
+    },
+    "mom_casual": {
+      "preset": "ls_mom_casual"
+    },
+    "bob_female": {
+      "preset": "ls_bob_female"
+    },
+    "ponytail_female": {
+      "preset": "ls_ponytail_female"
+    },
+    "lolo": {
+      "preset": "ls_lolo"
+    },
+    "senior_man": {
+      "preset": "ls_senior_man"
+    },
+    "grandpa_formal": {
+      "preset": "ls_grandpa_formal"
+    },
+    "grandpa_farmer": {
+      "preset": "ls_grandpa_farmer"
+    },
+    "lola": {
+      "preset": "ls_lola"
+    },
+    "senior_woman": {
+      "preset": "ls_senior_woman"
+    },
+    "grandma_casual": {
+      "preset": "ls_grandma_casual"
+    },
+    "boy": {
+      "preset": "ls_boy"
+    },
+    "girl": {
+      "preset": "ls_girl"
+    },
+    "baby_onesie": {
+      "preset": "ls_baby_onesie"
+    }
+  },
+  "scenes": [
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "casual_male",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "curly_male",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "tank_sample",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "basic_tee",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "businessman",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "cook",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "delivery_rider",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "teacher",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "nurse",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "student_male",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "student_female",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "mom_casual",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "bob_female",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "ponytail_female",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "lolo",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "senior_man",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "grandpa_formal",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "grandpa_farmer",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "lola",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "senior_woman",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "grandma_casual",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "boy",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "girl",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    },
+    {
+      "place": "baryo",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "baby_onesie",
+          "action": "idle",
+          "emotion": "happy"
+        }
+      ],
+      "camera": "wide",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "text": ""
+    }
+  ]
+}

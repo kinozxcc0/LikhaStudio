@@ -1,10 +1,8 @@
 // Layered painted-look procedural background art. Artwork is original and reusable.
 function wallTexture(x,y,w,h,base){for(let i=0;i<230;i++){let xx=x+rnd()*w,yy=y+rnd()*h;line(xx,yy,xx+1+rnd()*12,yy+rnd()*2,i%3?'#fff9ee12':'#4a3c3510',.7+rnd()*.7)}}
 function paintWindow(x,y,w,h,night=false){
- rect(x+3,y+5,w,h,'#443a3240',8);rect(x,y,w,h,'#647d84',8,'#4c5d62',2);rect(x+8,y+8,w-16,h-16,grad(0,y,0,y+h,night?'#293f58':'#7eb5c7',night?'#667683':'#dce7ce'),3);
+ rect(x+3,y+5,w,h,'#443a3240',8);rect(x,y,w,h,'#647d84',8,'#4c5d62',2);skyWindow(x+8,y+8,w-16,h-16);
  c.save();c.beginPath();c.rect(x+8,y+8,w-16,h-16);c.clip();
- if(night){oval(x+w*.70,y+h*.23,14,14,'#e9dfb9');for(let i=0;i<20;i++)oval(x+10+rnd()*(w-20),y+10+rnd()*h*.55,1,1,'#fff7d7')}
- else{for(let i=0;i<6;i++)oval(x+rnd()*w,y+h*.24+rnd()*18,25,8,'#fff8e2a1');}
  for(let i=0;i<18;i++){let xx=x+i*w/17;oval(xx,y+h*.9,21,18+rnd()*24,night?'#3e5960':'#8eac86');}
  poly([x+w*.22,y+8,x+w*.4,y+8,x+w*.78,y+h-8,x+w*.64,y+h-8],'#fff8e926');
  c.restore();line(x+w/2,y+8,x+w/2,y+h-8,'#637c80',5);line(x+8,y+h*.52,x+w-8,y+h*.52,'#637c80',5);rect(x-5,y+h-1,w+10,11,'#bac6c1',3,'#637c80',1)

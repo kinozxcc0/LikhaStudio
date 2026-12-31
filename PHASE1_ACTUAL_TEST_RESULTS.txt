@@ -1,0 +1,23 @@
+PASS actual Canvas: all 30 light/weather combinations 3626 ms including background bakes
+PASS actual Canvas: all 24 approved preset IDs
+PASS actual Canvas: all 37 approved-character action IDs render (visual quality not certified)
+PASS actual Canvas: 14 camera IDs incl. named focus
+PASS legacy story JSON, shots: 94
+PASS canvas output 1080 × 1920. Browser WebGL bridge, MediaRecorder and sustained FPS not tested here.
+Initial feedback: 
+{
+  places: 58,
+  props: 86,
+  animals: 12,
+  vehicles: 10,
+  effects: 14,
+  hair: 17,
+  faces: 9,
+  eyes: 8,
+  actions: 37,
+  clothingPresets: 12
+}
+PASS: legacy JSON accepted, shots: 94
+PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 1790613
+
+PASS actual GLES shader day, dawn, night, storm: full coverage and varied pixels.

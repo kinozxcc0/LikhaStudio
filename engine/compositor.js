@@ -19,13 +19,15 @@ function paintFrame(sec,forced){
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
- plate(r.bgKey,()=>{stall(r.place,r.signboard,r.light);sceneFinish(r.place)});plate('sky',sky);
+ const skyLook=getSkyLook(r.light,r.weather),indoor=SKY_INDOOR.has(r.place);
+ plate(r.bgKey,()=>{skyBakeLook=skyLook;stall(r.place,r.signboard,r.light);sceneFinish(r.place)});if(!indoor)plate('sky',sky);
  c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
  at(270+cam.pos*k*depth,472+cam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
  }
- layer('sky',.36);
+ if(indoor)rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,cam);layer('sky',.36);
+ if(r.weather==='fog'||r.weather==='rain'||r.weather==='storm'){c.save();c.globalAlpha=skyLook.blend*.29;rect(0,318,540,300,grad(0,318,0,618,skyLook.horizon+'00',skyLook.horizon,skyLook.horizon+'00'));c.restore();}}
  if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
  at(270+cam.pos*z*.7,472,()=>{
@@ -33,8 +35,7 @@ function paintFrame(sec,forced){
  c.drawImage(key,0,1332,key.width,588,-435,edge-473,870,962-edge);
  },0,1+(z-1)*.87)
  }else layer(r.bgKey,.87);
- if(r.light==='dawn'||r.light==='evening')rect(0,0,540,960,'#ef8d5532');
- if(r.light==='night')rect(0,0,540,960,['alley','city','baryo'].includes(r.place)?'#0a164d99':'#2719424d');else if(r.light==='afternoon')rect(0,0,540,960,'#e9983220');
+ skySceneLight(skyLook,indoor);
  drawWorldObjects(r,t);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){
@@ -56,7 +57,7 @@ function paintFrame(sec,forced){
  if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
  else at(270+cam.pos*z,472+cam.dip,()=>furniture(r.props,r,t,p),0,z)
  }
- drawEffects(r,t);
+ drawEffects(indoor?{...r,weather:'clear'}:r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
  for(let j=0;j<21;j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
  

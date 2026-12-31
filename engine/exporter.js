@@ -11,7 +11,7 @@ $('export').onclick=async()=>{
  if(!window.MediaRecorder||!canvas.captureStream){msg('Use an up-to-date version of Chrome to export videos.');return}
  let stream;
  try{
- cancel=false;$('dl').hidden=true;if(hasMix()&&!muted)await sound();if(voiceOn){audio.currentTime=0;if(audio.readyState<3)await Promise.race([new Promise(done=>audio.addEventListener('canplay',done,{once:true})),new Promise(done=>setTimeout(done,1600))])}stream=canvas.captureStream(30);if(hasMix()&&!muted)stream.addTrack(out.stream.getAudioTracks()[0]);
+ cancel=false;$('dl').hidden=true;if(hasMix()&&!muted)await sound();if(voiceOn){audio.currentTime=0;if(audio.readyState<3)await Promise.race([new Promise(done=>audio.addEventListener('canplay',done,{once:true})),new Promise(done=>setTimeout(done,1600))])}stream=canvas.captureStream(60);if(hasMix()&&!muted)stream.addTrack(out.stream.getAudioTracks()[0]);
  let mime=['video/mp4;codecs=avc1.42E028,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
  if(!mime)throw Error('This browser does not support a compatible video format.');
  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});

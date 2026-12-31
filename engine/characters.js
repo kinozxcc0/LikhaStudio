@@ -1,4 +1,5 @@
 function drawActor(name,x,y,k,r,t,p,power){
+const approved=r.layout.find(v=>v.name===name);if(approved.approvedDesign&&APPROVED_DESIGNS[approved.approvedDesign])return drawApprovedActor(approved,x,y,k,r,t,p,power);
 const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfit,hem}=person,
  active=r.speaker===name||r.speaker==='Narrator',
  walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action),mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
@@ -6,7 +7,7 @@ const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfi
  beat=Math.sin(PI*p),bounce=sin(t*3.7+phase),step=sin(t*(action==='run'?19:11)+phase),dark=person.hair,
  hop=action==='jump'?abs(sin(t*4))*65:action==='dance'?abs(sin(t*7))*18:walk?abs(step)*7:laugh?abs(sin(t*14))*9:wow?10*sin(PI*s(p*6)):0,
  up=hop+bounce*1.4+(crying?2.8*sin(t*12)+1.8*sin(t*18):0), talk=active&&r.speaker!=='Narrator'&&!['idle','text_phone'].includes(action);
- oval(x-37*k,y+4,91*k,10*k,'#47253759',null,0,-.047);oval(x,y+2,51*k,6*k,'#31183245');
+ skyContactShadow(x,y,k,r);
  at(x,y,()=>{
  for(const side of [-1,1]){
  const seated=['sit','eat','sit_laugh'].includes(action);

@@ -1,7 +1,7 @@
 const ACTION_ALIAS={wipe_tears:'wipe',walking:'walk',running:'run',waving:'wave',speaking:'talk',laughing:'laugh',sitting:'sit',crying:'cry',pointing:'point',reading:'read',writing:'write'};
 const EMOTION_ALIAS={crying:'cry',sadness:'sad',surprised:'shocked',neutral:'calm',smiling:'happy',fearful:'worried'};
 function sceneLook(v){
- const o={};for(const key of ['top','eyes','hairStyle','faceShape','outfit','glasses','pattern','accessory','mustache','ageStyle','faceProfile']){
+ const o={};if(v.approvedDesign&&typeof APPROVED_DESIGNS!=='undefined'&&APPROVED_DESIGNS[v.approvedDesign])o.approvedDesign=v.approvedDesign;for(const key of ['top','eyes','hairStyle','faceShape','outfit','glasses','pattern','accessory','mustache','ageStyle','faceProfile']){
  if(v[key]!=null){let allowed={top:tops,eyes:EYE_IDS,hairStyle:haircuts,faceShape:faces,outfit:['shorts','skirt','dress'],accessory:ACCESSORY_IDS,ageStyle:['young_adult','adult','senior'],faceProfile:['angular','gentle','roundish','broad','slender','cheerful','classic']}[key];if(allowed&&!allowed.includes(v[key]))throw Error('Unknown '+key+': '+v[key]);o[key]=v[key]}}
  for(const [src,dest] of [['shirt','cloth'],['bottom','hem'],['skin','skin'],['hair','hair']])if(v[src]!=null){if(!/^#[0-9a-f]{6}$/i.test(v[src]))throw Error('Invalid color '+src);o[dest]=v[src]}
  for(const key of ['bodyWidth','bodyHeight'])if(v[key]!=null){if(!Number.isFinite(v[key])||v[key]<.75||v[key]>1.25)throw Error(key+' must be 0.75–1.25');o[key]=v[key]}
@@ -11,7 +11,7 @@ function sceneLook(v){
 function collegeBackground(place,light,signboard){
  const tag=String(signboard||'').toUpperCase();
  if(place==='school_gate'&&tag==='UNIVERSITY CAMPUS'){
-  rect(-170,0,880,960,grad(0,0,0,960,'#87b7d0','#dbe1c5','#cebca7'));
+  
   rect(-170,395,880,260,'#9bb68e');
   for(let i=0;i<8;i++){const x=-100+i*105;oval(x,345,72,113,'#708e6e');rect(x-7,349,15,214,'#78654c',4)}
   rect(-115,191,770,312,'#cdb8a0',3,'#6c7472',3);rect(-130,176,800,20,'#536d81',3);
@@ -85,8 +85,8 @@ function drawExtraBackground(place,light,signboard){
  for(let j=0;j<10;j++)line(-170,600+j*j*4,710,600+j*j*4,'#645c5138',2);
  for(let j=-6;j<7;j++)line(270+j*45,592,270+j*140,960,'#645c5138',2);
  rect(-170,530,880,62,accent);rect(-170,530,880,5,shadeColor(accent,.35));
- rect(28,155,212,245,accent,6,ink,3);rect(37,164,194,227,grad(0,164,0,391,light==='night'?'#243856':'#77b9db',light==='night'?'#59657e':'#e7e7bb'));line(133,165,133,390,accent,7);line(37,277,230,277,accent,7);
- if(light==='night'){oval(182,210,25,25,'#e8e7c7');for(let i=0;i<16;i++)oval(42+rnd()*184,169+rnd()*180,1,1,'#fff')}
+ rect(28,155,212,245,accent,6,ink,3);skyWindow(37,164,194,227);line(133,165,133,390,accent,7);line(37,277,230,277,accent,7);
+
  if(type==='medical'){rect(270,145,225,52,accent,4);label(signboard||title,382,178,23,'#fff',210);rect(296,242,170,215,'#e7efeb',6,accent,4);rect(311,257,140,55,'#c0d6d6',5);rect(367,264,28,41,'#c95b5b');rect(360,271,42,27,'#c95b5b');rect(312,330,138,108,'#a7c0bf',4);for(let i=0;i<3;i++)line(320,344+i*24,440,344+i*24,'#e9f1eb',3)}
  else if(type==='shelves'){rect(265,160,249,420,accent,4);for(let y=210;y<570;y+=77){for(let j=0;j<8;j++){let h=28+rnd()*29;rect(274+j*29,y-h,22,h,['#f0cd7c','#ae765f','#e7ead4','#769ca4'][j%4],3,ink,1)}rect(265,y,249,9,'#d6bc90');}}
  else if(type==='lab'){rect(265,280,250,22,accent,4);for(let i=0;i<3;i++){rect(282+i*72,197,61,68,'#3c4656',5);rect(288+i*72,203,49,52,'#9ce1e1',4);rect(305+i*72,265,15,15,accent)}rect(265,304,250,230,shadeColor(accent,.16));}

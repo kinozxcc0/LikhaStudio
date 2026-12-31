@@ -1,0 +1,89 @@
+// Phase 1: procedural, camera-centred inward-facing sky sphere.
+// Canvas fallback uses the same palette/time/weather and remains fully exportable.
+const SKY_PRESETS={
+ dawn:{top:'#526a9e',mid:'#dfa3ac',horizon:'#ffd1a0',sun:'#ffe2ad',elev:.18,side:-1,tint:'#e9a27c',opacity:.14},
+ day:{top:'#327fc2',mid:'#80c8ed',horizon:'#d6eee6',sun:'#fff8dc',elev:.69,side:-1,tint:'#fff1cd',opacity:.035},
+ afternoon:{top:'#5296cd',mid:'#a7d8e3',horizon:'#f6d5a1',sun:'#ffe7a7',elev:.39,side:1,tint:'#e9ae6c',opacity:.12},
+ evening:{top:'#394e83',mid:'#ba7f94',horizon:'#f8bc84',sun:'#ffd6a1',elev:.13,side:1,tint:'#d58b77',opacity:.22},
+ night:{top:'#101a39',mid:'#273c61',horizon:'#63788b',sun:'#e8eddd',elev:.57,side:1,tint:'#28395d',opacity:.35}
+};
+const SKY_WEATHER={
+ clear:{cover:.26,blend:0,color:'#d3d8d8',speed:1},rain:{cover:.68,blend:.48,color:'#687f91',speed:1.9},
+ storm:{cover:.85,blend:.76,color:'#4c586d',speed:3.1},snow:{cover:.75,blend:.46,color:'#d3dde6',speed:.65},
+ fog:{cover:.45,blend:.71,color:'#c4d2d3',speed:.45},wind:{cover:.38,blend:.12,color:'#a6bfc8',speed:3.1}
+};
+const SKY_INDOOR=new Set(['house','kitchen','bedroom','living_room','laundry','classroom','library','office','school_hall','municipal_hall','church','community_center','computer_lab','science_lab','workshop','observatory','gym','clinic','hospital','hospital_ward','hospital_corridor','grocery','bakery','cafe','restaurant','bookstore','hardware_store','convenience_store','pharmacy']);
+function skyRGB(hex){return hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255)}
+function skyMix(a,b,k){return '#'+skyRGB(a).map((x,i)=>Math.round((x*(1-k)+skyRGB(b)[i]*k)*255).toString(16).padStart(2,'0')).join('')}
+function getSkyLook(light,weather){
+ const l=SKY_PRESETS[light]||SKY_PRESETS.day,w=SKY_WEATHER[weather]||SKY_WEATHER.clear;
+ return {...l,...w,night:light==='night',top:skyMix(l.top,w.color,w.blend),mid:skyMix(l.mid,w.color,w.blend*.8),horizon:skyMix(l.horizon,w.color,w.blend*.65),opacity:Math.min(.48,l.opacity+w.blend*.16),tint:skyMix(l.tint,w.color,w.blend)};
+}
+let skyBakeLook=getSkyLook('day','clear');
+function skyWindow(x,y,w,h){
+ const l=skyBakeLook;rect(x,y,w,h,grad(0,y,0,y+h,l.top,l.mid,l.horizon),3);
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+ if(l.night){for(let i=0;i<20;i++)oval(x+(i*47%97)/97*w,y+(i*31%67)/90*h,.9,.9,'#fff4da');}
+ const sx=x+w*(l.side===1?.73:.27),sy=y+h*(1-l.elev)*.55;
+ if(l.blend<.6){oval(sx,sy,Math.min(w,h)*.095,Math.min(w,h)*.095,l.sun);if(l.night)oval(sx+4,sy-3,Math.min(w,h)*.088,Math.min(w,h)*.088,l.top)}
+ for(let i=0;i<4;i++)oval(x+w*((i*.37+.1)%1),y+h*(.25+i*.095),w*.14,h*.048,l.night?'#d3e2e529':'#fff7e86e');
+ if(l.cover>.6){for(let i=0;i<22;i++){const rx=x+(i*41%101)/101*w,ry=y+(i*59%103)/103*h;line(rx,ry,rx-4,ry+12,'#dce9ed65',.8)}}
+ c.restore();
+}
+const SKY_VERTEX=`attribute vec3 aPosition;uniform float uAspect,uYaw,uPitch;varying vec3 vDir;
+void main(){vDir=aPosition;float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=vec3(cy*aPosition.x+sy*aPosition.z,aPosition.y,-sy*aPosition.x+cy*aPosition.z);p=vec3(p.x,cp*p.y-sp*p.z,sp*p.y+cp*p.z);gl_Position=vec4(p.x/uAspect*1.35,p.y*1.35,p.z*.999-0.002,p.z);}`;
+const SKY_FRAGMENT=`precision highp float;varying vec3 vDir;uniform vec3 uTop,uMid,uHorizon,uSun;uniform vec2 uLight;uniform float uTime,uCover,uBlend,uNight,uSpeed;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*4375.45);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){return .57*noise(p)+.29*noise(p*2.07)+.14*noise(p*4.13);}
+void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 col=mix(uHorizon,uMid,smoothstep(0.,.42,h));col=mix(col,uTop,smoothstep(.24,.93,h));vec3 lum=normalize(vec3(uLight.x*.24,uLight.y*.76,.85));float a=dot(d,lum);float disk=smoothstep(.9975,.9994,a);float glow=pow(max(a,0.),30.)*(1.-uNight*.65);col=mix(col,uSun,glow*.38*(1.-uBlend));col=mix(col,uSun,disk*(1.-uBlend));
+vec2 q=vec2(atan(d.x,d.z),d.y);if(uNight>.5){vec2 cells=q*vec2(170.,150.);vec2 f=fract(cells)-.5;float star=step(.984,hash(floor(cells)))*(1.-smoothstep(.035,.13,length(f)));col+=star*vec3(.85,.90,1.)*smoothstep(.06,.3,h)*(1.-uBlend);}
+for(int i=0;i<3;i++){float j=float(i);vec2 p=vec2(q.x*3.5,q.y*7.4)*(1.+j*.46)+vec2(j*9.7,uTime*.006*uSpeed*(1.+j*.31));p.x+=uTime*.011*uSpeed*(1.+j*.55);float n=fbm(p);float band=smoothstep(.025+j*.065,.19+j*.065,h)*(1.-smoothstep(.65+j*.06,.91+j*.03,h));float cloud=smoothstep(.57-uCover*.28,.69-uCover*.28,n)*band*(.51+j*.10);vec3 cloudCol=mix(mix(vec3(.98,.97,.92),uHorizon,.37),uTop,uNight*.75+uBlend*.35);col=mix(col,cloudCol,cloud);}
+gl_FragColor=vec4(col,1.);}`;
+const SKY_DOME=(()=>{
+ let cv,gl,program,loc,vertex,index,count=0,failed=false,stamp='',lastMode='canvas';
+ function init(){
+  if(failed||gl)return;try{
+    cv=document.createElement('canvas');cv.width=480;cv.height=854;gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl||!gl.createShader)throw Error('WebGL unavailable');
+    const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh};
+    program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,SKY_VERTEX));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,SKY_FRAGMENT));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    let pts=[],idx=[],rows=24,cols=48;
+    for(let r=0;r<=rows;r++)for(let j=0;j<=cols;j++){let phi=r/rows*Math.PI,a=j/cols*Math.PI*2;pts.push(Math.sin(phi)*Math.sin(a),Math.cos(phi),Math.sin(phi)*Math.cos(a))}
+    for(let r=0;r<rows;r++)for(let j=0;j<cols;j++){let a=r*(cols+1)+j,b=a+cols+1;idx.push(a,a+1,b,a+1,b+1,b)}
+    vertex=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertex);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);index=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);count=idx.length;
+    loc=Object.fromEntries(['uAspect','uYaw','uPitch','uTop','uMid','uHorizon','uSun','uLight','uTime','uCover','uBlend','uNight','uSpeed'].map(n=>[n,gl.getUniformLocation(program,n)]));
+    cv.addEventListener?.('webglcontextlost',e=>{e.preventDefault();failed=true;gl=null});
+  }catch(e){failed=true;gl=null}
+ }
+ function draw(l,t,cam){
+  init();if(!gl)return false;try{
+   // Inside sphere: camera is always at its centre; translation cancels, only angular view changes.
+   const yaw=(cam?.pos||0)*.0022,pitch=.22+(cam?.dip||0)*.0011,key=[l.top,l.mid,l.horizon,l.sun,l.night,l.cover,l.blend,l.speed,l.side,l.elev,Math.floor(t*20),Math.round(yaw*400),Math.round(pitch*400)].join('|');
+   if(key!==stamp){stamp=key;gl.viewport(0,0,cv.width,cv.height);gl.useProgram(program);gl.clearColor(...skyRGB(l.horizon),1);gl.clear(gl.COLOR_BUFFER_BIT);
+    // Render only the inside of the outward-wound sphere. No fog or depth material.
+    gl.disable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.frontFace(gl.CCW);
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertex);const a=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
+    for(const [n,v] of Object.entries({uAspect:cv.width/cv.height,uYaw:yaw,uPitch:pitch,uTime:t,uCover:l.cover,uBlend:l.blend,uNight:+l.night,uSpeed:l.speed}))gl.uniform1f(loc[n],v);
+    for(const [n,v] of Object.entries({uTop:l.top,uMid:l.mid,uHorizon:l.horizon,uSun:l.sun}))gl.uniform3fv(loc[n],skyRGB(v));gl.uniform2f(loc.uLight,l.side,l.elev);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+   }
+   c.drawImage(cv,0,0,540,960);lastMode='webgl';return true;
+  }catch(e){failed=true;gl=null;return false}
+ }
+ function fallback(l,t,cam){
+  lastMode='canvas';rect(0,0,540,960,grad(0,0,0,640,l.top,l.mid,l.horizon));
+  const x=l.side===1?392:142,y=65+(1-l.elev)*245;
+  if(l.night)for(let j=0;j<66;j++){const xx=(j*73+19)%540,yy=11+(j*43%315);oval(xx,yy,j%8===0?1.4:.65,j%8===0?1.4:.65,'#f5f2e1ba')}
+  const glow=c.createRadialGradient(x,y,3,x,y,100);glow.addColorStop(0,l.sun+'65');glow.addColorStop(1,l.sun+'00');rect(x-100,y-100,200,200,glow);if(l.blend<.6){oval(x,y,l.night?22:27,l.night?22:27,l.sun);if(l.night)oval(x+9,y-5,20,20,l.mid)}
+  // 3 deterministic, slow-moving cloud layers; no per-frame random changes.
+  for(let d=0;d<3;d++){const n=4+Math.round(l.cover*4),base=45+d*85,cloud=skyMix(l.night?'#8291af':'#fff6e2',l.horizon,.36+l.blend*.35);
+   c.save();c.globalAlpha=(.20+d*.085)*(1+l.cover*.48);
+   for(let j=0;j<n;j++){let xx=((j*147+d*91+t*(2+d*1.8)*l.speed-(cam?.pos||0)*.12)%750+750)%750-105,yy=base+(j*37%46),ww=30+(j*23%45)+d*7;oval(xx,yy,ww,13+d*4,cloud);oval(xx-ww*.38,yy-7-d*3,ww*.52,17+d*2,cloud);oval(xx+ww*.31,yy-10,ww*.49,20+d*2,cloud)}
+   c.restore()
+  }
+ }
+ return {paint(l,t,cam){if(!draw(l,t,cam))fallback(l,t,cam)},mode:()=>lastMode};
+})();
+function skySceneLight(l,indoor){if(l.opacity>0){const k=indoor?l.opacity*.60:l.opacity;c.save();c.globalAlpha=k;rect(0,0,540,960,l.tint);c.restore()}}
+function skyContactShadow(x,y,k,r){const l=getSkyLook(r.light,r.weather),shift=(l.night?9:15)*(-l.side)*k;
+ c.save();c.translate(x+shift,y+3*k);c.scale(k,k);const g=c.createRadialGradient(0,0,1,0,0,1*53);g.addColorStop(0,'#211d2870');g.addColorStop(.55,'#211d283a');g.addColorStop(1,'#211d2800');c.scale(1,.23);oval(0,0,53,53,g);c.restore();
+}

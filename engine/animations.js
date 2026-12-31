@@ -59,7 +59,7 @@ const take=(src=$('code').value)=>{
  if(!['day','night','afternoon','dawn','evening',undefined].includes(r.light))err('Unknown light.');
  if(!ALL_PLACES.includes(r.place))err('Unknown location: '+r.place);
  if(r.signboard!=null&&(typeof r.signboard!=='string'||r.signboard.length>45))err('Signboard must be text up to 45 characters.');
- r.bgKey=JSON.stringify([r.place,r.signboard??null,r.light]);
+ r.bgKey=JSON.stringify([r.place,r.signboard??null,r.light,r.weather]);
  if(r.props!=null&&!Array.isArray(r.props))err('Props must be an array.');
  for(const prop of r.props||[]){
  if(!prop||![...objects,'table','chair'].includes(prop.type||prop))err('Unknown prop. Use a supported prop ID.');
@@ -88,6 +88,7 @@ const take=(src=$('code').value)=>{
  const name=v.name;if(names.has(name))err('Duplicate cast member '+name+'.');names.add(name);
  check(v);
  const base=roster.get(name)||profile(name,v);
+ if(v.preset&&!CHARACTER_PRESETS[v.preset])err('Unknown character preset: '+v.preset);
  const config={...(v.preset?CHARACTER_PRESETS[v.preset]:{}),...v};if(CLOTHING_PRESETS[config.outfit]){Object.assign(config,CLOTHING_PRESETS[config.outfit]);}
  const look={...base,...sceneLook(config)},active=speaker===name||speaker==='Narrator';
  const hold=v.hold??((speaker===name||speaker==='Narrator'&&j===0)?r.hold:undefined);
