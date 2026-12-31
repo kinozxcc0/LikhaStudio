@@ -222,5 +222,5 @@ const STREET_WORLD=(()=>{
    else{backgroundPerson('basic_tee',76,495,'idle',1);backgroundPerson('bob_female',110,492,'idle',2);backgroundPerson('casual_male',145,489,'idle',3)}
   }
  }
- return {ids,has:id=>ids.includes(id),paint,motion,inspect:r=>{let m=make(r);return {objectGroups:m.props.length,objects:m.props,faces:m.faces.length}}};
+ return {mesh:{MeshScene,project,tone,rand,window3,plant,crate,bench,sign},ids,has:id=>ids.includes(id),paint,motion,inspect:r=>{let m=make(r);return {objectGroups:m.props.length,objects:m.props,faces:m.faces.length}}};
 })();

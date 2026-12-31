@@ -1,0 +1,62 @@
+karinderya 29 authored groups 2427 projected primitives
+palengke 21 authored groups 1561 projected primitives
+sari_sari 33 authored groups 1466 projected primitives
+closed_shop 15 authored groups 841 projected primitives
+grocery 18 authored groups 2003 projected primitives
+bakery 16 authored groups 3497 projected primitives
+cafe 27 authored groups 1705 projected primitives
+restaurant 26 authored groups 1733 projected primitives
+bookstore 20 authored groups 1783 projected primitives
+hardware_store 23 authored groups 1779 projected primitives
+convenience_store 19 authored groups 1787 projected primitives
+pharmacy 18 authored groups 2792 projected primitives
+house 13 authored groups 1126 projected primitives
+kitchen 22 authored groups 1301 projected primitives
+bedroom 18 authored groups 1159 projected primitives
+living_room 19 authored groups 1508 projected primitives
+laundry 18 authored groups 1295 projected primitives
+PASS actual Canvas: 52 room/light/weather cases (sample matrix)
+PASS 13 camera modes and table/meal/cup continuity rendering on karinderya
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual live browser/export/audio FPS not verified.
+
+Initial feedback: 
+{
+  places: 58,
+  props: 86,
+  animals: 12,
+  vehicles: 10,
+  effects: 14,
+  hair: 17,
+  faces: 9,
+  eyes: 8,
+  actions: 37,
+  clothingPresets: 12
+}
+PASS: legacy JSON accepted, shots: 94
+PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 2566635
+
+rendered scene 1
+rendered scene 2
+rendered scene 3
+rendered scene 4
+PASS actual offscreen 60fps encoding: 360 frames
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 1080,
+            "height": 1920,
+            "r_frame_rate": "60/1",
+            "nb_frames": "360"
+        }
+    ],
+    "format": {
+        "duration": "6.000000"
+    }
+}

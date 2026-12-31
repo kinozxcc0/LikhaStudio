@@ -1,0 +1,269 @@
+{
+  "title": "Phase 3 + 4 Interior Showcase",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "karinderya",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "palengke",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "sari_sari",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "closed_shop",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "grocery",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "bakery",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "cafe",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "restaurant",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "bookstore",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "hardware_store",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "convenience_store",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "pharmacy",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "house",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "kitchen",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "bedroom",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "living_room",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "laundry",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    }
+  ]
+}

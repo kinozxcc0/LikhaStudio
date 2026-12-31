@@ -1,0 +1,100 @@
+{
+  "title": "Likha Studio - Interior Movement Preview",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "karinderya",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "eat",
+          "hold": "spoon"
+        },
+        {
+          "name": "Lia",
+          "action": "sit_laugh"
+        }
+      ],
+      "props": [
+        "table",
+        "meal",
+        "meal",
+        "cup"
+      ],
+      "speaker": "Narrator",
+      "camera": "push",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 1.5,
+      "text": ""
+    },
+    {
+      "place": "palengke",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk"
+        },
+        {
+          "name": "Lia",
+          "action": "hold",
+          "hold": "basket"
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "pan_right",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 1.5,
+      "text": ""
+    },
+    {
+      "place": "kitchen",
+      "cast": [
+        {
+          "name": "Lia",
+          "action": "cook",
+          "hold": "pot"
+        },
+        {
+          "name": "Nico",
+          "action": "nod"
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "slow_zoom",
+      "light": "afternoon",
+      "weather": "clear",
+      "seconds": 1.5,
+      "text": ""
+    },
+    {
+      "place": "living_room",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "talk",
+          "emotion": "happy"
+        },
+        {
+          "name": "Lia",
+          "action": "nod"
+        }
+      ],
+      "speaker": "Nico",
+      "camera": "push",
+      "light": "evening",
+      "weather": "clear",
+      "seconds": 1.5,
+      "text": ""
+    }
+  ]
+}
