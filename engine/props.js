@@ -71,7 +71,7 @@ function sceneChair(x){
 }
 function furniture(props,r,t,p,objectOnly=false,skipTable=false){
  const list=props.filter(o=>!['chair','table'].includes(o.type||o));
- const tabletop=!objectOnly&&tabletopIds(props);
+ const tabletop=!objectOnly&&(tabletopIds(props)||skipTable);
  if(tabletop&&!skipTable){
  oval(0,247,206,13,'#47253738');
  for(const d of [-1,1]){
@@ -85,11 +85,12 @@ function furniture(props,r,t,p,objectOnly=false,skipTable=false){
  // In enhanced rooms, individual place settings follow the actors rather than clustering left.
  const meals=list.filter(o=>['meal','rice','adobo','soup','plate'].includes(o.type||o));
  const splitMeals=skipTable&&r.layout?.length===2&&meals.length===2;
+ const studyItems=list.filter(o=>['book','notebook','clipboard','laptop','calculator'].includes(o.type||o));const splitStudy=skipTable&&ROOM_WORLD.studyPlaces.has(r.place)&&r.layout?.length===2&&studyItems.length===2;
  list.forEach((o,j)=>{
  const kind=o.type||o,mealIndex=splitMeals?list.slice(0,j).filter(v=>['meal','rice','adobo','soup','plate'].includes(v.type||v)).length:-1,
- x=o.x!=null?o.x-270:splitMeals&&['meal','rice','adobo','soup','plate'].includes(kind)?r.layout[mealIndex].x-270:splitMeals&&['cup','bottle','water_bottle'].includes(kind)?0:(j-(list.length-1)/2)*min(106,348/Math.max(1,list.length)),
+ x=o.x!=null?o.x-270:splitStudy&&['book','notebook','clipboard','laptop','calculator'].includes(kind)?r.layout[list.slice(0,j).filter(v=>['book','notebook','clipboard','laptop','calculator'].includes(v.type||v)).length].x-270:splitMeals&&['meal','rice','adobo','soup','plate'].includes(kind)?r.layout[mealIndex].x-270:splitMeals&&['cup','bottle','water_bottle'].includes(kind)?0:(j-(list.length-1)/2)*min(106,348/Math.max(1,list.length)),
  y=o.y!=null?o.y-472:objectOnly?127:tabletop?119:145;
- const k=o.scale??(splitMeals? .89:min(1.2,3.6/Math.max(1,list.length)));
+ const k=o.scale??((splitMeals||splitStudy)? .89:min(1.2,3.6/Math.max(1,list.length)));
  // Paper/book assets lie flat on the tabletop, not upright over its front.
  const flat=tabletop&&['book','notebook','letter','envelope','clipboard','certificate','calendar','money','pencil'].includes(kind)&&y>=95&&y<=150;
  if(!tabletop&&['book','notebook'].includes(kind)&&y>195){

@@ -13,6 +13,7 @@ for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<s
 const run=s=>vm.runInContext(s,context);
 if(elements.get('feedback').textContent)throw Error(elements.get('feedback').textContent);
 function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('film').toBuffer('image/png'))}
+run("setSample('story')");
 for(const [name,t] of [['hospital',1.3],['ward',4.2],['garden',8.2]]){run('paintFrame('+t+',.18)');image(name)}
 if(process.argv[3]){context.story=fs.readFileSync(process.argv[3],'utf8');run('data=take(story);build()');for(let i=0;i<run('shots.length');i++){run('paintFrame((shots['+i+'].start+shots['+i+'].end)/2,.1)');image('story-'+i)}}
 if(process.env.FULL_SWEEP==='1'){run(`for(const place of ALL_PLACES){data=take(JSON.stringify({place,cast:[{name:'Nico',preset:'binata',hold:'cup'},{name:'Pilar',preset:'lola',action:'wave'}],seconds:1,subtitleMode:'none'}));build();paintFrame(.5)}`);console.log('Actual Canvas sweep: all 58 location IDs rendered');

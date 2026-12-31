@@ -103,6 +103,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </figure>
 <aside><div id="lock">
 <article><div class="row"><h2>1. Story</h2></div>
+<div class="sample-tools"><label for="sampleSelect">Sample</label><div class="row gap"><select id="sampleSelect" aria-label="Choose sample"><option value="locations">All 58 locations</option><option value="story">Story demo</option></select><button id="loadSample" type="button">Load sample</button></div><div class="sample-help">Load all locations or choose one to inspect. Loading replaces the current story and voice-over.</div></div>
 <div class="editor"><div class="head"><span>Scene JSON</span><span id="live">Live preview</span><button class="text" id="toggle" aria-expanded="true">Hide code</button></div><div class="pad" id="pad"><pre aria-hidden="true" id="highlight"></pre><textarea wrap="off" autocapitalize="off" autocorrect="off" id="code" spellcheck="false" aria-label="JSON code"></textarea></div></div>
 <div id="feedback" role="status"></div>
 <div class="row gap actions">
@@ -173,5 +174,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script src="./engine/camera.js"></script>
 <script src="./engine/compositor.js"></script>
 <script src="./engine/playback.js"></script>
+<script src="./engine/environment-samples.js"></script>
 <script src="./engine/exporter.js"></script>
 </body></html>

@@ -1,0 +1,18 @@
+PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes
+PASS: sample selection (single, story, all) through mocked DOM
+classroom 29 authored groups 1029 projected primitives
+library 22 authored groups 1841 projected primitives
+office 22 authored groups 1120 projected primitives
+school_hall 34 authored groups 1332 projected primitives
+school_gate 45 authored groups 1250 projected primitives
+municipal_hall 19 authored groups 961 projected primitives
+church 22 authored groups 1389 projected primitives
+community_center 36 authored groups 1164 projected primitives
+computer_lab 29 authored groups 1165 projected primitives
+science_lab 23 authored groups 1654 projected primitives
+workshop 25 authored groups 2751 projected primitives
+observatory 17 authored groups 831 projected primitives
+gym 21 authored groups 635 projected primitives
+PASS: 48 actual Canvas lighting/weather/camera cases including study props
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual browser playback, audio and export FPS not verified.

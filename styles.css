@@ -58,3 +58,10 @@ dialog h2{font-size:19px}dialog p{font-size:14px;color:#c4c7cf}
 @media(max-width:375px){.actions button{font-size:12px;padding:6px 2px}.actions svg{display:none}}
 
 #live{white-space:normal}
+
+/* Built-in environment showcase; existing editor and controls remain unchanged. */
+.sample-tools{margin:10px 0 13px;display:grid;gap:6px}
+.sample-tools>label{font-size:13px;color:var(--soft);font-weight:600}
+.sample-tools select{flex:1;min-width:0;background:#272a30;color:inherit;border:1px solid var(--border);padding:9px 10px;border-radius:6px;font:inherit;font-size:14px}
+.sample-tools button{padding:8px 12px;white-space:nowrap;font-size:13px}
+.sample-help{font-size:11px;color:var(--soft);line-height:1.45}

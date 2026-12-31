@@ -1,0 +1,209 @@
+{
+  "title": "Phase 5 \u2014 School and Community",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_student_male"
+    },
+    "Lia": {
+      "preset": "ls_student_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "classroom",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "library",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "office",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "school_hall",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "school_gate",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "municipal_hall",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "church",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "community_center",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "computer_lab",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "science_lab",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "workshop",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "observatory",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "gym",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "speaker": "Narrator",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    }
+  ]
+}
