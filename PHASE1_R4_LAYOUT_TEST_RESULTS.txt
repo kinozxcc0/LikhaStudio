@@ -1,0 +1,173 @@
+R4 test record
+
+Engine JavaScript syntax checks: PASS
+
+PASS: 58 authored locations have no compulsory foreground objects
+PASS street placement: baryo 478 grass faces
+PASS street placement: city 0 grass faces
+PASS street placement: alley 0 grass faces
+PASS street placement: street_corner 0 grass faces
+PASS street placement: roadside 1172 grass faces
+PASS street placement: bus_stop 0 grass faces
+PASS street placement: jeepney_stop 0 grass faces
+PASS street placement: terminal 0 grass faces
+PASS street placement: town_plaza 920 grass faces
+PASS roof: sari_sari 19 faces
+PASS roof: closed_shop 19 faces
+PASS roof: house 19 faces
+PASS roof: palengke 19 faces
+PASS roof: terminal 43 faces
+PASS classroom clock on separate right-side wall
+PASS six screenshot scenes rendered at actual Canvas resolution
+PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes
+PASS: sample selection (single, story, lighting, all) through mocked DOM
+classroom 28 authored groups 1373 projected primitives
+library 19 authored groups 2337 projected primitives
+office 19 authored groups 1112 projected primitives
+school_hall 30 authored groups 692 projected primitives
+school_gate 41 authored groups 1082 projected primitives
+municipal_hall 15 authored groups 627 projected primitives
+church 18 authored groups 739 projected primitives
+community_center 32 authored groups 747 projected primitives
+computer_lab 26 authored groups 1194 projected primitives
+science_lab 20 authored groups 1513 projected primitives
+workshop 22 authored groups 2585 projected primitives
+observatory 15 authored groups 589 projected primitives
+gym 19 authored groups 720 projected primitives
+PASS: 48 actual Canvas lighting/weather/camera cases including study props
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual browser playback, audio and export FPS not verified.
+
+Native software GLES checks (isolated world geometry, without composited sky or cast):
+PASS compile/link world and shadow shaders
+PASS intentionally empty automatic foreground alley-fg
+PASS native GLES render alley 10221 10239
+PASS intentionally empty automatic foreground bakery-fg
+PASS native GLES render bakery 15798 15816
+PASS intentionally empty automatic foreground baryo-fg
+PASS native GLES render baryo 176133 176151
+PASS intentionally empty automatic foreground beach-fg
+PASS planar mirrored geometry beach
+PASS native GLES render beach 9741 9741
+PASS intentionally empty automatic foreground bedroom-fg
+PASS native GLES render bedroom 4548 4548
+PASS intentionally empty automatic foreground bookstore-fg
+PASS native GLES render bookstore 12114 12132
+PASS intentionally empty automatic foreground bus_stop-fg
+PASS native GLES render bus_stop 37923 37953
+PASS intentionally empty automatic foreground cafe-fg
+PASS native GLES render cafe 12930 12960
+PASS intentionally empty automatic foreground campground-fg
+PASS native GLES render campground 116457 116457
+PASS intentionally empty automatic foreground church-fg
+PASS native GLES render church 4320 4320
+PASS intentionally empty automatic foreground city-fg
+PASS planar mirrored geometry city
+PASS native GLES render city 48960 48984
+PASS intentionally empty automatic foreground classroom-fg
+PASS native GLES render classroom 7872 7914
+PASS intentionally empty automatic foreground clinic-fg
+PASS native GLES render clinic 4602 4608
+PASS intentionally empty automatic foreground closed_shop-fg
+PASS native GLES render closed_shop 3207 3225
+PASS intentionally empty automatic foreground coast-fg
+PASS planar mirrored geometry coast
+PASS native GLES render coast 13272 13272
+PASS intentionally empty automatic foreground community_center-fg
+PASS native GLES render community_center 4302 4320
+PASS intentionally empty automatic foreground computer_lab-fg
+PASS native GLES render computer_lab 7152 7188
+PASS intentionally empty automatic foreground convenience_store-fg
+PASS native GLES render convenience_store 11958 11982
+PASS intentionally empty automatic foreground countryside-fg
+PASS native GLES render countryside 97353 97365
+PASS intentionally empty automatic foreground farm-fg
+PASS native GLES render farm 97353 97365
+PASS intentionally empty automatic foreground fishing_dock-fg
+PASS planar mirrored geometry fishing_dock
+PASS native GLES render fishing_dock 172188 172188
+PASS intentionally empty automatic foreground forest-fg
+PASS native GLES render forest 411174 411186
+PASS intentionally empty automatic foreground garden-fg
+PASS native GLES render garden 252558 252558
+PASS intentionally empty automatic foreground grocery-fg
+PASS native GLES render grocery 14088 14106
+PASS intentionally empty automatic foreground gym-fg
+PASS native GLES render gym 4692 4716
+PASS intentionally empty automatic foreground hardware_store-fg
+PASS native GLES render hardware_store 11358 11376
+PASS intentionally empty automatic foreground hospital-fg
+PASS native GLES render hospital 55548 55578
+PASS intentionally empty automatic foreground hospital_corridor-fg
+PASS native GLES render hospital_corridor 4320 4326
+PASS intentionally empty automatic foreground hospital_ward-fg
+PASS native GLES render hospital_ward 10338 10344
+PASS intentionally empty automatic foreground house-fg
+PASS native GLES render house 13953 13965
+PASS intentionally empty automatic foreground jeepney_stop-fg
+PASS native GLES render jeepney_stop 39879 39921
+PASS intentionally empty automatic foreground karinderya-fg
+PASS native GLES render karinderya 17520 17550
+PASS intentionally empty automatic foreground kitchen-fg
+PASS native GLES render kitchen 6894 6894
+PASS intentionally empty automatic foreground lake-fg
+PASS planar mirrored geometry lake
+PASS native GLES render lake 171000 171000
+PASS intentionally empty automatic foreground laundry-fg
+PASS native GLES render laundry 7764 7764
+PASS intentionally empty automatic foreground library-fg
+PASS native GLES render library 14028 14040
+PASS intentionally empty automatic foreground living_room-fg
+PASS native GLES render living_room 14238 14238
+PASS intentionally empty automatic foreground mountain-fg
+PASS native GLES render mountain 163296 163308
+PASS intentionally empty automatic foreground municipal_hall-fg
+PASS native GLES render municipal_hall 3669 3693
+PASS intentionally empty automatic foreground observatory-fg
+PASS native GLES render observatory 3786 3822
+PASS intentionally empty automatic foreground office-fg
+PASS native GLES render office 6618 6636
+PASS intentionally empty automatic foreground palengke-fg
+PASS native GLES render palengke 10806 10842
+PASS intentionally empty automatic foreground park-fg
+PASS native GLES render park 112158 112158
+PASS intentionally empty automatic foreground pharmacy-fg
+PASS native GLES render pharmacy 17976 17994
+PASS intentionally empty automatic foreground playground-fg
+PASS native GLES render playground 112542 112542
+PASS intentionally empty automatic foreground restaurant-fg
+PASS native GLES render restaurant 12984 13014
+PASS intentionally empty automatic foreground rice_field-fg
+PASS native GLES render rice_field 98295 98307
+PASS intentionally empty automatic foreground riverside-fg
+PASS planar mirrored geometry riverside
+PASS native GLES render riverside 171540 171540
+PASS intentionally empty automatic foreground roadside-fg
+PASS native GLES render roadside 104103 104127
+PASS intentionally empty automatic foreground sari_sari-fg
+PASS native GLES render sari_sari 10797 10803
+PASS intentionally empty automatic foreground school_gate-fg
+PASS native GLES render school_gate 6483 6495
+PASS intentionally empty automatic foreground school_hall-fg
+PASS native GLES render school_hall 3972 3990
+PASS intentionally empty automatic foreground science_lab-fg
+PASS native GLES render science_lab 8916 8952
+PASS intentionally empty automatic foreground street_corner-fg
+PASS native GLES render street_corner 40347 40377
+PASS intentionally empty automatic foreground terminal-fg
+PASS native GLES render terminal 27462 27522
+PASS intentionally empty automatic foreground town_plaza-fg
+PASS native GLES render town_plaza 90732 90756
+PASS intentionally empty automatic foreground waterfall-fg
+PASS planar mirrored geometry waterfall
+PASS native GLES render waterfall 172953 172953
+PASS intentionally empty automatic foreground workshop-fg
+PASS native GLES render workshop 12168 12174
+
+Unchanged files (relative to R3):
+Files ../../../ultra/work/LikhaStudio/engine/nature-world.js and engine/nature-world.js differ
+Files ../../../ultra/work/LikhaStudio/engine/real-world.js and engine/real-world.js differ
+Files ../../../ultra/work/LikhaStudio/engine/room-world.js and engine/room-world.js differ
+Files ../../../ultra/work/LikhaStudio/engine/street-world.js and engine/street-world.js differ
+
+No live website verification, end-to-end browser playback or 60 FPS export benchmark.

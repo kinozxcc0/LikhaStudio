@@ -61,6 +61,8 @@ G('glEnable',[U])(0x0B71);G('glDepthFunc',[U])(0x0203)
 for file in sorted(mesh.glob('*.bin')):
  if os.environ.get('ONLY_SCENE') and file.stem!=os.environ['ONLY_SCENE']:continue
  name=file.stem;inside=name.split('-')[0] in ['library','kitchen','gym','classroom','office','school_hall','church','community_center','computer_lab','science_lab','workshop','observatory','karinderya','grocery','bakery','cafe','restaurant','bookstore','hardware_store','convenience_store','pharmacy','bedroom','living_room','laundry','clinic','hospital_ward','hospital_corridor'];L=norm(np.array([-.62,.69,-.67] if inside else [-.32,.69*1.25,.85]));right=norm(np.cross([0,1,0],L));up=norm(np.cross(L,right));data=np.fromfile(file,np.float32);info=json.loads((mesh/(name+'.json')).read_text());solid,count=info['solid'],info['count'];assert len(data)==count*12
+ if count==0:
+  print('PASS intentionally empty automatic foreground',name,flush=True);continue
  G('glBindBuffer',[U,U])(0x8892,buf);G('glBufferData',[U,C.c_ssize_t,P,U])(0x8892,data.nbytes,data.ctypes.data,0x88E0)
  G('glDisable',[U])(0x0BE2);G('glBindFramebuffer',[U,U])(0x8D40,fb);G('glViewport',[I,I,I,I])(0,0,1024,1024);clear(1,1,1,1);G('glUseProgram',[U])(shadow);light(shadow);attr(shadow,'aP',3,0);G('glDrawArrays',[U,I,I])(4,0,info['casters'])
  G('glBindFramebuffer',[U,U])(0x8D40,0);G('glViewport',[I,I,I,I])(0,0,W,H);clear(0,0,0,0);G('glUseProgram',[U])(lit);light(lit)

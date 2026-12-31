@@ -65,3 +65,6 @@ Visual validation: tests/render.cjs uses real offscreen Canvas pixels with the o
 
 ## Phase 1 R3 Cinematic rendering
 All 58 legacy places now route to authored 3D mesh backgrounds; the GPU foundation adds material-specific PBR-style shading, filtered shadows, world-space grain and planar reflections for water/wet roads. See PHASE1_R3_README.md and PHASE1_R3_TEST_RESULTS.txt for implementation and limitations. Approved character artwork/audio/export settings remain unchanged.
+
+## Phase 1 R4 — contextual placement
+See [PHASE1_R4_LAYOUT_README.md](PHASE1_R4_LAYOUT_README.md) for the placement fixes and test scope.

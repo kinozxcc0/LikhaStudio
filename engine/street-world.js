@@ -88,7 +88,7 @@ const STREET_WORLD=(()=>{
   M.mark('house-'+variant);const front=z-1.1;M.shadow(x,z,w*.65,1.35);
   M.tag=variant%3===1?'masonry-wall':'house-timber';M.box(x,0,z,w,h,2.2,wall);M.tag='house-'+variant;M.box(x,.04,z,w+.08,.24,2.25,'#938a72');roof(M,x,h,z,w+.42,2.55,roofCol);
   // timber/cement lines and aging in the facade
-  for(let y=.45;y<h-.18;y+=variant%3===1?.47:.27)M.stroke([x-w/2+.035,y,front-.018],[x+w/2-.035,y,front-.018],tone(wall,.85),.018);
+  for(let y=.45;y<h-.18;y+=variant%3===1?100:.38)M.stroke([x-w/2+.035,y,front-.018],[x+w/2-.035,y,front-.018],tone(wall,.85),.018);
   M.box(x,0,front-.05,.79,1.81,.11,'#866448');M.box(x,0.06,front-.14,.61,1.68,.06,'#573f34');
   M.box(x,.25,front-.19,.47,.75,.04,'#8d6446');M.box(x,.97,front-.19,.47,.65,.04,'#8d6446');M.box(x+.21,.88,front-.25,.08,.08,.08,'#d9b775');
   for(let q of [-1,1]){window3(M,x+q*w*.31,1.05,front-.025,w*.25,.94,night,true);
@@ -192,44 +192,57 @@ const STREET_WORLD=(()=>{
  function trafficLight(M,x,z){M.mark('traffic-light');M.cylinder(x,0,z,.075,3.82,'#717e79');M.box(x,3.02,z,.32,.68,.20,'#41494b');for(let j=0;j<3;j++)M.ellipsoid(x,3.16+j*.19,z-.13,.105,.085,.029,['#57936d','#d5b56d','#ad5e55'][j],8,4)}
  function flags(M,x1,x2,z,h){M.mark('bunting');let last;
   for(let j=0;j<=20;j++){let q=j/20,p=[mix(x1,x2,q),h-.35*sin(q*PI),z];if(last){M.stroke(last,p,'#77675b',.024);if(j%2){let col=['#c76d56','#e1bb66','#58928b','#e8ddbe'][j%4];M.face([last,p,[(last[0]+p[0])/2,p[1]-.32,z-.04]],col)}}last=p}}
- function make(r,foreground=false){
+ // Planted ground cover, not isolated decorative tufts. Every blade is confined to a soil/lawn bed.
+ function lawn(M,x1,x2,z1,z2,seed=1,density=105,edge=false){
+  if(x2<=x1||z2<=z1)return;let w=x2-x1,d=z2-z1;
+  M.mark('lawn-bed');M.face([[x1,.018,z1],[x2,.018,z1],[x2,.018,z2],[x1,.018,z2]],'#63843e',null,1,[[0,1,0],[0,1,0],[0,1,0],[0,1,0]],19);
+  if(edge){M.mark('planter-edge');for(let x of [x1,x2])M.box(x,.008,(z1+z2)/2,.085,.075,d,'#a39a80');for(let z of [z1,z2])M.box((x1+x2)/2,.008,z,w,.075,.085,'#a39a80')}
+  M.mark('dense-grass');let count=Math.min(2300,Math.ceil(w*d*density));for(let i=0;i<count;i++){
+   let k=seed*241+i*13,x=x1+.035+rand(k)*(w-.07),z=z1+.035+rand(k+1)*(d-.07),a=rand(k+2)*TAU,h=.055+rand(k+3)*.19,ww=.008+rand(k+4)*.013;
+   let dx=cos(a)*ww,dz=sin(a)*ww,tx=Math.max(x1+.01,Math.min(x2-.01,x+cos(a+1.57)*h*.33)),tz=Math.max(z1+.01,Math.min(z2-.01,z+sin(a+1.57)*h*.33));
+   M.face([[x-dx,.020,z-dz],[x+dx,.020,z+dz],[tx,h+.020,tz]],['#547234','#719345','#496b32','#789949','#3e6532'][Math.floor(rand(k+5)*5)],null,1,null,3)
+  }
+ }
+  function make(r,foreground=false){
   const M=new MeshScene(),id=r.place,n=r.light==='night';
-  if(foreground){plant(M,-1.75,4.55,.65,true);plant(M,1.77,4.70,.82,false);if(['city','bus_stop','terminal','jeepney_stop'].includes(id))bin(M,2.50,5.3);else if(id==='baryo')crate(M,-2.40,5.1);return M}
+  if(foreground)return M; // Explicit story props own the foreground; no auto-decor.
   // Actual authored mesh placements per ID; generic repeated geometry is varied by location.
   if(id==='baryo'){
    for(let i=0;i<5;i++){let x=-11+i*5.3;tree(M,x,22.5+(i%2)*1.5,6.4+(i%3)*.48);}
    house(M,-4.25,14.7,3.65,4.15,'#e0b788','#a7604d',n,0);house(M,0,17.5,3.85,3.65,'#e2c49a','#8b9c80',n,1);house(M,4.1,15.6,3.55,4.45,'#c8a98d','#5e8a89',n,2);
-   tree(M,-5.8,17,6.0);tree(M,5.8,18,6.2);fence(M,-3.45,13.7,3.2);fence(M,3.45,13.7,3.2);plant(M,-2.55,13.1,1.1,true);plant(M,3.3,13.0,1);crate(M,-5,13);pole(M,-5.8,13,5.2,'utility');pole(M,5.8,13,5.2,'utility');wires(M,-5.8,5.8,13,4.98);board(M,2.1,13.0,r.signboard||'PUROK 3','BARYO');bench(M,4.6,13.1,1.35);bin(M,-4.6,13.0);
+   tree(M,-5.8,17,6.0);tree(M,5.8,18,6.2);fence(M,-3.45,13.7,3.2);fence(M,3.45,13.7,3.2);pole(M,-5.8,13,5.2,'utility');pole(M,5.8,13,5.2,'utility');wires(M,-5.8,5.8,13,4.98);board(M,2.1,13.0,r.signboard||'PUROK 3','BARYO');bench(M,4.6,13.1,1.35);bin(M,-4.6,13.0);
   }else if(id==='city'){
    tower(M,-5.7,20,4.7,7.8,'#8eaaa8',n,0);tower(M,-.7,22.0,4.4,8.7,'#adad9b',n,1);tower(M,4.6,20.2,4.6,7.3,'#a6b9bb',n,2);tower(M,8.7,24,3.6,9.5,'#a3abb6',n,3);
-   booth(M,-3.35,14.0,'NEWS', '#65847e');bench(M,3.7,13.6);bin(M,4.55,13.55);plant(M,-5.0,13.3,1.1,true);plant(M,1.5,13.4,1.1);pole(M,-4.8,13,4.5);pole(M,4.8,13,4.5);trafficLight(M,-3.3,12.9);board(M,3.2,12.85,r.signboard||'CITY CENTER','BUS ROUTE');vehicle(M,5.4,11.9,'car','#9f695c');
+   booth(M,-3.35,14.0,'NEWS', '#65847e');bench(M,3.7,13.6);bin(M,4.55,13.55);pole(M,-4.8,13,4.5);pole(M,4.8,13,4.5);trafficLight(M,-3.3,12.9);board(M,3.2,12.85,r.signboard||'CITY CENTER','BUS ROUTE');vehicle(M,5.4,11.9,'car','#9f695c');
   }else if(id==='alley'){
    house(M,-3.4,12.6,3.0,5.0,'#c28b72','#9b7864',n,1);house(M,3.4,12.9,3.1,5.2,'#bcbca2','#6e8f8a',n,2);house(M,0,22,3.9,3.0,'#d1b893','#ba775b',n,3);
    house(M,-5.5,18,3,4.1,'#d2b693','#65877a',n,4);house(M,5.4,18,3.0,4.2,'#c69c7d','#9b7961',n,5);laundry(M,0,13.75,4.5);
-   pole(M,-3.1,15,4.8,'utility');pole(M,3.5,15,4.8,'utility');wires(M,-3.1,3.5,15,4.7);plant(M,-2.33,11.4,.95);plant(M,2.26,11.4,1.0,true);crate(M,-2.7,10.8);bin(M,2.9,11.1);bench(M,3.6,14.4,1.1);board(M,-1.8,15,r.signboard||'ESKINITA','DAAN');
+   pole(M,-3.1,15,4.8,'utility');pole(M,3.5,15,4.8,'utility');wires(M,-3.1,3.5,15,4.7);bin(M,2.9,11.1);bench(M,3.6,14.4,1.1);board(M,-1.8,15,r.signboard||'ESKINITA','DAAN');
   }else if(id==='street_corner'){
    house(M,-4.0,16,3.8,4.6,'#d0b28c','#a56854',n,0);tower(M,3.5,18,4.5,5.5,'#9eafaa',n,1);booth(M,-.6,15.6,'SARI-SARI','#567b70');cart(M,-2.78,13.1);
-   pole(M,-5.2,15,4.9,'utility');pole(M,5.6,15,4.9,'utility');wires(M,-5.2,5.6,15,4.65);trafficLight(M,3.8,13);board(M,2.6,13,r.signboard||'KANTO','TAWIRAN');bench(M,4.4,13.7);tree(M,6.0,19,4.9);plant(M,-4.4,13.8,1,true);bin(M,3.6,14.6);crate(M,-1.7,13.5);vehicle(M,4.2,11.7,'car','#629394');
+   pole(M,-5.2,15,4.9,'utility');pole(M,5.6,15,4.9,'utility');wires(M,-5.2,5.6,15,4.65);trafficLight(M,3.8,13);board(M,2.6,13,r.signboard||'KANTO','TAWIRAN');bench(M,4.4,13.7);tree(M,6.0,19,4.9);bin(M,3.6,14.6);vehicle(M,4.2,11.7,'car','#629394');
   }else if(id==='roadside'){
    tree(M,-5.5,17,6.1);tree(M,-2.6,20,5.8);tree(M,3.8,18,6.4);tree(M,7,18,6.7);house(M,4.8,18.5,3.3,2.9,'#d8b888','#87957a',n,1);
-   if(/fishball/i.test(r.signboard||'')){cart(M,-1.5,14.2)}else waiting(M,-1.5,14.2,r.signboard||'WAITING SHED','#527f78');fence(M,4.6,15.6,3.8);plant(M,-3.45,13.25,1.2,true);plant(M,2.05,13.5,1.2);board(M,1.2,13.3,'BAYAN','2 KM');pole(M,4.2,13.5,4.8,'utility');pole(M,-5.8,15.2,4.8,'utility');wires(M,-5.8,4.2,15.2,4.6);bin(M,-3.4,14);crate(M,3.8,13.5);bench(M,4.6,14.4,1.3);
+   if(/fishball/i.test(r.signboard||'')){cart(M,-1.5,14.2)}else waiting(M,-1.5,14.2,r.signboard||'WAITING SHED','#527f78');fence(M,4.6,15.6,3.8);board(M,1.2,13.3,'BAYAN','2 KM');pole(M,4.2,13.5,4.8,'utility');pole(M,-5.8,15.2,4.8,'utility');wires(M,-5.8,4.2,15.2,4.6);bin(M,-3.4,14);bench(M,4.6,14.4,1.3);
   }else if(id==='bus_stop'||id==='jeepney_stop'){
    const bus=id==='bus_stop';tower(M,-4.7,20,4.7,6.0,bus?'#9caaa4':'#c2b39b',n,0);house(M,4.3,17.7,3.9,4.25,'#d7bd97','#748c81',n,1);tree(M,6,18.5,5.0);
    waiting(M,-1.75,14.1,r.signboard||(bus?'BUS STOP':'JEEPNEY STOP'),bus?'#537c87':'#68866b');board(M,1.0,13.2,bus?'ROUTE 02':'PUJ ROUTE',bus?'BAYAN • CITY':'MARKET • BAYAN');vehicle(M,3.15,11.8,bus?'bus':'jeepney',bus?'#568487':'#b7954f');
-   pole(M,-4.6,13.2,4.4);pole(M,5.35,13.5,4.4);bench(M,4.1,13.7);bin(M,-3.9,13.4);plant(M,-4.65,14.25,1.0,true);plant(M,2.15,13.5,1.0);crate(M,4.7,14.25);booth(M,5.2,15.0,bus?'FARE':'DISPATCH','#778980');if(!bus)cart(M,-5.6,14.4);
+   pole(M,-4.6,13.2,4.4);pole(M,5.35,13.5,4.4);bench(M,4.1,13.7);bin(M,-3.9,13.4);booth(M,5.2,15.0,bus?'FARE':'DISPATCH','#778980');if(!bus)cart(M,-5.6,14.4);
   }else if(id==='terminal'){
-   tower(M,-5.8,23,5.0,6.6,'#a3a9a3',n,0);tower(M,5.8,23,5.0,6.1,'#a4b0ad',n,1);M.mark('terminal-canopy');M.box(0,.05,15.7,10.5,.16,1.8,'#b9b3a1');for(let x of [-4.6,-1.6,1.6,4.6])M.box(x,.21,15.3,.20,3.26,.18,'#69817f');
-   M.box(0,3.47,15.7,10.7,.20,2.3,'#688e8a');M.box(0,3.38,14.46,10.7,.19,.14,'#426b6c');sign(M,r.signboard||'BAYAN TERMINAL',0,2.96,14.32,4.8,.52,'#426b6c');booth(M,-3.7,15.0,'TICKET','#5d817d');booth(M,3.7,15.0,'INFORMATION','#6c897d');
-   bench(M,-1.5,15.1,2.0);bench(M,1.3,15.1,2.0);board(M,-2.3,13.3,'BAY 01','DEPARTURES');board(M,2.3,13.3,'BAY 02','ARRIVALS');vehicle(M,4.65,11.9,'bus','#78999a');vehicle(M,-4.6,12,'jeepney','#c39355');bin(M,-4.45,13.65);bin(M,4.4,13.65);plant(M,.35,14.3,1.2,true);pole(M,-5.4,13,4.5);pole(M,5.4,13,4.5);
+   tower(M,-5.8,23,5.0,6.6,'#a3a9a3',n,0);tower(M,5.8,23,5.0,6.1,'#a4b0ad',n,1);M.mark('terminal-canopy');M.box(0,.05,15.7,10.5,.16,2.8,'#b9b3a1');for(let x of [-4.6,-1.6,1.6,4.6]){M.mark('roof-support');M.box(x,.21,14.7,.22,4.16,.22,'#69817f');M.box(x,4.18,14.7,.31,.18,.31,'#496f6d')}
+   M.mark('terminal-roof');M.face([[-5.55,4.38,13.2],[5.55,4.38,13.2],[5.55,4.92,16.0],[-5.55,4.92,16.0]],'#64877f',null,1,null,15);M.face([[-5.55,4.92,16.0],[5.55,4.92,16.0],[5.55,4.37,18.0],[-5.55,4.37,18.0]],'#68837b',null,1,null,15);
+   M.face([[-5.55,4.33,13.2],[5.55,4.33,13.2],[5.55,4.87,16],[-5.55,4.87,16]],'#55736d');M.box(0,4.22,13.18,11.15,.20,.19,'#456862');M.box(0,3.98,14.6,10.65,.16,.22,'#557c73');
+   for(let x of [-3.8,-1.8,1.8,3.8])M.box(x,4.07,15.7,.095,.12,3.7,'#6b8077');
+   sign(M,r.signboard||'BAYAN TERMINAL',0,3.56,13.10,4.8,.52,'#426b6c');booth(M,-3.7,15.0,'TICKET','#5d817d');booth(M,3.7,15.0,'INFORMATION','#6c897d');
+   bench(M,-1.5,15.1,2.0);bench(M,1.3,15.1,2.0);board(M,-2.3,13.3,'BAY 01','DEPARTURES');board(M,2.3,13.3,'BAY 02','ARRIVALS');vehicle(M,4.65,11.9,'bus','#78999a');vehicle(M,-4.6,12,'jeepney','#c39355');bin(M,-4.45,13.65);bin(M,4.4,13.65);pole(M,-5.4,13,4.5);pole(M,5.4,13,4.5);
   }else if(id==='town_plaza'){
    tower(M,-5.0,23.4,4.7,5.2,'#d2c2a6',n,0);tower(M,5.0,23.4,4.7,5.2,'#bfc1ac',n,1);tree(M,-4.3,15.5,5.3);tree(M,4.35,15.5,5.1);tree(M,0,25,6.1);
-   monument(M,0,16.9);fountain(M,-3.0,13.15);bench(M,3.4,12.5);bench(M,-4.65,12.6);plant(M,-1.5,14.6,1.3,true);plant(M,1.5,14.6,1.3,true);bin(M,4.0,12.6);pole(M,-4.5,12.8,4.2);pole(M,4.5,12.8,4.2);board(M,2.9,15,r.signboard||'TOWN PLAZA','PARK');flags(M,-4.5,4.5,13.3,4.05);fence(M,0,20,4.0,'metal');
+   monument(M,0,16.9);fountain(M,-3.0,13.15);bench(M,3.4,12.5);bench(M,-4.65,12.6);bin(M,4.0,12.6);pole(M,-4.5,12.8,4.2);pole(M,4.5,12.8,4.2);board(M,2.9,15,r.signboard||'TOWN PLAZA','PARK');flags(M,-4.5,4.5,13.3,4.05);fence(M,0,20,4.0,'metal');
   }
-  // Sidewalk border props occupy the middle layer, separate from actors' walkable centre.
-  if(['baryo','roadside','town_plaza'].includes(id)){
-   for(let q of [-1,1])for(let i=0;i<8;i++){let x=q*(2.7+rand(i*11+3)*1.9),z=6.7+i*.65;M.mark('grass-tuft');for(let j=0;j<5;j++)blade(M,x+(rand(j+i*13)-.5)*.18,.006,z+(rand(j+i*17)-.5)*.17,j*2.4,.12+rand(i+j)*.14,.011+rand(i*19+j)*.011,.55,['#5e753b','#80944a','#527038'][j%3]);}
-   for(let side of [-1,1]){for(let i=0;i<4;i++){let x=side*(2.60+i*.13),z=8.4+i*.83;M.mark('grass-tuft');for(let j=0;j<9;j++){let a=j*2.4,xx=x+(rand(j+i*19)-.5)*.19,zz=z+(rand(j+7+i*19)-.5)*.19;blade(M,xx,.008,zz,a,.15+rand(j+i)*.24,.010+rand(j+14)*.018,.38+rand(j+8)*.4,['#5a763a','#7b9446','#46693e'][j%3])}}}}
-  else{plant(M,-2.58,7.7,.72,true);plant(M,2.61,7.9,.89,false);}
+  // Plantings belong behind the curb, never on an active lane or tiled walkway.
+  if(id==='baryo'){lawn(M,-5.4,-2.3,13.42,14.06,11,120,true);lawn(M,2.3,5.4,13.42,14.06,12,120,true)}
+  if(id==='roadside'){lawn(M,-5.6,-3.1,13.45,15.15,21,130,false);lawn(M,2.7,5.5,13.45,15.15,22,130,false)}
+  if(id==='town_plaza'){lawn(M,-5.7,-3.8,14.3,16.5,31,110,true);lawn(M,3.8,5.7,14.3,16.5,32,110,true)}
   return M
  }
  function groundMesh(id){
@@ -246,7 +259,7 @@ const STREET_WORLD=(()=>{
  function paint(r,look,fg=false){let M=make(r,fg);if(!fg){rect(-170,335,880,625,look.horizon);if(!REAL_WORLD.render([...groundMesh(r.place),...M.faces],look,false)){pavement(r.place,look);M.paintShadows(look);M.paint()}}else{M.paintShadows(look);if(!REAL_WORLD.render(M.faces,look,false))M.paint()}if(fg&&look.opacity){c.save();c.globalCompositeOperation='source-atop';c.globalAlpha=look.opacity;rect(-170,0,880,960,look.tint);c.restore()}return {count:M.props.length,faces:M.faces.length}}
  // Dynamic 3D vehicle moves within the far lane; no per-frame rebuilding of static world.
  function motion(r,t,look){if(r.camera==='feet'||r.camera==='phone_screen'||r.camera==='object')return;let M=new MeshScene(),u=(t-r.start);
-  if(['city','street_corner','roadside','bus_stop','jeepney_stop','terminal'].includes(r.place)){
+  if(['city','street_corner','roadside'].includes(r.place)){
    // Respect explicit vehicles; don't add a second traffic vehicle to the scene.
    if(!r.vehicles?.length){let x=((u*.78+1.2)%14)-7;vehicle(M,x,11.55,r.place==='jeepney_stop'?'jeepney':'car',r.place==='jeepney_stop'?'#b69c52':'#a27e67')}
   }else if(r.place==='baryo'||r.place==='alley'||r.place==='town_plaza'){
@@ -256,12 +269,8 @@ const STREET_WORLD=(()=>{
    M.stroke([xx,yy,zz],[xx+2.1,yy-.09,zz],'#6b6659',.025)
   }
   M.paintShadows(look);M.paint();
-  // The dispatcher and ticket queue use the existing approved vector rig, not a new character style.
-  if(r.layout.length<=4&&['jeepney_stop','terminal'].includes(r.place)){
-   const backgroundPerson=(id,x,y,action,phase)=>{const d=APPROVED_DESIGNS[id];drawApprovedActor({approvedDesign:id,name:'__background',skin:d.skin,hair:d.hair,cloth:d.shirt,hem:d.bottom||'#344957',action,emotion:'calm',phase},x,y,.25,{...r,speaker:'Narrator'},t,0,0)};
-   if(r.place==='jeepney_stop')backgroundPerson('casual_male',79,501,'wave',1);
-   else{backgroundPerson('basic_tee',76,495,'idle',1);backgroundPerson('bob_female',110,492,'idle',2);backgroundPerson('casual_male',145,489,'idle',3)}
-  }
+  // Cast is exclusively supplied by the story.
+
  }
- return {mesh:{MeshScene,project,tone,rand,window3,plant,crate,bench,sign,tree,blade,branch,house,roof,fence,vehicle,board,bin,pole},ids,has:id=>ids.includes(id),paint,motion,geometry:(r,fg=false)=>fg?make(r,true).faces:[...groundMesh(r.place),...make(r).faces],inspect:r=>{let m=make(r);return {objectGroups:m.props.length,objects:m.props,faces:m.faces.length}}};
+ return {mesh:{MeshScene,project,tone,rand,window3,plant,crate,bench,sign,tree,blade,branch,house,roof,fence,vehicle,board,bin,pole,lawn},ids,has:id=>ids.includes(id),paint,motion,geometry:(r,fg=false)=>fg?make(r,true).faces:[...groundMesh(r.place),...make(r).faces],inspect:r=>{let m=make(r);return {objectGroups:m.props.length,objects:m.props,faces:m.faces.length}}};
 })();
