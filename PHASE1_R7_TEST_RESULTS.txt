@@ -1,0 +1,15 @@
+PASS reload initializes single 10s demo, zero background canvas bakes or GL calls
+PASS 58 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 36.29 ms; 6037 sampled colors
+PASS 120 preview frames: 15.65 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS capture request preserved (actual encode not verified)
+PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 58 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 10-second story
+PASS 1080x1920 canvas, 60 FPS capture setting unchanged
+PASS original demo WAV byte-identical
+PASS offline native GLES: 58 location renders (full resolution), 6 sky images
+Not tested: deployed Chrome performance and physical MP4 encoding.

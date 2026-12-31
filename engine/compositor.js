@@ -15,16 +15,19 @@ function footsteps(p){
  },0,z)
  }
  
+let lastPrefetchedShot=-1,lastPrefetchedQuality=false;
 function paintFrame(sec,forced){
  syncRenderScale();
+ const fw=Math.round(1080*renderScale),fh=Math.round(1920*renderScale);if(canvas.width!==fw||canvas.height!==fh){canvas.width=fw;canvas.height=fh}
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
  const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;
- plate(r.bgKey,()=>{skyBakeLook=skyLook;if(world)world.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
+ if(i!==lastPrefetchedShot||exportQuality!==lastPrefetchedQuality){lastPrefetchedShot=i;lastPrefetchedQuality=exportQuality;STABLE_PLATES.prefetch(r,shots[i+1])}
+ plate(r.bgKey,()=>{skyBakeLook=skyLook;if(STABLE_PLATES.paint(r,skyLook))return;if(world)world.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
  if(!world&&!indoor)plate('sky',sky); // R4 worlds have no compulsory foreground geometry.
- c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
+ c.setTransform(canvas.width/540,0,0,canvas.height/960,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
  at(270+cam.pos*k*depth,472+cam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)

@@ -40,7 +40,7 @@ for typ,data in [(34962,np.array(pts,np.float32)),(34963,np.array(idx,np.uint16)
 a=G('glGetAttribLocation',[U,C.c_char_p],I)(prog,b'aPosition');G('glEnableVertexAttribArray',[U])(a);G('glVertexAttribPointer',[U,I,U,B,I,P])(a,3,5126,0,0,None)
 loc=lambda n:G('glGetUniformLocation',[U,C.c_char_p],I)(prog,n.encode())
 G('glViewport',[I,I,I,I])(0,0,W,H);G('glEnable',[U])(0x0B44);G('glCullFace',[U])(0x0404);G('glFrontFace',[U])(0x0901)
-for name,pal,night,side,elev,cover,blend in [('day',['327fc2','80c8ed','d6eee6','fff8dc'],0,-1,.69,.26,0),('dawn',['526a9e','dfa3ac','ffd1a0','ffe2ad'],0,-1,.18,.26,0),('night',['101a39','273c61','63788b','e8eddd'],1,1,.57,.26,0),('storm',['546175','8192a0','9da9aa','fff8dc'],0,-1,.69,.85,.76)]:
+for name,pal,night,side,elev,cover,blend in [('day',['327fc2','80c8ed','d6eee6','fff8dc'],0,-1,.69,.26,0),('dawn',['526a9e','dfa3ac','ffd1a0','ffe2ad'],0,-1,.18,.26,0),('afternoon',['5296cd','a7d8e3','f6d5a1','ffe7a7'],0,1,.39,.26,0),('evening',['394e83','ba7f94','f8bc84','ffd6a1'],0,1,.13,.26,0),('night',['101a39','273c61','63788b','e8eddd'],1,1,.57,.26,0),('storm',['546175','8192a0','9da9aa','fff8dc'],0,-1,.69,.85,.76)]:
  G('glClearColor',[F,F,F,F])(1,0,1,1);G('glClear',[U])(0x4000)
  for key,v in dict(uAspect=W/H,uYaw=0,uPitch=.22,uTime=3,uCover=cover,uBlend=blend,uNight=night,uSpeed=1).items():G('glUniform1f',[I,F])(loc(key),v)
  for key,hex in zip(['uTop','uMid','uHorizon','uSun'],pal):G('glUniform3f',[I,F,F,F])(loc(key),*(int(hex[i:i+2],16)/255 for i in (0,2,4)))

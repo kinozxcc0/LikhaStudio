@@ -1,7 +1,8 @@
 const fmt=v=>{let n=Math.floor((v+.00001)*10);return Math.floor(n/600)+':'+String(Math.floor(n/10)%60).padStart(2,'0')+'.'+(n%10)};
 function msg(m=''){$('msg').textContent=m}
 function seek(v){if(recording)return;stop();paintFrame(v)}
-function stop(){cancelAnimationFrame(raf);playing=false;audio.pause();stopBeds();$('playText').textContent='Play';$('play').dataset.playing='false'}
+let startRevision=0;
+function stop(){startRevision++;cancelAnimationFrame(raf);playing=false;audio.pause();stopBeds();$('playText').textContent='Play';$('play').dataset.playing='false'}
 async function sound(){
  if(!ac){
  ac=new AudioContext();src=ac.createMediaElementSource(audio);speakerOut=ac.createGain();speakerOut.gain.value=muted?0:1;
@@ -11,23 +12,29 @@ async function sound(){
  for(const gain of [gainMusic,gainFx]){gain.connect(speakerOut);gain.connect(out)}}
  await ac.resume();await BUILTIN_AUDIO.prepare()
 }
+let slowFrames=0;
 function step(){
  if(!playing)return;
  let now=(performance.now()-zero)/1000;
  if(voiceOn){now=audio.ended?total:audio.currentTime;zero=performance.now()-1000*now}
- paintFrame(now);
+ const begin=performance.now();paintFrame(now);
+ if(!recording){const cost=performance.now()-begin;slowFrames=cost>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=10){previewCap=Math.min(previewCap,renderScale>.5?.5:.375);slowFrames=0}}
  if(t>=total){stop();if(recording)finish(false);return}
  raf=requestAnimationFrame(step)
 }
 async function start(v){
  if(voiceLoading){msg('Wait for the voice-over to finish syncing.');return}
- stop();msg();v=v>=total?0:v;paintFrame(v);
- if(hasMix())await sound();if(voiceOn&&v<audio.duration){
- try{await sound();audio.currentTime=v;await audio.play()}catch(e){msg('Audio playback failed. '+e.message);if(recording)finish(true);return}}
+ stop();msg();const rev=startRevision;v=v>=total?0:v;const at=Math.max(0,shots.findIndex(r=>r.end>v));
+ const soundReady=hasMix()?sound().then(()=>null,e=>e):Promise.resolve(null);
+ await STABLE_PLATES.prepare(shots[at],shots[at+1]);if(rev!==startRevision)return;paintFrame(v);
+ const soundError=await soundReady;if(rev!==startRevision)return;
+ if(soundError){msg('Audio initialization failed. '+soundError.message);if(recording)finish(true);return}
+ if(voiceOn&&v<audio.duration){
+ try{audio.currentTime=v;await audio.play()}catch(e){msg('Audio playback failed. '+e.message);if(recording)finish(true);return}}
  zero=performance.now()-1000*v;playing=true;cueBeds(v);$('playText').textContent='Pause';$('play').dataset.playing='true';step()
 }
 function generate(play=false,paint=true){
- clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build(paint);msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
+ clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build(play?false:paint);msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
 }
 function dropSample(next){
  if(sampleOn&&(next.title!==samples.story.title||next.scenes.length!==samples.story.scenes.length||next.scenes.some((r,i)=>r.text!==samples.story.scenes[i].text)))setAudio(null,'No audio selected')

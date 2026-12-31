@@ -56,7 +56,7 @@ function build(paint=true){
  }
  t0+=seconds;return shot
  });
- total=t0;$('scrub').max=total;$('scrub').value=0;$('clock').textContent=fmt(0)+' / '+fmt(total);syncUI();
+ lastPrefetchedShot=-1;total=t0;$('scrub').max=total;$('scrub').value=0;$('clock').textContent=fmt(0)+' / '+fmt(total);syncUI();
  syncRenderScale();BUILTIN_AUDIO.refresh();
  if(paint)paintFrame(0)
 }

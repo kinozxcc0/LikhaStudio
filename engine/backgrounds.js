@@ -13,15 +13,15 @@ function house(x,y,z,roof,wall){at(x,y,()=>{
 },0,z)}
 const cache=new Map();
 // Physical pixels follow the size of the visible preview; exports always use the original 2x plate.
-let renderScale=1,exportQuality=false;
+let renderScale=1,exportQuality=false,previewCap=1;
 function syncRenderScale(){
  const h=canvas.clientHeight||0,dpr=window.devicePixelRatio||1;
- const next=exportQuality||!h?1:h*dpr<=1000?.5:h*dpr<=1450?.75:1;
+ const next=exportQuality?1:Math.min(previewCap,!h?1:h*dpr<=1000?.5:h*dpr<=1450?.75:1);
  if(next!==renderScale){renderScale=next;cache.clear()}
  return renderScale
 }
 function setExportQuality(on){if(exportQuality!==on){exportQuality=on;cache.clear()}syncRenderScale()}
-function plateLimit(){return renderScale===.5?8:renderScale===.75?6:5}
+function plateLimit(){return renderScale<=.5?8:renderScale===.75?6:5}
 
 function plate(id,bake){
  if(cache.has(id)){const hit=cache.get(id);cache.delete(id);cache.set(id,hit);return hit}
