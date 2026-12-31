@@ -71,3 +71,6 @@ See [PHASE1_R4_LAYOUT_README.md](PHASE1_R4_LAYOUT_README.md) for the placement f
 
 ## Phase 1 R5 — fast reload
 See [PHASE1_R5_PERFORMANCE_README.md](PHASE1_R5_PERFORMANCE_README.md) for startup, adaptive preview and benchmark scope.
+
+## Phase 1 R6 — Short voice demo
+See [PHASE1_R6_SHORT_DEMO_README.md](PHASE1_R6_SHORT_DEMO_README.md).

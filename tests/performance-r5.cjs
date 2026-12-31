@@ -17,7 +17,7 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 
 
 const assert=require('assert');
-assert.equal(run('shots.length'),58);assert.equal(run('cache.size'),0);assert.equal(run('REAL_WORLD.mode()'),'canvas'); console.log('PASS startup: all 58 shots prepared, zero baked world plates, no render');
+assert.equal(run('shots.length'),1);assert.equal(run('cache.size'),0);assert.equal(run('REAL_WORLD.mode()'),'canvas'); console.log('PASS startup: one demo shot prepared, zero baked world plates, no render');
 assert(fs.existsSync(path.join(root,'assets/environments/startup-karinderya.webp')));console.log('PASS bundled startup poster exists');
 const film=elements.get('film');film.clientHeight=700;context.devicePixelRatio=1;
 function measure(fn){const a=performance.now();fn();return Math.round(performance.now()-a)}

@@ -18,15 +18,13 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 
 const assert=require('assert');
 const phase5=['classroom','library','office','school_hall','school_gate','municipal_hall','church','community_center','computer_lab','science_lab','workshop','observatory','gym'];
-assert.equal(run('shots.length'),58);
+run("setAudio(null,'No audio selected');samples.locations=environmentSample();data=take(JSON.stringify(samples.locations));build(false)");assert.equal(run('shots.length'),58);
 assert(run('new Set(samples.locations.scenes.map(x=>x.place)).size===ALL_PLACES.length && ALL_PLACES.every(id=>samples.locations.scenes.some(x=>x.place===id))'));
 function paintShots(){for(let i=0;i<run('shots.length');i++){run('paintFrame((shots['+i+'].start+shots['+i+'].end)/2,.15);cache.clear()');if(global.gc)global.gc()}}
 paintShots();console.log('PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes');
-run("$('sampleSelect').value='place:observatory';$('loadSample').onclick()");assert.equal(run('shots.length'),1);assert.equal(run('shots[0].place'),'observatory');paintShots();
-run("$('sampleSelect').value='story';$('loadSample').onclick()");assert.equal(run('shots.length'),run('samples.story.scenes.length'));
-run("$('sampleSelect').value='lighting';$('loadSample').onclick()");assert.equal(run('shots.length'),16);
-run("$('sampleSelect').value='locations';$('loadSample').onclick()");assert.equal(run('shots.length'),58);
-console.log('PASS: sample selection (single, story, lighting, all) through mocked DOM');
+run("data=take(JSON.stringify(environmentSample(['observatory'])));build(false)");assert.equal(run('shots.length'),1);assert.equal(run('shots[0].place'),'observatory');paintShots();
+run("setAudio(null,'No audio selected');data=take(JSON.stringify(environmentSample()));build(false)");assert.equal(run('shots.length'),58);
+console.log('PASS: single/all locations as test-only JSON fixtures, not website samples');
 for(const id of phase5){context.id=id;const x=run('ROOM_WORLD.inspect({place:id,light:"day"})');assert(x.objectGroups>=12,id);console.log(id,x.objectGroups+' authored groups',x.faces+' projected primitives')}
 const lights=run('Object.keys(SKY_PRESETS)'),weather=run('Object.keys(SKY_WEATHER)'),cameras=run('cameras');
 const shot=(place,light,weather,camera='wide')=>({place,light,weather,camera,cast:[{name:'Nico',preset:'ls_student_male',action:'read'},{name:'Lia',preset:'ls_student_female',action:'write'}],speaker:'Narrator',seconds:1,subtitleMode:'none',props:['book','notebook'],phoneMessage:{sender:'Lia',text:'Tapos na ang assignment.'}});

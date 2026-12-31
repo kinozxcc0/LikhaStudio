@@ -30,9 +30,9 @@ function generate(play=false,paint=true){
  clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build(paint);msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
 }
 function dropSample(next){
- if(sampleOn&&(next.scenes.length!==samples.story.scenes.length||next.scenes.some((r,i)=>r.text!==samples.story.scenes[i].text)))setAudio(null,'No audio selected')
+ if(sampleOn&&(next.title!==samples.story.title||next.scenes.length!==samples.story.scenes.length||next.scenes.some((r,i)=>r.text!==samples.story.scenes[i].text)))setAudio(null,'No audio selected')
 }
-function setAudio(url,name){
+function setAudio(url,name,deferPaint=false){
  const version=++revision,file=typeof url!=='string'?url:null;
  sampleOn=typeof url==='string';voiceLoading=!!url;align=null;
  stop();voiceOn=false;audio.onloadedmetadata=audio.onerror=null;
@@ -42,7 +42,7 @@ function setAudio(url,name){
  if(file){voiceURL=URL.createObjectURL(file);url=voiceURL}
  audio.onerror=()=>{
  if(version!==revision)return;
- setAudio(null,'No audio selected');build();msg('Unable to read this audio file. Try an MP3 or WAV file.')
+ setAudio(null,'No audio selected');build(!deferPaint||$('startupPoster').hidden===true);msg('Unable to read this audio file. Try an MP3 or WAV file.')
  };
  audio.onloadedmetadata=async()=>{
  if(version!==revision)return;
@@ -51,13 +51,14 @@ function setAudio(url,name){
  let gaps=null;
  if(file)try{gaps=await pauses(file)}catch{}
  if(version!==revision)return;
- align=gaps;voiceLoading=false;voiceOn=true;syncUI();build()
+ align=gaps;voiceLoading=false;voiceOn=true;syncUI();build(!deferPaint||$('startupPoster').hidden===true)
  };
  audio.src=url
 }
-samples.story.scenes.forEach((v,i)=>{v.signboard='LUTONG MIGUEL';if(i===0||i===5)v.props=['table','meal','cup']});
 function setSample(name,paint=true){
- $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');generate(false,paint)
+ $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');
+ if(name==='story'&&!paint)$('startupPoster').hidden=false;
+ if(generate(false,paint)&&name==='story')setAudio(SHORT_VOICE_URL,'Pochology — 10-second demo',!paint);
 }
 audio.addEventListener('waiting',()=>{if(playing&&voiceOn)stopBeds()});
 audio.addEventListener('playing',()=>{if(playing&&voiceOn){stopBeds();cueBeds(audio.currentTime)}});

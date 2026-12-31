@@ -1,0 +1,22 @@
+PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 58 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 10-second story
+PASS 1080x1920 canvas, 60 FPS capture setting unchanged
+PASS startup: one demo shot prepared, zero baked world plates, no render
+PASS bundled startup poster exists
+PASS adaptive render scale and first scene; cold 345 ms
+PASS cache hit; same-scene frame 8 ms
+PASS same story regenerate preserves existing background
+PASS preview-only LOD: 23802 faces vs 33966 full; export restored full plate and unchanged 1080x1920 film
+PASS return to adaptive preview after export
+PASS HiDPI adapts to 75% resolution
+PASS original 60 FPS capture request unchanged; real encoder FPS not benchmarked
+
+Audio file metadata:
+codec_name=pcm_s16le
+sample_rate=24000
+channels=1
+duration=10.000000
+
+Source interval: 121.600 to 131.600 seconds. Actual browser playback and export not tested.

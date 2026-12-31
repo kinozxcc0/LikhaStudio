@@ -27,8 +27,7 @@ $('export').onclick=async()=>{
  lock(true);rec.start(1000);await start(0);if(recording)msg('Exporting '+(mime.includes('mp4')?'MP4':'WebM')+'. Keep this tab open.'+(muted?' Audio is muted.':''))
  }catch(e){stream?.getVideoTracks().forEach(tr=>tr.stop());lock(false);msg('Export failed. '+e.message)}
 };
-const demoVoice=null;
-samples.story=DEMO_SCENE;BUILTIN_AUDIO.connectUI();initEnvironmentSamples();setSample('locations',false);
+BUILTIN_AUDIO.connectUI();initEnvironmentSamples();setSample('story',false);
 // Avoid GPU work and world mesh creation on reload. First actual interaction renders normally.
 const initialPoster=$('startupPoster');initialPoster.onerror=()=>{if(!initialPoster.hidden)paintFrame(t)};
 document.fonts.load('1000 37px LikhaRound').then(()=>{if(!playing&&initialPoster.hidden)paintFrame(t)});
