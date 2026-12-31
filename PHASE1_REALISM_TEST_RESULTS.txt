@@ -1,0 +1,104 @@
+Native GLES shader tests: 39 environments, 78 background/foreground passes.
+PASS compile/link world and shadow shaders
+PASS native GLES render alley-fg 10902 10902
+PASS native GLES render alley 28575 28593
+PASS native GLES render bakery-fg 3342 3342
+PASS native GLES render bakery 17982 18000
+PASS native GLES render baryo-fg 11010 11010
+PASS native GLES render baryo 52929 52947
+PASS native GLES render bedroom-fg 10902 10902
+PASS native GLES render bedroom 6702 6702
+PASS native GLES render bookstore-fg 3342 3342
+PASS native GLES render bookstore 13200 13218
+PASS native GLES render bus_stop-fg 11070 11076
+PASS native GLES render bus_stop 44991 45021
+PASS native GLES render cafe-fg 10902 10902
+PASS native GLES render cafe 10620 10650
+PASS native GLES render church-fg 10902 10902
+PASS native GLES render church 19566 19566
+PASS native GLES render city-fg 11070 11076
+PASS native GLES render city 51816 51840
+PASS native GLES render classroom-fg 2940 2940
+PASS native GLES render classroom 6906 6948
+PASS native GLES render closed_shop-fg 3342 3342
+PASS native GLES render closed_shop 7320 7338
+PASS native GLES render community_center-fg 2940 2940
+PASS native GLES render community_center 19320 19338
+PASS native GLES render computer_lab-fg 2940 2940
+PASS native GLES render computer_lab 7788 7824
+PASS native GLES render convenience_store-fg 3342 3342
+PASS native GLES render convenience_store 13638 13662
+PASS native GLES render grocery-fg 618 618
+PASS native GLES render grocery 16506 16524
+PASS native GLES render gym-fg 378 378
+PASS native GLES render gym 3426 3450
+PASS native GLES render hardware_store-fg 618 618
+PASS native GLES render hardware_store 15294 15312
+PASS native GLES render house-fg 10902 10902
+PASS native GLES render house 12954 12966
+PASS native GLES render jeepney_stop-fg 11070 11076
+PASS native GLES render jeepney_stop 46887 46929
+PASS native GLES render karinderya-fg 3342 3342
+PASS native GLES render karinderya 15366 15396
+PASS native GLES render kitchen-fg 3342 3342
+PASS native GLES render kitchen 8748 8748
+PASS native GLES render laundry-fg 618 618
+PASS native GLES render laundry 9870 9870
+PASS native GLES render library-fg 2940 2940
+PASS native GLES render library 11862 11874
+PASS native GLES render living_room-fg 10902 10902
+PASS native GLES render living_room 13230 13230
+PASS native GLES render municipal_hall-fg 2940 2940
+PASS native GLES render municipal_hall 13275 13299
+PASS native GLES render observatory-fg 10902 10902
+PASS native GLES render observatory 3000 3036
+PASS native GLES render office-fg 2940 2940
+PASS native GLES render office 7476 7494
+PASS native GLES render palengke-fg 618 618
+PASS native GLES render palengke 9171 9207
+PASS native GLES render pharmacy-fg 3342 3342
+PASS native GLES render pharmacy 21690 21708
+PASS native GLES render restaurant-fg 10902 10902
+PASS native GLES render restaurant 11154 11184
+PASS native GLES render roadside-fg 10902 10902
+PASS native GLES render roadside 79893 79917
+PASS native GLES render sari_sari-fg 3342 3342
+PASS native GLES render sari_sari 8346 8352
+PASS native GLES render school_gate-fg 2940 2940
+PASS native GLES render school_gate 15093 15105
+PASS native GLES render school_hall-fg 10902 10902
+PASS native GLES render school_hall 19158 19176
+PASS native GLES render science_lab-fg 2940 2940
+PASS native GLES render science_lab 10572 10608
+PASS native GLES render street_corner-fg 10902 10902
+PASS native GLES render street_corner 44907 44937
+PASS native GLES render terminal-fg 11070 11076
+PASS native GLES render terminal 35910 35970
+PASS native GLES render town_plaza-fg 10902 10902
+PASS native GLES render town_plaza 78060 78084
+PASS native GLES render workshop-fg 2940 2940
+PASS native GLES render workshop 13974 13980
+PASS actual GLES shader day
+PASS actual GLES shader dawn
+PASS actual GLES shader night
+PASS actual GLES shader storm
+PASS native GLES water shader compile and time-varying pixels
+PASS: built-in all-locations sample; actual Canvas rendered all 58 scenes
+PASS: sample selection (single, story, all) through mocked DOM
+classroom 29 authored groups 1691 projected primitives
+library 22 authored groups 2503 projected primitives
+office 22 authored groups 1782 projected primitives
+school_hall 34 authored groups 5653 projected primitives
+school_gate 45 authored groups 3242 projected primitives
+municipal_hall 19 authored groups 2953 projected primitives
+church 22 authored groups 5710 projected primitives
+community_center 36 authored groups 4155 projected primitives
+computer_lab 29 authored groups 1827 projected primitives
+science_lab 23 authored groups 2316 projected primitives
+workshop 25 authored groups 3413 projected primitives
+observatory 17 authored groups 2492 projected primitives
+gym 21 authored groups 635 projected primitives
+PASS: 48 actual Canvas lighting/weather/camera cases including study props
+PASS legacy story, shots: 94
+PASS 1080 × 1920 raster; actual browser playback, audio and export FPS not verified.
+PASS node --check all engine scripts. Browser Chromium missing; live browser playback, recorded export and actual FPS not verified.

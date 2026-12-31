@@ -1,6 +1,6 @@
-# Likha Studio Animator — Phase 5
+# Likha Studio Animator — Phase 1 R2 Realistic Rendering
 
-Current upgrade: see PHASE5_README.md, PHASE34_README.md, PHASE2_README.md and PHASE1_README.md. The remaining sections are legacy V10 documentation. Current export capture target is 60 FPS, not a measured sustained frame rate.
+Current upgrade: see PHASE1_REALISM_README.md, PHASE5_README.md, PHASE34_README.md, PHASE2_README.md and PHASE1_README.md. The remaining sections are legacy V10 documentation. Current export capture target is 60 FPS, not a measured sustained frame rate.
 
 Built from the V9 modular upgrade of the supplied LikhaStudio V8 source. Your original ZIP and published site have not been changed.
 

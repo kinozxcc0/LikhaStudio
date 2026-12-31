@@ -217,6 +217,7 @@ const ROOM_WORLD=(()=>{
    for(let x of [-85,96,270,444,625]){line(x,0,270+(x-270)*.48,top,'#6c625333',4);line(x+9,0,279+(x-270)*.48,top,'#e5d6bc44',1.5)}
    if(!['kitchen','laundry','pharmacy','grocery'].includes(r.place)){rect(-170,top+20,880,42,tone(wall,1.04));line(-170,top+61,710,top+61,tone(q[1],.91),2.1);}
   }
+  WORLD_ATMOSPHERE.surface(-170,ext?240:0,880,ext?720:960,.12);
   for(let zz=2.4;zz<back;zz+=.72)line(...project(P(-12,0,zz)),...project(P(12,0,zz)),'#6b675a32',1.15);
   for(let xx=-13;xx<13;xx+=.72)line(...project(P(xx,0,2.3)),...project(P(xx,0,back)),'#746e6030',1.15);
   rect(-170,bottom-10,880,10,tone(q[1],.82));
@@ -366,7 +367,7 @@ const ROOM_WORLD=(()=>{
   return M
  }
  function paint(r,look,fg=false){
-  if(!fg)wall(r,themes[r.place]);let M=make(r,fg);M.paintShadows(look);M.paint();
+  if(!fg)wall(r,themes[r.place]);let M=make(r,fg);M.paintShadows(look);if(!REAL_WORLD.render(M.faces,look,!facades.has(r.place)))M.paint();
   if(fg&&look.opacity){c.save();c.globalCompositeOperation='source-atop';c.globalAlpha=look.opacity;rect(-170,0,880,960,look.tint);c.restore()}
  }
  function motion(r,t){
@@ -407,5 +408,5 @@ const ROOM_WORLD=(()=>{
   for(let j=0;j<3;j++)M.stroke(P(-w*.47,y+.163,z-d*.34+j*d*.31),P(w*.47,y+.163,z-d*.34+j*d*.31),'#98714c',.012);
   M.paintShadows(getSkyLook(r.light,r.weather));M.paint();return true
  }
- return {ids,facades,studyPlaces,has:id=>ids.includes(id),paint,motion,storyTable,inspect:r=>{const m=make(r),f=make(r,true);return {objectGroups:m.props.length+f.props.length,objects:[...m.props,...f.props],faces:m.faces.length+f.faces.length}}}
+ return {ids,facades,studyPlaces,has:id=>ids.includes(id),paint,motion,storyTable,geometry:(r,fg=false)=>make(r,fg).faces,inspect:r=>{const m=make(r),f=make(r,true);return {objectGroups:m.props.length+f.props.length,objects:[...m.props,...f.props],faces:m.faces.length+f.faces.length}}}
 })();

@@ -37,7 +37,9 @@ function paintFrame(sec,forced){
  c.drawImage(key,0,1332,key.width,588,-435,edge-473,870,962-edge);
  },0,1+(z-1)*.87)
  }else layer(r.bgKey,.87);
+ if(!world&&!indoor){let k=1+(z-1)*.87;at(270+cam.pos*k*.87,472+cam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
  skySceneLight(skyLook,indoor||room);
+ if(world)WORLD_ATMOSPHERE.grade(skyLook,!room||ROOM_WORLD.facades.has(r.place));
  drawWorldObjects(r,t);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){
@@ -62,7 +64,7 @@ function paintFrame(sec,forced){
  if(world&&!['feet','phone_screen','object'].includes(r.camera))layer(fgKey,1);
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
- for(let j=0;j<21;j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
+ for(let j=0;j<(r.weather==='wind'||r.weather==='fog'?12:indoor?4:0);j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}
  
  if(r.camera==='phone_screen')drawPhoneScreen(r);
  let j=r.breaks.findIndex(end=>end>p);if(j<0)j=r.chunks.length-1;
