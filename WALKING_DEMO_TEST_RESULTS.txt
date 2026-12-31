@@ -1,0 +1,56 @@
+=== walking-final ===
+PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 6.71ms/frame; not browser FPS
+PASS 4 stationary speech arm checks and one-scene startup, no live WebGL
+
+
+=== stable ===
+PASS reload initializes single 10s demo, zero background canvas bakes or GL calls
+PASS 61 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 48.08 ms; 8888 sampled colors
+PASS 120 preview frames: 19.69 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS capture request preserved (actual encode not verified)
+
+
+=== short ===
+PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 10-second story
+PASS 1080x1920 canvas, 60 FPS capture setting unchanged
+
+
+=== reg8 ===
+PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and ten-second startup unchanged
+PASS showcase 0 15.57 ms/frame local offscreen
+PASS showcase 1 10.49 ms/frame local offscreen
+PASS showcase 2 8.36 ms/frame local offscreen
+PASS showcase 3 6.82 ms/frame local offscreen
+PASS showcase 4 5.45 ms/frame local offscreen
+PASS showcase 5 1.19 ms/frame local offscreen
+PASS showcase 6 3.64 ms/frame local offscreen
+PASS showcase 7 14.09 ms/frame local offscreen
+PASS showcase 8 3.81 ms/frame local offscreen
+PASS showcase 9 5.80 ms/frame local offscreen
+PASS one prop in give/receive; midpoint grip displacement 0.000 px
+PASS 1080x1920 composition; MP4 encoding not tested
+PASS legacy character and object camera, explicit coordinates accepted
+
+
+=== reg9 ===
+PASS 22 unique animated animal/vehicle renders
+PASS alternating gait phase, stance support and direction
+PASS 14 distinct nonempty effect renders
+PASS 16 full scene compositions, zero live WebGL
+PASS 38 actions, 16 base emotions, 24 approved character presets
+PASS 1080x1920 compositor; actual MP4 encoding and live browser FPS not tested
+
+
+=== reg10 ===
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested

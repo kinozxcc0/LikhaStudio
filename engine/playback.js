@@ -72,7 +72,7 @@ function setAudio(url,name,deferPaint=false){
 function setSample(name,paint=true){
  $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');
  if(name==='story'&&!paint)$('startupPoster').hidden=false;
- if(generate(false,paint)&&name==='story')setAudio(SHORT_VOICE_URL,'Pochology — 6-second demo',!paint);
+ if(generate(false,paint)&&name==='story')setAudio(SHORT_VOICE_URL,'Pochology — 10-second demo',!paint);
 }
 audio.addEventListener('waiting',()=>{if(playing&&voiceOn)stopBeds()});
 audio.addEventListener('playing',()=>{if(playing&&voiceOn){stopBeds();cueBeds(audio.currentTime)}});

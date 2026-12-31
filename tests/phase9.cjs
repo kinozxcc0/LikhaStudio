@@ -21,7 +21,7 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 const assert=require('assert'),crypto=require('crypto');
 (async()=>{
  const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
- assert.equal(run('total'),6);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');
+ assert.equal(run('total'),10);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');
  assert.equal(run('ALL_PLACES.length'),61);assert.equal(run("[...new Set([...objects,'table','chair'])].length"),100);
  const hash=cv=>crypto.createHash('sha256').update(cv.toBuffer('image/png')).digest('hex');
  const test=createCanvas(540,960);context.testCtx=test.getContext('2d');

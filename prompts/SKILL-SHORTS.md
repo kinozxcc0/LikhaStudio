@@ -18,7 +18,7 @@ Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSO
 - Maintain props across adjacent shots. Set props.type/x/y/scale for furniture and grounded objects, hold for hand-held items. For give/receive use two front-facing actors and only one giver holding the prop.
 - Use appropriate light/weather, without random foreground clutter. Use explicit animals, vehicles or effects only for story needs and safe placement. Automatic background objects may already be present.
 - Use built-in Random/Warm moments/Quiet reflection/Off soundtrack controls, automatic ambience and action SFX. Existing user audio is not changed. No new audio asset is needed.
-- Default website demo remains the six-second voice sample. Load longer showcase JSON manually.
+- Default website demo remains the ten-second voice sample. Load longer showcase JSON manually.
 
 ## Valid example (illustrative timings)
 ```json
@@ -63,3 +63,6 @@ Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSO
 ```
 
 For the complete registered lists (61 places, 100 props, 24 approved presets, 12 animals, 10 vehicles, 14 effects, 38 actions, 16 emotions including aliases), consult MASTER-PROMPT.md. All locations use pre-baked perspective 3D scenes with 2.5D characters and live overlays; not a live mesh-based character rig. Voice energy controls mouth opening, not linguistic lip sync. Do not claim device-specific performance without testing.
+
+## Walking sample revision
+Optional movement.via is an array of up to 16 intermediate [x,y] waypoints between from and to; duration covers the whole route. The sample uses walk_talk, facing:auto, a continuous loop, camera:push and cameraFollow:true to show eight directions. Keep the route within the visible walkable area. Ordinary approved-character talk/idle/walk poses now use relaxed stick limbs and modest speech-driven gestures. The startup sample uses the first ten seconds of the original provided voice recording.

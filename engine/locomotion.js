@@ -11,7 +11,8 @@ function movementFields(v,seconds){
  const delay=m.delay??0,duration=m.duration??seconds-delay;
  if(!Number.isFinite(delay)||!Number.isFinite(duration)||delay<0||duration<=0||delay+duration>seconds+.001)throw Error('movement delay + duration must fit the scene.');
  if(m.avoidObstacles!=null&&typeof m.avoidObstacles!=='boolean')throw Error('avoidObstacles must be true or false.');
- o.movement={to:point(m.to,'movement.to'),from:m.from==null?undefined:point(m.from,'movement.from'),delay,duration,avoidObstacles:m.avoidObstacles!==false};
+ if(m.via!=null&&(!Array.isArray(m.via)||m.via.length>16))throw Error('movement.via must be an array of up to 16 intermediate [x,y] points.');
+ o.movement={to:point(m.to,'movement.to'),from:m.from==null?undefined:point(m.from,'movement.from'),via:m.via?.map((v,i)=>point(v,'movement.via['+i+']')),delay,duration,avoidObstacles:m.avoidObstacles!==false};
  }
  return o
 }
@@ -49,7 +50,10 @@ function assignMotion(r,base,history,seconds){
   let m=a.movement;
   if(!m&&MOVE_ACTIONS.has(a.action)&&a.tracked){let dir=a.facing&&a.facing!=='auto'?FACING_ANGLES[a.facing]:(a.priorFacing??(a.left?-90:90));let rad=dir*Math.PI/180,dist=a.action==='run'?165:115;m={to:[Math.max(-100,Math.min(640,a.x+Math.sin(rad)*dist)),Math.max(440,Math.min(800,a.y+Math.cos(rad)*dist))],delay:0,duration:r.seconds,avoidObstacles:true}}
   if(m){const obstacles=[...fixed,...all.filter(b=>b!==a&&!b.movement&&!MOVE_ACTIONS.has(b.action)).map(b=>({x:b.x,y:b.y,radius:36}))];
-   a.route=makeMotionPath([a.x,a.y],m.to,obstacles,m.avoidObstacles);
+   const waypoints=[[a.x,a.y],...(m.via||[]),m.to],pts=[waypoints[0]];
+   for(let i=1;i<waypoints.length;i++){const segment=makeMotionPath(waypoints[i-1],waypoints[i],obstacles,m.avoidObstacles);for(const q of segment.pts.slice(1)){const last=pts.at(-1);if(Math.hypot(q[0]-last[0],q[1]-last[1])>.001)pts.push(q);}}
+   if(pts.length===1)pts.push(pts[0]);
+   const lengths=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]));a.route={pts,lengths,length:lengths.reduce((a,b)=>a+b,0)};
    a.moveDelay=m.delay/r.seconds*seconds;a.moveDuration=m.duration/r.seconds*seconds;
    a.tracked=true;
   }
@@ -68,7 +72,7 @@ function motionPose(a,r,t,p){
  if(a.route){
   routeProgress=reach10(f);distance=a.route.length*routeProgress;
   const q=routePoint(a.route,distance);x=q.x;y=q.y;
-  const qa=routePoint(a.route,Math.max(0,distance-9)),qb=routePoint(a.route,Math.min(a.route.length,distance+9));
+  const turnRadius=a.movement?.via?.length?22:9,qa=routePoint(a.route,Math.max(0,distance-turnRadius)),qb=routePoint(a.route,Math.min(a.route.length,distance+turnRadius));
   angle=Math.hypot(qb.x-qa.x,qb.y-qa.y)>.001?facingAngle(qb.x-qa.x,qb.y-qa.y):q.angle;
   walking=a.route.length>.001&&local>=a.moveDelay&&local<a.moveDelay+a.moveDuration;movementGain=smooth10((local-a.moveDelay)/.15)*smooth10((a.moveDelay+a.moveDuration-local)/.19);
  }else if(MOVE_ACTIONS.has(a.action)){

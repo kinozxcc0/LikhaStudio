@@ -23,7 +23,7 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 const assert=require('assert'),crypto=require('crypto');
 (async()=>{
  const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
- assert.equal(run('total'),6);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');assert.equal(run('PROP_CACHE.size'),0);
+ assert.equal(run('total'),10);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');assert.equal(run('PROP_CACHE.size'),0);
  assert.equal(run('ALL_PLACES.length'),61);
  const ids=run("[...new Set([...objects,'table','chair'])]");assert.equal(ids.length,100);
  const hashes=new Set();const sheet=createCanvas(1000,1000),sc=sheet.getContext('2d');sc.fillStyle='#f6f0e7';sc.fillRect(0,0,1000,1000);
@@ -34,7 +34,7 @@ const assert=require('assert'),crypto=require('crypto');
   sc.drawImage(a.canvas,x-a.canvas.width*k/2,y-a.canvas.height*k/2,a.canvas.width*k,a.canvas.height*k);sc.fillStyle='#302b28';sc.font='10px sans-serif';sc.textAlign='center';sc.fillText(ids[i],x,y+49,96);
  }
  assert.equal(hashes.size,100);assert(run('PROP_CACHE.size<=PROP_LIMIT'));fs.writeFileSync(path.join(out,'prop-audit.png'),sheet.toBuffer('image/png'));
- console.log('PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and six-second startup unchanged');
+ console.log('PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and ten-second startup unchanged');
  context.sample=fs.readFileSync(path.join(root,'Phase8_Props_Showcase.json'),'utf8');
  run('editor.value=sample;generate(false,false)');assert.equal(run('shots.length'),10);
  for(let i=0;i<10;i++){context.i=i;await run('STABLE_PLATES.prepare(shots[i],shots[i+1])');run('paintFrame(shots[i].start+1.4,.3)');image('scene-'+i);

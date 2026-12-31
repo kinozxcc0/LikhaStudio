@@ -45,3 +45,5 @@ Age styles: child, teen, young_adult, adult, senior.
 New action: walk_talk. Optional cast controls: facing, turnTo, position, movement (from, to, duration, delay, avoidObstacles). Optional scene control: cameraFollow.
 
 Phase 11 optional scene control: hardCut (boolean). Compatible same-background/cast transitions blend automatically; object, feet and phone_screen remain cutaways.
+
+Walking demo revision: optional movement.via up to 16 logical coordinate points. Existing movement keys unchanged.

@@ -201,6 +201,23 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  let hands=[];
  for(const side of [-1,1]){
   const right=side===1,cycle=(1-cos(local*4+phase))/2,pulse=gestureBeat(local,phase+side*.35),beat=sin(PI*p),sx=side*.235,sy=1.46;
+  // Relaxed bare stick limbs: stable shoulders, gravity-aligned elbows, modest
+  // opposite-leg swing, and a single speech-driven gesture rather than akimbo.
+  if(!held&&actor.accessory!=='cane'&&(walk||['talk','walk_talk','idle','nod','shake'].includes(action))){
+   const swing=walk?-gait.swing(side):0;
+   const emphasis=talk&&right?strength*(.18+.82*mouthPower)*Math.max(0,.45+.55*pulse):0;
+   const upperAngle=.32*swing+.09*emphasis,foreAngle=upperAngle+.12+.72*emphasis;
+   const upperOut=.035+.025*emphasis,foreOut=.025+.095*emphasis;
+   const sx2=directed?sx*YC+side*YS*.034:sx;
+   const upperForward=.275*Math.sin(upperAngle),foreForward=.265*Math.sin(foreAngle);
+   const ex=sx2+side*upperOut*(directed?YC:1)+(directed?YS*upperForward:side*upperForward*.18);
+   const ey=sy-.275*Math.cos(upperAngle);
+   const hx=ex+side*foreOut*(directed?YC:1)+(directed?YS*foreForward:side*foreForward*.18);
+   const hy=ey-.265*Math.cos(foreAngle);
+   const depth=directed?(side*YS<0?.138:.010):.028;
+   bar(sx2,sy,ex,ey,depth,.016,ink);bar(ex,ey,hx,hy,depth+.002,.016,ink);
+   oval(hx,hy,depth+.004,.022,.028,ink);hands.push({hx,hy});continue
+  }
   let hx=side*(.325+.012*pulse),hy=.94,gesture='rest';
   if(walk){const swing=-gait.swing(side);hx+=swing*(gait.run?.15:.09);hy+=Math.abs(swing)*(gait.run?.18:.065);if(held&&right){hx=.36;hy=1.10;gesture='grip'}}
   else if(action==='wave'&&right){hx=.46+.07*sin(local*8);hy=1.70+.04*sin(local*4);gesture='open';}

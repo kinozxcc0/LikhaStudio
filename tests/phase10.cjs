@@ -21,7 +21,7 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 const assert=require('assert'),crypto=require('crypto');
 (async()=>{
  const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
- assert.equal(run('total'),6);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');assert.equal(run('ALL_PLACES.length'),61);
+ assert.equal(run('total'),10);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');assert.equal(run('ALL_PLACES.length'),61);
  const views=run('Object.keys(FACING_ANGLES)'),ids=run('Object.keys(APPROVED_DESIGNS)');assert.equal(views.length,8);assert.equal(ids.length,24);assert.throws(()=>run("movementFields({facing:'wrong'},3)"));assert.throws(()=>run("movementFields({movement:{to:[200,700],duration:4}},3)"));
  const sheet=createCanvas(2000,740),sc=sheet.getContext('2d');sc.fillStyle='#f7f1e8';sc.fillRect(0,0,2000,740);
  const test=createCanvas(250,370);context.testCtx=test.getContext('2d');const hash=cv=>crypto.createHash('sha256').update(cv.toBuffer('image/png')).digest('hex');
