@@ -21,7 +21,12 @@ function paintFrame(sec,forced){
  const fw=Math.round(1080*renderScale),fh=Math.round(1920*renderScale);if(canvas.width!==fw||canvas.height!==fh){canvas.width=fw;canvas.height=fh}
  t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
  idx=i;
- const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
+ const r=shots[i],p=s((t-r.start)/r.seconds);
+ const shotCam={...cam};
+ const poses=r.layout.map(a=>motionPose(a,r,t,p));
+ const focused=poses.find(a=>a.name===r.camera),tracked=focused&&(focused.tracked||focused.motionActive)||r.cameraFollow&&poses.find(a=>a.motionActive);
+ if(tracked){const a=focused||poses.find(a=>a.motionActive);shotCam.pos=270-a.x;shotCam.dip+=(716-a.y)*shotCam.zoom;}
+ const z=shotCam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
  const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;
  if(i!==lastPrefetchedShot||exportQuality!==lastPrefetchedQuality){lastPrefetchedShot=i;lastPrefetchedQuality=exportQuality;STABLE_PLATES.prefetch(r,shots[i+1])}
@@ -30,21 +35,21 @@ function paintFrame(sec,forced){
  c.setTransform(canvas.width/540,0,0,canvas.height/960,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
- at(270+cam.pos*k*depth,472+cam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
+ at(270+shotCam.pos*k*depth,472+shotCam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
  }
- if((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place)))rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,cam);if(!world)layer('sky',.36);
+ if((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place)))rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,shotCam);if(!world)layer('sky',.36);
  if(r.weather==='fog'||r.weather==='rain'||r.weather==='storm'){c.save();c.globalAlpha=skyLook.blend*.29;rect(0,318,540,300,grad(0,318,0,618,skyLook.horizon+'00',skyLook.horizon,skyLook.horizon+'00'));c.restore();}}
- if(world){layer(r.bgKey,1);at(270+cam.pos*z,472+cam.dip,()=>{c.translate(-270,-472);world.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
+ if(world){layer(r.bgKey,1);at(270+shotCam.pos*z,472+shotCam.dip,()=>{c.translate(-270,-472);world.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
- at(270+cam.pos*z*.7,472,()=>{
+ at(270+shotCam.pos*z*.7,472,()=>{
  c.drawImage(key,0,0,key.width,key.height*(1332/1920),-435,-472,870,edge);
  c.drawImage(key,0,key.height*(1332/1920),key.width,key.height*(588/1920),-435,edge-473,870,962-edge);
  },0,1+(z-1)*.87)
  }else layer(r.bgKey,.87);
- if(!world&&!indoor){let k=1+(z-1)*.87;at(270+cam.pos*k*.87,472+cam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
+ if(!world&&!indoor){let k=1+(z-1)*.87;at(270+shotCam.pos*k*.87,472+shotCam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
  if(!world||REAL_WORLD.mode()!=='webgl')skySceneLight(skyLook,indoor||room);
  if(world)WORLD_ATMOSPHERE.grade(skyLook,!indoor||room&&ROOM_WORLD.facades.has(r.place));
- if(!['phone_screen','feet','object'].includes(r.camera))at(270+cam.pos*z,472+cam.dip,()=>{c.translate(-270,-472);drawWorldObjects(r,t)},0,z);
+ if(!['phone_screen','feet','object'].includes(r.camera))at(270+shotCam.pos*z,472+shotCam.dip,()=>{c.translate(-270,-472);drawWorldObjects(r,t)},0,z);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){
  analyser.getByteTimeDomainData(bins);let sum=0;for(const n of bins)sum+=(n-128)**2;
@@ -53,18 +58,18 @@ function paintFrame(sec,forced){
  if(a==null)a=.22+.78*abs(sin(14*t)*cos(4*t));
  if(voiceOn&&t>=audio.duration)a=0;
  if(r.camera==='feet')footsteps(p);
- else if(!['object','phone_screen'].includes(r.camera))at(270+cam.pos*z,472+cam.dip,()=>{
+ else if(!['object','phone_screen'].includes(r.camera))at(270+shotCam.pos*z,472+shotCam.dip,()=>{
  if(r.props?.length)furniture(r.props,r,t,p,false,false,'ground');
  if(r.props?.some(o=>(o.type||o)==='chair')&&!r.layout.some(a=>['sit','eat','sit_laugh'].includes(a.action))){sceneChair(r.layout.some(a=>a.x>325)?-169:169)}
- for(const {name,x,y,k,left,action} of r.layout){
+ for(const pose of poses.slice().sort((a,b)=>a.y-b.y)){
+ const {name,x,y,k,left,action}=pose;
  if(['sit','eat','sit_laugh'].includes(action))sceneChair(x-270,y-472,k*1.45);
- const shift=actorTravel(r,r.layout.find(v=>v.name===name),p);
- drawActor(name,x+shift-270,y-472,k,r,t,p,a)
+ drawActor(name,x-270,y-472,k,r,t,p,a,pose)
  }
  },0,z);
  if(!['feet','phone_screen'].includes(r.camera)&&r.props?.length){
  if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
- else at(270+cam.pos*z,472+cam.dip,()=>{let table3=false;if(room){c.save();c.translate(-270,-472);table3=ROOM_WORLD.storyTable(r);c.restore()}furniture(r.props,r,t,p,false,table3,'table')},0,z)
+ else at(270+shotCam.pos*z,472+shotCam.dip,()=>{let table3=false;if(room){c.save();c.translate(-270,-472);table3=ROOM_WORLD.storyTable(r);c.restore()}furniture(r.props,r,t,p,false,table3,'table')},0,z)
  }
 
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);

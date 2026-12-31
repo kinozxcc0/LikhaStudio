@@ -38,3 +38,8 @@ ExpressionAliases (6):
 proud, confused, excited, tired, serious, embarrassed
 
 Actions and cameras: see engine/animations.js. The asset IDs include shared template variants and aliases, not individually illustrated objects.
+
+Phase 10 cast fields:
+Facing (8): front, front_right, right, back_right, back, back_left, left, front_left; auto selects movement heading.
+Age styles: child, teen, young_adult, adult, senior.
+New action: walk_talk. Optional cast controls: facing, turnTo, position, movement (from, to, duration, delay, avoidObstacles). Optional scene control: cameraFollow.

@@ -13,7 +13,7 @@ function layout(r,focus){
 }
 function build(paint=true){
  $('dl').hidden=true;stop();t=0;idx=-1;let t0=0;
- const times=timings(data.scenes);
+ const times=timings(data.scenes),history=new Map();
  if(tl)tl.kill();tl=gsap.timeline({paused:true});cam={zoom:1,pos:0,dip:0};
  shots=data.scenes.map((r,i)=>{
  const seconds=times[i]-t0,focus=!cameras.includes(r.camera),pan=['pan','pan_left','pan_right'].includes(r.camera),group=r.people.length>=3;
@@ -25,7 +25,7 @@ function build(paint=true){
  else if(pan){let shift=group?7:26;if(r.camera==='pan_right')shift=-shift;from={zoom:1.13,pos:shift,dip:0};to={zoom:1.13,pos:-shift,dip:0}}
  else if(['tilt_up','tilt_down'].includes(r.camera)){const d=r.camera==='tilt_up'?24:-24;from={zoom:1.12,pos:0,dip:-d};to={zoom:1.12,pos:0,dip:d}}
  tl.set(cam,from,t0);tl.to(cam,{...to,duration:seconds,ease:'sine.inOut'},t0);
- r.layout=layout(r,focus);
+ r.layout=assignMotion(r,layout(r,false),history,seconds);
  let shot={...r,seconds,start:t0,end:t0+seconds,chunks:[]};
  let words=r.text.replace(/,/g,' ').replace(/["“”„«»]/g,'').trim().split(/\s+/).flatMap(w=>w.match(/.{1,23}/gu)||[]);let line='';
  for(const word of words){if(line&&(line.length+word.length>17||line.split(' ').length===3)){shot.chunks.push(line);line=''}line+=(line?' ':'')+word}

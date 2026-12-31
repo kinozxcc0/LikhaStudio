@@ -13,7 +13,7 @@ function shadeColor(hex,n){
  return 'rgb('+rgb.join(',')+')'
 }
 const palette=['#467ac1','#a95290','#c37529','#285e99','#7662b3','#c04935','#428659','#a4365c','#32617c','#a5653a','#197f93','#925c82'];
-const options={action:['talk','idle','wave','point','walk','laugh','sit','eat','hold','cook','give','run','jump','dance','read','write','drink','phone','text_phone','sit_laugh','clap','think','sleep','sweep','type','cry','wipe','cover','plead','cross','shrug','count','knock','comfort','receive','nod','shake'],emotion:['happy','shy','sad','shocked','angry','calm','cry','worried','relieved','sleepy']};
+const options={action:['walk_talk','talk','idle','wave','point','walk','laugh','sit','eat','hold','cook','give','run','jump','dance','read','write','drink','phone','text_phone','sit_laugh','clap','think','sleep','sweep','type','cry','wipe','cover','plead','cross','shrug','count','knock','comfort','receive','nod','shake'],emotion:['happy','shy','sad','shocked','angry','calm','cry','worried','relieved','sleepy']};
 options.emotion.push(...EXTRA_EMOTIONS);
 const cameras=['auto','wide','push','pan','object','phone_screen','feet','pull','pan_left','pan_right','tilt_up','tilt_down','slow_zoom'];
 function nameOK(name){return typeof name==='string'&&name.length>0&&name.length<=40&&name===name.trim()&&![...cameras,'Narrator','none','both'].includes(name)}
@@ -93,7 +93,7 @@ const take=(src=$('code').value)=>{
  const look={...base,...sceneLook(config)},active=speaker===name||speaker==='Narrator';
  const hold=v.hold??((speaker===name||speaker==='Narrator'&&j===0)?r.hold:undefined);
  if(hold&&!objects.includes(hold))err('Unknown held prop on '+name+'.');
- return {...look,name,hold,left:actors.length===1?look.girl:j>=(actors.length/2),
+ return {...look,...movementFields(v,r.seconds),name,hold,left:actors.length===1?look.girl:j>=(actors.length/2),
  action:v.action??(active?r.action:'idle'),emotion:v.emotion??(active?r.emotion:r.emotion==='sad'?'sad':'calm')}
  });
  const carrier=r.people.find(q=>['hold','give'].includes(q.action)&&!q.hold);
@@ -101,6 +101,7 @@ const take=(src=$('code').value)=>{
  carrier.hold=r.props[0];r.props=[]
  }
  if(speaker!=='Narrator'&&!names.has(speaker))err('Include the speaker in cast or use Narrator.');
+ if(r.cameraFollow!=null&&typeof r.cameraFollow!=='boolean')err('cameraFollow must be true or false.');
  if(!cameras.includes(r.camera)&&!names.has(r.camera))err('Unknown camera ID or character name.');
  if(r.camera==='phone_screen'){const m=r.phoneMessage;if(!obj(m)||typeof m.sender!=='string'||m.sender.length>40||typeof m.text!=='string'||!m.text.trim()||m.text.length>240)err('Phone screen requires phoneMessage with sender and text.');}
  if(r.camera==='object'&&!r.props?.length)err('Add a prop for the object camera.');

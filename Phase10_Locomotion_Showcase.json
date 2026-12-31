@@ -1,0 +1,359 @@
+{
+  "title": "Likha Studio — Phase 10 locomotion showcase",
+  "characters": {
+    "Gabriel": {
+      "preset": "ls_casual_male"
+    },
+    "Elena": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "subtitleMode": "chunk",
+  "scenes": [
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk",
+          "movement": {
+            "to": [
+              220,
+              716
+            ],
+            "from": [
+              -65,
+              716
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Naglalakad papasok",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk_talk",
+          "movement": {
+            "to": [
+              420,
+              716
+            ]
+          }
+        },
+        {
+          "name": "Elena",
+          "action": "idle",
+          "position": [
+            480,
+            680
+          ],
+          "facing": "left"
+        }
+      ],
+      "speaker": "Gabriel",
+      "camera": "wide",
+      "text": "Nagpapatuloy sa paglakad",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "idle",
+          "turnTo": "back"
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Lumingon siya",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk",
+          "movement": {
+            "to": [
+              270,
+              515
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Naglakad palayo",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk",
+          "movement": {
+            "to": [
+              270,
+              716
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Bumalik sa harapan",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "talk",
+          "position": [
+            156,
+            716
+          ],
+          "facing": "right"
+        },
+        {
+          "name": "Elena",
+          "action": "nod",
+          "position": [
+            384,
+            716
+          ],
+          "facing": "left"
+        }
+      ],
+      "speaker": "Gabriel",
+      "camera": "wide",
+      "text": "Magkaharap sila",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "playground",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "ageStyle": "child",
+          "action": "walk",
+          "movement": {
+            "to": [
+              255,
+              716
+            ],
+            "from": [
+              80,
+              716
+            ]
+          }
+        },
+        {
+          "name": "Elena",
+          "ageStyle": "child",
+          "action": "wave",
+          "position": [
+            420,
+            716
+          ],
+          "facing": "front_left"
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Mga batang naglalaro",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "school_gate",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "ageStyle": "teen",
+          "action": "talk",
+          "facing": "front_right"
+        },
+        {
+          "name": "Elena",
+          "ageStyle": "teen",
+          "action": "nod",
+          "facing": "front_left"
+        }
+      ],
+      "speaker": "Gabriel",
+      "camera": "wide",
+      "text": "Kabataan",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "town_plaza",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "ageStyle": "senior",
+          "action": "walk",
+          "movement": {
+            "to": [
+              270,
+              716
+            ],
+            "from": [
+              75,
+              716
+            ]
+          }
+        },
+        {
+          "name": "Elena",
+          "ageStyle": "senior",
+          "action": "wave",
+          "position": [
+            420,
+            716
+          ],
+          "facing": "front_left"
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Pagtanda",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk",
+          "movement": {
+            "to": [
+              475,
+              700
+            ],
+            "from": [
+              65,
+              700
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Pag-iwas sa gamit",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "props": [
+        {
+          "type": "potted_plant",
+          "x": 265,
+          "y": 700,
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "run",
+          "movement": {
+            "to": [
+              460,
+              710
+            ],
+            "from": [
+              85,
+              710
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Sinusundan ng camera",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "cameraFollow": true
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Gabriel",
+          "action": "walk",
+          "movement": {
+            "to": [
+              630,
+              710
+            ],
+            "from": [
+              460,
+              710
+            ]
+          }
+        }
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "text": "Paalis na siya",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear"
+    }
+  ]
+}

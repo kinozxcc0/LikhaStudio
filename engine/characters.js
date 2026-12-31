@@ -1,24 +1,26 @@
 // Phase 9 shared locomotion. Local shot time keeps replay and seeking deterministic.
 // Travel direction and stance trajectory derive from the same root displacement.
-function actorDistance(r,actor){if(!actor||!['walk','run'].includes(actor.action))return 0;return r.layout.length>2?20:r.layout.length===2?(actor.action==='run'?85:63):(actor.action==='run'?180:145)}
+function actorDistance(r,actor){if(!actor||!MOVE_ACTIONS.has(actor.action))return 0;return r.layout.length>2?20:r.layout.length===2?(actor.action==='run'?85:63):(actor.action==='run'?180:145)}
 function actorTravel(r,actor,p){return actorDistance(r,actor)*(actor.left?1:-1)*(1-p)}
 function actorGait(r,person,t,k){
- const local=Math.max(0,t-r.start),walk=person.action==='walk'||person.action==='run',run=person.action==='run',dist=actorDistance(r,person),duration=Math.max(.5,r.seconds||r.end-r.start||3);
+ const local=Math.max(0,t-r.start),walk=person.motionActive?person.walking:MOVE_ACTIONS.has(person.action),run=person.action==='run',dist=person.route?.length??actorDistance(r,person),duration=Math.max(.5,person.moveDuration||r.seconds||r.end-r.start||3);
  const speed=dist/duration,cycles=run?Math.max(1.25,Math.min(2.5,speed/65)):Math.max(.65,Math.min(1.55,speed/47));
  const stance=run?.51:.62,period=1/cycles,amplitude=Math.max(.018,Math.min(run?.23:.19,speed*period*stance/(2*Math.max(30,k))));
- const q=local*cycles;
+ const gain=person.motionActive?person.movementGain??1:1;
+ const q=person.motionActive?person.distance/Math.max(18,speed/cycles):local*cycles;
  function foot(side){
   const u=phase9Mod(q+(side===1?.5:0),1);let shift,lift;
   if(u<stance){shift=amplitude*(1-2*u/stance);lift=0}
   else{const v=(u-stance)/(1-stance),e=v*v*(3-2*v);shift=amplitude*(-1+2*e);lift=Math.sin(Math.PI*v)*(run?.20:.105)}
-  return {shift:walk?shift*(person.left?-1:1):0,lift:walk?lift:0,phase:u}
+  return {shift:walk?shift*gain*(Number.isFinite(person.angle)?1:person.left?-1:1):0,lift:walk?lift*gain:0,phase:u}
  }
- return {q,walk,run,foot,swing:side=>walk?Math.sin((q+(side===1?.5:0))*TAU):0,rootBob:walk?(run?.044:.016)*(1-Math.cos(q*TAU*2)):0}
+ return {q,walk,run,foot,swing:side=>walk?gain*Math.sin((q+(side===1?.5:0))*TAU):0,rootBob:walk?gain*(run?.044:.016)*(1-Math.cos(q*TAU*2)):0}
 }
 function gestureBeat(local,phase){return .60*Math.sin(local*3.4+phase)+.27*Math.sin(local*5.3+phase*1.7)+.13*Math.sin(local*1.32)}
-function drawActor(name,x,y,k,r,t,p,power){
-const approved=r.layout.find(v=>v.name===name);if(approved.approvedDesign&&APPROVED_DESIGNS[approved.approvedDesign])return drawApprovedActor(approved,x,y,k,r,t,p,power);
-const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfit,hem}=person,
+function drawActor(name,x,y,k,r,t,p,power,pose){
+const approved=pose||r.layout.find(v=>v.name===name);if(approved.approvedDesign&&APPROVED_DESIGNS[approved.approvedDesign])return drawApprovedActor(approved,x,y,k,r,t,p,power);
+if(Number.isFinite(approved.angle)||approved.motionActive||['child','teen'].includes(approved.ageStyle))return drawApprovedActor({...approved,approvedDesign:approved.girl?'ponytail_female':'casual_male',legacyDirectional:true},x,y,k,r,t,p,power);
+const person=approved,{girl,phase,skin,cloth,action,outfit,hem}=person,
  active=r.speaker===name||r.speaker==='Narrator',
  walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action),mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
  crying=action==='cry'||action==='wipe'||mood==='cry',sad=crying||mood==='sad'||mood==='worried',angry=mood==='angry',shy=mood==='shy',wow=mood==='shocked',

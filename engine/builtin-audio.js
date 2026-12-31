@@ -26,7 +26,7 @@ const BUILTIN_AUDIO = (() => {
     if(r.light==='night'&&/closed_shop/.test(r.place))return 'night';
     return 'room';
   }
-  const actions={walk:'step',run:'step',jump:'step',cook:'cook',eat:'dish',drink:'dish',sweep:'sweep',knock:'knock',type:'type',write:'paper',read:'paper',clap:'clap',give:'rustle',receive:'rustle'};
+  const actions={walk_talk:'step',walk:'step',run:'step',jump:'step',cook:'cook',eat:'dish',drink:'dish',sweep:'sweep',knock:'knock',type:'type',write:'paper',read:'paper',clap:'clap',give:'rustle',receive:'rustle'};
   function makePlan(shots,title,variation=seed){
     const r=random(hash(title+':'+variation)),beds=[],effects=[];let last=null,previous=new Set(),lastEvent={};
     const add=(at,id,volume,until)=>{if(at>=until-.04||at<0)return;effects.push({at,id,volume:volume*(.85+r()*.3),variant:Math.floor(r()*3),until})};
@@ -35,12 +35,13 @@ const BUILTIN_AUDIO = (() => {
       if(last&&last.id===w&&Math.abs(last.end-s.start)<.01)last.end=s.end;
       else {last={id:w,start:s.start,end:s.end,variant:Math.floor(r()*3)};beds.push(last)}
       const items=new Map();
-      for(const a of s.people||s.cast||[]){const name=a.name||String(a),id=actions[a.action];if(id)items.set(id+':'+name,{id,action:a.action})}
+      for(const a of s.people||s.cast||[]){const name=a.name||String(a),id=actions[a.action],pose=s.layout?.find(b=>b.name===name);if(id)items.set(id+':'+name,{id,action:a.action,pose});if(pose?.route?.length>0)items.set('step:'+name,{id:'step',action:a.action,pose})}
       const span=s.end-s.start;
-      for(const [key,{id,action}] of items){
+      for(const [key,{id,action,pose}] of items){
         if(id==='step'){
-          const count=Math.min(8,Math.ceil(span/(action==='run'?.29:.55)));
-          for(let n=0;n<count;n++)add(s.start+.12+n*(action==='run'?.29:.55),id,.19,s.end);
+          const begin=s.start+(pose?.route?pose.moveDelay:0),until=pose?.route?Math.min(s.end,begin+pose.moveDuration):s.end;
+          if(pose?.route&&!pose.route.length)continue;const interval=action==='run'?.29:.55,count=Math.min(pose?.route?Math.ceil((until-begin)/interval):8,Math.ceil((until-begin)/interval));
+          for(let n=0;n<count;n++)add(begin+.12+n*interval,id,.19,until);
         }else if(!previous.has(key)||s.start-(lastEvent[id]??-99)>6){
           if(s.start-(lastEvent[id]??-99)<.45)continue;
           add(s.start+Math.min(.22,span*.2),id,id==='knock'?.37:.20,s.end);

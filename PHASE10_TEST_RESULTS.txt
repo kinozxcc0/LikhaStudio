@@ -1,0 +1,31 @@
+Phase 10 local offscreen Canvas tests
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
+
+Phase 9 regression (before final directional garment seam adjustment)
+PASS 22 unique animated animal/vehicle renders
+PASS alternating gait phase, stance support and direction
+PASS 14 distinct nonempty effect renders
+PASS 16 full scene compositions, zero live WebGL
+PASS 38 actions, 16 base emotions, 24 approved character presets
+PASS 1080x1920 compositor; actual MP4 encoding and live browser FPS not tested
+
+Phase 8 regression (before final directional garment seam adjustment)
+PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and six-second startup unchanged
+PASS showcase 0 13.78 ms/frame local offscreen
+PASS showcase 1 14.01 ms/frame local offscreen
+PASS showcase 2 6.53 ms/frame local offscreen
+PASS showcase 3 6.81 ms/frame local offscreen
+PASS showcase 4 6.13 ms/frame local offscreen
+PASS showcase 5 0.83 ms/frame local offscreen
+PASS showcase 6 4.21 ms/frame local offscreen
+PASS showcase 7 11.83 ms/frame local offscreen
+PASS showcase 8 1.68 ms/frame local offscreen
+PASS showcase 9 4.13 ms/frame local offscreen
+PASS one prop in give/receive; midpoint grip displacement 0.000 px
+PASS 1080x1920 composition; MP4 encoding not tested
+PASS legacy character and object camera, explicit coordinates accepted
