@@ -23,8 +23,8 @@ const assert=require('assert');
 (async()=>{
 const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
 assert.equal(run('cache.size'),0);assert.equal(run('shots.length'),1);assert.equal(webgl,0);
-assert.equal(run('total'),10);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');
-console.log('PASS reload initializes single 10s demo, zero background canvas bakes or GL calls');
+assert.equal(run('total'),6);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');
+console.log('PASS reload initializes single 6s demo, zero background canvas bakes or GL calls');
 for(const id of run('ALL_PLACES'))for(const tail of ['', '-preview']){const fp=path.join(root,'assets/environments/baked',id+tail+'.webp');assert(fs.existsSync(fp))}
 console.log('PASS 58 locations with two resolution assets each, plus 6 sky assets');
 await run('STABLE_PLATES.prepare(shots[0])');

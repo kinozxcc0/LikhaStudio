@@ -17,8 +17,8 @@ function environmentSample(placeList=ALL_PLACES){
  return {title:placeList.length===1?'Location sample — '+titleFor(placeList[0]):'Likha Studio — All '+placeList.length+' locations',subtitleMode:'chunk',characters,scenes};
 }
 // Only this small demo is loaded at startup. The location registry is unchanged.
-const SHORT_VOICE_DEMO={title:'Likha Studio — 10-second voice demo',subtitleMode:'none',characters:{Nico:{preset:'ls_casual_male'}},scenes:[
- {place:'karinderya',seconds:10,timing:'manual',speaker:'Nico',cast:['Nico'],camera:'slow_zoom',emotion:'happy',action:'talk',light:'day',weather:'clear',text:''}
+const SHORT_VOICE_DEMO={title:'Likha Studio — 6-second voice demo',subtitleMode:'none',characters:{Nico:{preset:'ls_casual_male'}},scenes:[
+ {place:'karinderya',seconds:6,timing:'manual',speaker:'Nico',cast:['Nico'],camera:'slow_zoom',emotion:'happy',action:'talk',light:'day',weather:'clear',text:''}
 ]};
 const SHORT_VOICE_URL='./assets/audio/demo-voice.wav';
 function initEnvironmentSamples(){
