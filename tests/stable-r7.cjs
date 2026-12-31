@@ -39,5 +39,5 @@ console.log('PASS 120 preview frames: '+(elapsed/120).toFixed(2)+' ms/frame (off
 run('setExportQuality(true)');await run('STABLE_PLATES.prepare(shots[0])');run('paintFrame(0,.25)');assert.equal(f.width,1080);assert.equal(f.height,1920);assert.equal(run('cache.get(shots[0].bgKey).width'),1740);assert.equal(webgl,0);image('demo-export-baked');console.log('PASS full-resolution 1080x1920 export canvas, full 1740x1920 background');
 run('setExportQuality(false); NATURE_WORLD.paint=oldRoomPaint; editor.value=JSON.stringify({title:"Custom",scenes:[{place:"baryo",seconds:3,text:"",cast:"none"},{place:"city",seconds:3,text:"",cast:"none",signboard:"Custom"}]});generate(false,false)');
 await run('STABLE_PLATES.prepare(shots[0],shots[1])');run('paintFrame(0,.22);paintFrame(3.1,.22)');assert.equal(webgl,0);image('custom-fallback');console.log('PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls');
-assert(/captureStream\(60\)/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));console.log('PASS 60 FPS capture request preserved (actual encode not verified)');
+assert(/framerate:60/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));console.log('PASS 60 FPS encoder target preserved (actual encode not verified)');
 })().catch(e=>{console.error(e);process.exitCode=1})

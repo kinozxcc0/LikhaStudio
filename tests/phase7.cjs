@@ -49,7 +49,7 @@ const assert=require('assert');
  }
  run('paintFrame(shots[2].start+.5,.3)');const a=f.toBuffer('image/png');run('paintFrame(shots[2].start+1.5,.3)');assert(!a.equals(f.toBuffer('image/png')));console.log('PASS underwater ambient motion changes pixels');
  run('setExportQuality(true)');for(let i=0;i<3;i++){context.i=i;await run('STABLE_PLATES.prepare(shots[i])');run('paintFrame(shots[i].start+.5,.3)');assert.equal(f.width,1080);assert.equal(f.height,1920);assert.equal(run('cache.get(shots[i].bgKey).width'),1740)}assert.equal(webgl,0);
- assert(/captureStream\(60\)/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));
+ assert(/framerate:60/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));
  console.log('PASS all three at full 1080x1920 output size; 60 FPS capture request unchanged; actual MP4 encode not tested');
  run('setExportQuality(false);NATURE_WORLD.paint=phase7OldPaint;editor.value=JSON.stringify({title:"Legacy",scenes:[{place:"library",seconds:3,cast:"none",text:"Old story"},{place:"beach",seconds:3,cast:"none",text:"Old story"}]});generate(false,false)');await run('STABLE_PLATES.prepare(shots[0],shots[1])');run('paintFrame(.5,.3);paintFrame(3.5,.3)');assert.equal(webgl,0);console.log('PASS old library and beach scenes still render');
 })().catch(e=>{console.error(e);process.exitCode=1});

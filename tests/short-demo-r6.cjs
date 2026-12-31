@@ -27,6 +27,6 @@ console.log('PASS default one scene / 10.000 s WAV, auto voice attachment, metad
 run('paintFrame(0,.22);paintFrame(5,.5);paintFrame(9.99,.15)');assert.equal(run('cache.size'),1);assert.equal(elements.get('startupPoster').hidden,true);image('demo-frame');console.log('PASS 3 actual Canvas frames, one cached world');
 run("editor.value=JSON.stringify({title:'Custom',scenes:[{place:'city',seconds:3,text:'Custom story',cast:'none'}]});generate(false,false)");assert(!run('sampleOn||voiceOn||voiceLoading'));assert.equal(run('total'),3);console.log('PASS sample audio clears when switching to a custom story');
 run("$('loadSample').onclick()");assert(run('sampleOn && voiceLoading'));assert.equal(run('total'),10);assert.equal(elements.get('startupPoster').hidden,false);await run('audio.onloadedmetadata()');assert(run('voiceOn'));assert.equal(run('total'),10);console.log('PASS Load sample restores audio and 10-second story');
-assert(/captureStream\(60\)/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));assert.equal(elements.get('film').width,1080);assert.equal(elements.get('film').height,1920);
-console.log('PASS 1080x1920 canvas, 60 FPS capture setting unchanged');
+assert(/framerate:60/.test(fs.readFileSync(path.join(root,'engine/exporter.js'),'utf8')));assert.equal(elements.get('film').width,1080);assert.equal(elements.get('film').height,1920);
+console.log('PASS 1080x1920 canvas, 60 FPS encoder setting verified');
 })().catch(e=>{console.error(e);process.exitCode=1})

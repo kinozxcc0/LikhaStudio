@@ -61,11 +61,11 @@ const BUILTIN_AUDIO = (() => {
     return {beds,effects,music:musicChoice(title,selected(),variation)};
   }
   // Deterministic synthetic Foley: filtered noise and damped physical resonances, not musical loops.
-  function buffer(id,variant=0){
+  function buffer(id,variant=0,context=ac){
     const key=id+':'+variant;if(cache.has(key))return cache.get(key);
     const loop=['rain','water','eatery','market','street','night','nature','room'].includes(id);
     const lengths={step:.28,cook:1.5,dish:.48,sweep:.72,knock:.65,type:.58,paper:.50,clap:.50,rustle:.32,thunder:2,bird:.87,cricket:.7,passby:2.1,waterdrop:.44};
-    const dur=loop?8:(lengths[id]||.4),sr=22050,buf=ac.createBuffer(1,Math.ceil(sr*dur),sr),a=buf.getChannelData(0),rng=random(hash(key));let low=0,slow=0,mid=0,phase=0;
+    const dur=loop?8:(lengths[id]||.4),sr=22050,buf=context.createBuffer(1,Math.ceil(sr*dur),sr),a=buf.getChannelData(0),rng=random(hash(key));let low=0,slow=0,mid=0,phase=0;
     for(let i=0;i<a.length;i++){
       const t=i/sr,n=rng()*2-1;low+=.018*(n-low);slow+=.0018*(n-slow);mid+=.12*(n-mid);
       let x=0,env=Math.min(1,t/.014,(dur-t)/.06);
@@ -145,10 +145,24 @@ const BUILTIN_AUDIO = (() => {
     const m=bg?'Custom music':p.music&&musicErrors.has(p.music.id)?'Music unavailable':p.music?.name||'Music off';
     el.textContent=[m,enabled('autoAmbience')?p.beds.length+' ambience sections':null,enabled('autoSfx')?p.effects.length+' sound cues':null].filter(Boolean).join(' · ');
   }
+  // Offline export uses the same scene plan/levels without a wall-clock scheduler.
+  async function offline(ctx,destination,duration){
+    const p=makePlan(shots,data.title);
+    const attach=(buf,at,end,loop,level,fade=0)=>{
+      const elapsed=Math.min(end,duration)-at;if(elapsed<=0||level<=0)return;
+      const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=buf;n.loop=loop;n.connect(g);g.connect(destination);
+      const f=Math.min(fade,elapsed*.45);g.gain.setValueAtTime(f?0:level,at);
+      if(f){g.gain.linearRampToValueAtTime(level,at+f);g.gain.setValueAtTime(level,at+elapsed-f);g.gain.linearRampToValueAtTime(0,at+elapsed)}
+      n.start(at);n.stop(at+elapsed)
+    };
+    if(enabled('autoAmbience'))for(const b of p.beds)attach(buffer(b.id,b.variant,ctx),b.start,b.end,true,.72*(+$('ambienceVol').value/100),.12);
+    if(enabled('autoSfx'))for(const e of p.effects){const b=buffer(e.id,e.variant,ctx);attach(b,e.at,Math.min(e.until,e.at+b.duration),false,e.volume*(+$('fxVol').value/100),.025)}
+    if(!bg&&p.music){let b=musicBuffers.get(p.music.id);if(!b){const response=await fetch(p.music.file);if(!response.ok)throw Error('Built-in soundtrack could not be loaded.');b=await ctx.decodeAudioData(await response.arrayBuffer());musicBuffers.set(p.music.id,b)}attach(b,0,duration,true,.62*(+$('musicVol').value/100),.08)}
+  }
   function connectUI(){
     for(const id of ['autoAmbience','autoSfx','builtinMusic']){$(id).onchange=()=>{stop();refresh()}}
     $('shuffleSound').onclick=()=>{stop();seed++;refresh()};
     $('ambienceVol').oninput=()=>{const v=Number($('ambienceVol').value);$('ambienceVal').value=v+'%';if(ambientGain)ambientGain.gain.setTargetAtTime(v/100,ac.currentTime,.02)};
   }
-  return {has,prepare,cue,prime,tick,reset,refresh,connectUI,makePlan,world,musicChoice,buffer};
+  return {has,prepare,cue,prime,tick,reset,refresh,connectUI,makePlan,world,musicChoice,buffer,offline};
 })();

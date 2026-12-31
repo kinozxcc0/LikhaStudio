@@ -7,7 +7,7 @@ Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSO
 2. Obtain the user's voice recording or timestamps. Preserve exact spoken wording. For measured timing, use timing: "manual" and relative ordered captionCues; timings sum to the actual recording length. If timing is estimated, say so. Upload the voice separately in the app.
 3. Choose approved presets, actions, environments and props from MASTER-PROMPT.md; do not invent IDs. School scenes use school uniforms and casual scenes use appropriate clothing. Preserve hair, face, colors and identity. The art stays round-headed, oblong-bodied and stick-limbed.
 4. Return a complete valid JSON story for Add/Paste Story, then Generate Animation. Use the built-in music and SFX controls in the app; no invented soundtrack JSON fields.
-5. Check facial expressions, prop continuity, paths, camera framing and voice timing. Export vertical 1080x1920 with a 60 FPS capture target. MP4 when browser supports it; otherwise WebM fallback. Actual browser speed is hardware-dependent.
+5. Check facial expressions, prop continuity, paths, camera framing and voice timing. Export vertical 1080x1920 with a 60 FPS fixed-frame encoding target. MP4 when WebCodecs H.264/AAC encoding is supported; otherwise the app shows a clear error rather than saving a broken file. Actual browser speed is hardware-dependent.
 
 ## Directing
 - 24 approved presets × 8 directions. facing: front, front_right, right, back_right, back, back_left, left, front_left, auto. ageStyle: child, teen, young_adult, adult, senior. turnTo changes heading during a shot.
@@ -66,3 +66,6 @@ For the complete registered lists (61 places, 100 props, 24 approved presets, 12
 
 ## Walking sample revision
 Optional movement.via is an array of up to 16 intermediate [x,y] waypoints between from and to; duration covers the whole route. The sample uses walk_talk, facing:auto, a continuous loop, camera:push and cameraFollow:true to show eight directions. Keep the route within the visible walkable area. Ordinary approved-character talk/idle/walk poses now use relaxed stick limbs and modest speech-driven gestures. The startup sample uses the first ten seconds of the original provided voice recording.
+
+## Export correction
+Preview remains real-time. Export renders each 1080×1920 frame at timestamps i/60 and mixes voice, music, ambience and SFX offline. MP4 is finalized only after verifying the fixed frame count and encoded timestamps. Supported native H.264 and AAC WebCodecs encoders are required. No real-time capture fallback; unsupported hardware/browser receives an error. Export can take longer than playback.

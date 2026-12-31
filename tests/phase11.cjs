@@ -66,7 +66,7 @@ const assert=require('assert'),{spawn,execFileSync}=require('child_process'),{on
  const mp4=path.join(out,'phase11-60fps-audit.mp4');
  const ff=spawn('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','60','-i','pipe:0','-i',voice,'-map','0:v:0','-map','1:a:0','-c:v','libx264','-preset','ultrafast','-crf','20','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-t','10','-movflags','+faststart',mp4],{stdio:['pipe','ignore','inherit']});
  const begin=performance.now();for(let i=0;i<600;i++){context.frame=i;run('paintFrame(frame/60,voiceEnvelopeAt(frame/60))');assert.equal(f.width,1080);assert.equal(f.height,1920);
- const data=f.getContext('2d').getImageData(0,0,1080,1920).data;if(!ff.stdin.write(Buffer.from(data.buffer,data.byteOffset,data.byteLength)))await once(ff.stdin,'drain');if(i%60===0)console.log('encoded frame',i+1)}
+ const data=f.data();if(!ff.stdin.write(data))await once(ff.stdin,'drain');if(i%60===0)console.log('encoded frame',i+1)}
  ff.stdin.end();const [code]=await once(ff,'close');assert.equal(code,0);
  const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',mp4]));const v=probe.streams.find(s=>s.codec_type==='video'),a=probe.streams.find(s=>s.codec_type==='audio');
  assert.equal(v.width,1080);assert.equal(v.height,1920);assert.equal(v.avg_frame_rate,'60/1');assert.equal(Number(v.nb_frames),600);assert(a&&Math.abs(Number(a.duration)-10)<.1);

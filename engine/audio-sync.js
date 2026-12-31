@@ -1,6 +1,6 @@
 let bg=null, fx=[], nodes=[], gainMusic,gainFx, pending, revision=0;
 const hasMix=()=>Boolean(voiceOn||bg||fx.length||BUILTIN_AUDIO.has());
-const canMP4=window.MediaRecorder&&MediaRecorder.isTypeSupported('video/mp4');
+const canMP4=typeof VideoEncoder!=='undefined';
 const exportName=canMP4?'Export MP4':'Export video';
 const exportLabel=()=>{$('export').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3V15M6 9L12 15L18 9M4 15V21H20V15"/></svg>'+exportName};
 exportLabel();
