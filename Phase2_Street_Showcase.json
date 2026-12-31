@@ -1,0 +1,149 @@
+{
+  "title": "Phase 2 \u2014 Mga kalye",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "baryo",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "city",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "alley",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "street_corner",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "roadside",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "bus_stop",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "jeepney_stop",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "terminal",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    },
+    {
+      "place": "town_plaza",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Narrator",
+      "camera": "wide",
+      "action": "idle",
+      "emotion": "calm",
+      "light": "day",
+      "weather": "clear",
+      "seconds": 3,
+      "text": ""
+    }
+  ]
+}

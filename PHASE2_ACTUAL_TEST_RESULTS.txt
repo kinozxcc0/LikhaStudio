@@ -1,0 +1,30 @@
+baryo 23 authored groups 2443 projected primitives
+city 16 authored groups 5728 projected primitives
+alley 16 authored groups 1791 projected primitives
+street_corner 16 authored groups 3162 projected primitives
+roadside 24 authored groups 3311 projected primitives
+bus_stop 17 authored groups 2758 projected primitives
+jeepney_stop 18 authored groups 3184 projected primitives
+terminal 18 authored groups 3419 projected primitives
+town_plaza 25 authored groups 3930 projected primitives
+PASS actual Canvas 39 frames: nine street IDs plus baryo light/weather matrix
+PASS actual Canvas 13 camera modes on street_corner
+PASS legacy story, shots: 94
+PASS prompt example, consecutive traffic/gesture frames and phone-screen render
+PASS 1080 × 1920 Canvas. FPS, live browser, MediaRecorder not tested.
+
+Initial feedback: 
+{
+  places: 58,
+  props: 86,
+  animals: 12,
+  vehicles: 10,
+  effects: 14,
+  hair: 17,
+  faces: 9,
+  eyes: 8,
+  actions: 37,
+  clothingPresets: 12
+}
+PASS: legacy JSON accepted, shots: 94
+PASS: engine startup, sample timeline, catalog lookup/render calls, invalid IDs; Canvas mocked. Draw calls: 2304963

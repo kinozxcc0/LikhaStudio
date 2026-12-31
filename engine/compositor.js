@@ -20,15 +20,17 @@ function paintFrame(sec,forced){
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds), z=cam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=SKY_INDOOR.has(r.place);
- plate(r.bgKey,()=>{skyBakeLook=skyLook;stall(r.place,r.signboard,r.light);sceneFinish(r.place)});if(!indoor)plate('sky',sky);
+ const street=STREET_WORLD.has(r.place), fgKey='street-fg:'+r.bgKey;
+ plate(r.bgKey,()=>{skyBakeLook=skyLook;if(street)STREET_WORLD.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
+ if(street)plate(fgKey,()=>{STREET_WORLD.paint(r,skyLook,true)});else if(!indoor)plate('sky',sky);
  c.setTransform(2,0,0,2,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
  const k=1+(z-1)*depth;
  at(270+cam.pos*k*depth,472+cam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
  }
- if(indoor)rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,cam);layer('sky',.36);
+ if(indoor)rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,cam);if(!street)layer('sky',.36);
  if(r.weather==='fog'||r.weather==='rain'||r.weather==='storm'){c.save();c.globalAlpha=skyLook.blend*.29;rect(0,318,540,300,grad(0,318,0,618,skyLook.horizon+'00',skyLook.horizon,skyLook.horizon+'00'));c.restore();}}
- if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
+ if(street){layer(r.bgKey,1);at(270+cam.pos*z,472+cam.dip,()=>{c.translate(-270,-472);STREET_WORLD.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
  at(270+cam.pos*z*.7,472,()=>{
  c.drawImage(key,0,0,key.width,1332,-435,-472,870,edge);
@@ -57,6 +59,7 @@ function paintFrame(sec,forced){
  if(r.camera==='object'){rect(0,0,540,960,'#221d2a66');at(270,492,()=>{c.translate(0,-127);furniture(r.props.map(v=>typeof v==='object'?{type:v.type,label:v.label}:v),r,t,p,true)},0,min(3.7,4.4/r.props.length)+.12*p, min(3.7,4.4/r.props.length)+.12*p)}
  else at(270+cam.pos*z,472+cam.dip,()=>furniture(r.props,r,t,p),0,z)
  }
+ if(street&&!['feet','phone_screen','object'].includes(r.camera))layer(fgKey,1);
  drawEffects(indoor?{...r,weather:'clear'}:r,t);
  const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c55');rect(0,0,540,960,shade);
  for(let j=0;j<21;j++){let ox=(j*89+sin(t*.36+j)*24+cam.pos*.28+540)%540,oy=155+(77*j+sin(.87*t+2*j)*16)%562;oval(ox,oy,1+j%3*.42,1+j%3*.42,'#fff5b551')}

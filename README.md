@@ -1,4 +1,6 @@
-# LikhaStudio 2.5D Maker — V10 Illustrated Asset Refresh
+# Likha Studio Animator — Phase 2
+
+Current upgrade: see PHASE2_README.md and PHASE1_README.md. The remaining sections are legacy V10 documentation. Current export capture target is 60 FPS, not a measured sustained frame rate.
 
 Built from the V9 modular upgrade of the supplied LikhaStudio V8 source. Your original ZIP and published site have not been changed.
 
@@ -21,7 +23,7 @@ If Vercel auto-deployment is enabled, inspect the new deployment before sharing.
 1. Paste scene JSON (single scene object, an array, or a full story with characters and scenes).
 2. Click Generate Animation / scrub the timeline.
 3. Upload your own voice-over, music and SFX if desired. Voice duration and detected pauses guide the timing; sync is estimated, not precise word alignment.
-4. Export. Browser MediaRecorder uses MP4 when supported, WebM otherwise. Resolution is 1080×1920 portrait only; target capture is 30 fps. Keep the tab open.
+4. Export. Browser MediaRecorder uses MP4 when supported, WebM otherwise. Resolution is 1080×1920 portrait only; target capture is 60 fps. Keep the tab open.
 5. For full dialogue, set `subtitleMode` to `bubble`; use `chunk` (default) or `none`.
 
 ## Example

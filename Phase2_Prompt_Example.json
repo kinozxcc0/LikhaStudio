@@ -1,0 +1,59 @@
+{
+  "title": "Sa Hintayan",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Mara": {
+      "preset": "ls_student_female"
+    },
+    "Nico": {
+      "preset": "ls_student_male"
+    }
+  },
+  "scenes": [
+    {
+      "place": "jeepney_stop",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Mara",
+        "Nico"
+      ],
+      "camera": "wide",
+      "light": "afternoon",
+      "weather": "clear",
+      "text": "Naghintay sila sa sakayan."
+    },
+    {
+      "place": "jeepney_stop",
+      "seconds": 3,
+      "speaker": "Mara",
+      "cast": [
+        {
+          "name": "Mara",
+          "action": "text_phone",
+          "hold": "phone",
+          "emotion": "worried"
+        },
+        "Nico"
+      ],
+      "camera": "slow_zoom",
+      "light": "afternoon",
+      "weather": "clear",
+      "text": "May mensahe si Mara."
+    },
+    {
+      "place": "jeepney_stop",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "phone_screen",
+      "phoneMessage": {
+        "sender": "Nanay",
+        "text": "Ingat sa pag-uwi."
+      },
+      "light": "afternoon",
+      "weather": "clear",
+      "text": "Ingat sa pag-uwi."
+    }
+  ]
+}
