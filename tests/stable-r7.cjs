@@ -26,7 +26,7 @@ assert.equal(run('cache.size'),0);assert.equal(run('shots.length'),1);assert.equ
 assert.equal(run('total'),6);assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');
 console.log('PASS reload initializes single 6s demo, zero background canvas bakes or GL calls');
 for(const id of run('ALL_PLACES'))for(const tail of ['', '-preview']){const fp=path.join(root,'assets/environments/baked',id+tail+'.webp');assert(fs.existsSync(fp))}
-console.log('PASS 58 locations with two resolution assets each, plus 6 sky assets');
+console.log('PASS '+run('ALL_PLACES.length')+' locations with two resolution assets each, plus 6 sky assets');
 await run('STABLE_PLATES.prepare(shots[0])');
 assert(run('STABLE_PLATES.request(shots[0]).ready'));
 run('const oldRoomPaint=ROOM_WORLD.paint; ROOM_WORLD.paint=()=>{throw Error("Demo unexpectedly fell back to heavy geometry")}');

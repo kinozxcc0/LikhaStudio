@@ -1,0 +1,40 @@
+PHASE 7 local verification
+Native shader renderer:
+PASS compile/link world and shadow shaders
+PASS intentionally empty automatic foreground airport-fg
+PASS native GLES render airport 16104 16128
+PASS intentionally empty automatic foreground cemetery-fg
+PASS native GLES render cemetery 84084 84150
+PASS intentionally empty automatic foreground underwater-fg
+PASS native GLES render underwater 34554 34554
+PASS compile/link world and shadow shaders
+PASS native GLES render underwater 38205 38205
+
+PASS baked full and preview cemetery
+PASS baked full and preview airport
+PASS baked full and preview underwater
+PASS baked full and preview underwater
+
+PASS 61 registered locations have both plates, original six-second default voice demo unchanged
+PASS cemetery 62 geometry object groups, 18.07 ms/frame offscreen, zero WebGL
+PASS airport 39 geometry object groups, 10.72 ms/frame offscreen, zero WebGL
+PASS underwater 76 geometry object groups, 2.48 ms/frame offscreen, zero WebGL
+PASS underwater ambient motion changes pixels
+PASS all three at full 1080x1920 output size; 60 FPS capture request unchanged; actual MP4 encode not tested
+PASS old library and beach scenes still render
+
+PASS default one scene / 6.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 6-second story
+PASS 1080x1920 canvas, 60 FPS capture setting unchanged
+PASS reload initializes single 6s demo, zero background canvas bakes or GL calls
+PASS 61 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 47.98 ms; 6037 sampled colors
+PASS 120 preview frames: 13.74 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS capture request preserved (actual encode not verified)
+
+PASS all 58 legacy IDs preserved in original order; approved-characters.js, characters.js, faces.js, animations.js, audio-sync.js, camera.js, exporter.js, playback.js, index.html and demo-voice.wav are byte-identical to Phase 6.
+Not tested: actual browser/GPU on user hardware, real website deployment, actual MP4 encode, every weather and light combination, full historical test suite; no claim of guaranteed 60 FPS.

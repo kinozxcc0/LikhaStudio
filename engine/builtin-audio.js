@@ -18,11 +18,11 @@ const BUILTIN_AUDIO = (() => {
   // Scene-specific sound worlds: same neighborhood, weather and light stay continuous across dialogue cuts.
   function world(r){
     if(['rain','storm','heavy_rain','drizzle'].includes(r.weather))return 'rain';
-    if(/beach|coast|dock|lake|river|waterfall/.test(r.place))return 'water';
+    if(/beach|coast|dock|lake|river|waterfall|underwater/.test(r.place))return 'water';
     if(/kitchen|karinderya|restaurant|cafe|bakery/.test(r.place))return 'eatery';
     if(/palengke|market|sari_sari|grocery|store|terminal/.test(r.place))return 'market';
     if(/city|roadside|street|alley|bus_stop|jeepney_stop|school_gate|plaza/.test(r.place))return 'street';
-    if(/baryo|farm|forest|field|countryside|park|garden|mountain|campground|playground/.test(r.place))return r.light==='night'?'night':'nature';
+    if(/baryo|farm|forest|field|countryside|park|garden|mountain|campground|playground|cemetery/.test(r.place))return r.light==='night'?'night':'nature';
     if(r.light==='night'&&/closed_shop/.test(r.place))return 'night';
     return 'room';
   }

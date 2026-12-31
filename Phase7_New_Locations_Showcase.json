@@ -1,0 +1,56 @@
+{
+  "title": "Likha Studio — Phase 7 New Locations",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "cemetery",
+      "seconds": 4,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Cemetery"
+    },
+    {
+      "place": "airport",
+      "seconds": 4,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Airport"
+    },
+    {
+      "place": "underwater",
+      "seconds": 4,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Underwater"
+    }
+  ]
+}

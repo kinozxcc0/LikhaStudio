@@ -25,9 +25,9 @@ const assert=require('assert');
  const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
  assert.equal(run('shots.length'),1);assert.equal(run('total'),6);assert.equal(run('cache.size'),0);
  assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');console.log('PASS unchanged six-second R8 startup, no background bakes');
- const ids=run('NATURE_WORLD.ids');assert.equal(ids.length,19);
+ const ids=run('NATURE_WORLD.ids.filter(x=>!["cemetery","airport","underwater"].includes(x))');assert.equal(ids.length,19);
  context.ids=ids;run('editor.value=JSON.stringify(environmentSample(ids));generate(false,false)');
- assert.equal(run('shots.length'),19);assert.equal(run('ALL_PLACES.length'),58);
+ assert.equal(run('shots.length'),19);assert.equal(run('ALL_PLACES.length'),61);
  const objectGroups=[];
  for(let i=0;i<ids.length;i++){
   context.loc=ids[i];const audit=run("NATURE_WORLD.inspect({place:loc,light:'day',weather:'clear'})");assert(audit.objectGroups>=12&&audit.faces>100,ids[i]+': insufficient mesh detail');objectGroups.push(audit.objectGroups);

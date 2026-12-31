@@ -12,7 +12,7 @@ function environmentSample(placeList=ALL_PLACES){
  };
  let scenes=placeList.map(place=>{
   const pair=school.has(place)?['StudentNico','StudentLia']:medical.has(place)?['Nurse','Visitor']:workplace.has(place)?['Staff','Teacher']:['Nico','Lia'];
-  return {place,seconds:3,speaker:'Narrator',cast:pair,camera:'wide',emotion:'calm',action:'idle',light:place==='observatory'?'night':'day',weather:'clear',text:titleFor(place)}
+  return {place,seconds:3,speaker:'Narrator',cast:place==='underwater'?'none':pair,camera:'wide',emotion:'calm',action:'idle',light:place==='observatory'?'night':'day',weather:'clear',text:titleFor(place)}
  });
  return {title:placeList.length===1?'Location sample — '+titleFor(placeList[0]):'Likha Studio — All '+placeList.length+' locations',subtitleMode:'chunk',characters,scenes};
 }

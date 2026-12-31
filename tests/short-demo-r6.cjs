@@ -18,12 +18,12 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 
 const assert=require('assert');
 (async()=>{
-assert.equal(run('shots.length'),1);assert.equal(run('total'),6);assert.equal(run('ALL_PLACES.length'),58);assert.equal(run('cache.size'),0);
+assert.equal(run('shots.length'),1);assert.equal(run('total'),6);assert.equal(run('ALL_PLACES.length'),61);assert.equal(run('cache.size'),0);
 assert.equal(run('audio.src'),'./assets/audio/demo-voice.wav');assert(run('sampleOn && voiceLoading'));
 const wav=fs.readFileSync(path.join(root,'assets/audio/demo-voice.wav'));assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.toString('ascii',8,12),'WAVE');let pos=12,rate=0,bytes=0;while(pos+8<=wav.length){const id=wav.toString('ascii',pos,pos+4),len=wav.readUInt32LE(pos+4);if(id==='fmt ')rate=wav.readUInt32LE(pos+16);if(id==='data')bytes=len;pos+=8+len+(len%2)}assert.equal(bytes/rate,6);
 context.audioDuration=6;run('audio.duration=audioDuration');await run('audio.onloadedmetadata()');
 assert(run('voiceOn && sampleOn && !voiceLoading'));assert.equal(run('total'),6);assert.equal(run('cache.size'),0);assert.equal(elements.get('clock').textContent,'0:00.0 / 0:06.0');
-console.log('PASS default one scene / 6.000 s WAV, auto voice attachment, metadata sync without baking, 58 supported IDs');
+console.log('PASS default one scene / 6.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs');
 run('paintFrame(0,.22);paintFrame(5,.5);paintFrame(5.99,.15)');assert.equal(run('cache.size'),1);assert.equal(elements.get('startupPoster').hidden,true);image('demo-frame');console.log('PASS 3 actual Canvas frames, one cached world');
 run("editor.value=JSON.stringify({title:'Custom',scenes:[{place:'city',seconds:3,text:'Custom story',cast:'none'}]});generate(false,false)");assert(!run('sampleOn||voiceOn||voiceLoading'));assert.equal(run('total'),3);console.log('PASS sample audio clears when switching to a custom story');
 run("$('loadSample').onclick()");assert(run('sampleOn && voiceLoading'));assert.equal(run('total'),6);assert.equal(elements.get('startupPoster').hidden,false);await run('audio.onloadedmetadata()');assert(run('voiceOn'));assert.equal(run('total'),6);console.log('PASS Load sample restores audio and 6-second story');
