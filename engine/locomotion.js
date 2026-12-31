@@ -40,7 +40,7 @@ function routePoint(path,d){let i=0;while(i<path.lengths.length-1&&d>path.length
 function assignMotion(r,base,history,seconds){
  const focus=!cameras.includes(r.camera);
  const all=base.map(a=>{const prev=history.get(a.name);const remembered=prev?.place===r.place?prev:null;
-  const pos=a.position||a.movement?.from||(remembered?.tracked?remembered.pos:null)||[a.x,a.y];
+  const pos=a.movement?.from||a.position||(remembered?.tracked?remembered.pos:null)||[a.x,a.y];
   const tracked=!!(a.position||a.movement||remembered?.tracked);
   return {...a,x:pos[0],y:pos[1],baseK:a.k,tracked,priorFacing:remembered?.angle,explicitMotion:!!a.movement};
  });
@@ -57,8 +57,9 @@ function assignMotion(r,base,history,seconds){
   const angle=a.turnTo!=null?FACING_ANGLES[a.turnTo]:a.facing&&a.facing!=='auto'?FACING_ANGLES[a.facing]:end?.angle??a.priorFacing;
   history.set(a.name,{place:r.place,pos:end?[end.x,end.y]:[a.x,a.y],angle,tracked:a.tracked});
  }
- // Keep legacy named-camera composition exactly as it was unless spatial controls are active.
- if(focus){const a=all.find(b=>b.name===r.camera);return a?[a.tracked?a:{...a,x:270,y:716,left:a.girl,k:a.girl?.965:1,baseK:a.girl?.965:1}]:[]}
+ // A named camera frames the selected actor without deleting the other cast members.
+ // Their positions remain identical to wide shots; the camera handles framing.
+
  return all
 }
 function motionPose(a,r,t,p){

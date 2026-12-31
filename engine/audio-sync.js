@@ -4,14 +4,15 @@ const canMP4=window.MediaRecorder&&MediaRecorder.isTypeSupported('video/mp4');
 const exportName=canMP4?'Export MP4':'Export video';
 const exportLabel=()=>{$('export').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3V15M6 9L12 15L18 9M4 15V21H20V15"/></svg>'+exportName};
 exportLabel();
-function stopBeds(){for(const n of nodes){try{n.stop()}catch{}n.disconnect();n._builtinGain?.disconnect()}nodes=[]}
+function trackNode(n){nodes.push(n);n.onended=()=>{const i=nodes.indexOf(n);if(i>=0)nodes.splice(i,1);try{n.disconnect();n._builtinGain?.disconnect()}catch{}}}
+function stopBeds(){const old=nodes;nodes=[];for(const n of old){n.onended=null;try{n.stop()}catch{}try{n.disconnect();n._builtinGain?.disconnect()}catch{}}BUILTIN_AUDIO.reset?.()}
 function cueBeds(v){
  if(!ac)return;
  const when=ac.currentTime;
  function cue(buf,delay,offset,loop,gain){
  if(!loop&&offset>=buf.duration)return;
  let n=ac.createBufferSource();n.buffer=buf;n.loop=loop;n.connect(gain);
- n.start(when+delay,offset%buf.duration);nodes.push(n)
+ n.start(when+delay,offset%buf.duration);trackNode(n)
  }
  if(bg)cue(bg,0,v,true,gainMusic);
  BUILTIN_AUDIO.cue(v,when);
@@ -48,12 +49,14 @@ async function importTrack(e,music){
 $('musicFile').onchange=e=>importTrack(e,true);
 $('fxFiles').onchange=e=>importTrack(e,false);
 $('removeMusic').onclick=()=>{stop();bg=null;$('musicRow').hidden=true;BUILTIN_AUDIO.refresh()};
-let sampleOn=false,voiceLoading=false,align=null;
+let sampleOn=false,voiceLoading=false,align=null,voiceEnvelope=null;
+function voiceEnvelopeAt(t){if(!voiceEnvelope?.length)return 0;const x=Math.max(0,t/.02),i=Math.min(voiceEnvelope.length-1,Math.floor(x));return mix(voiceEnvelope[i],voiceEnvelope[Math.min(i+1,voiceEnvelope.length-1)],x-i)}
+
 function syncUI(){
  $('clear').hidden=!voiceOn&&!voiceLoading;
  $('sync').textContent=voiceLoading?'Syncing…':voiceOn?(data?.scenes?.every(v=>v.timing==='manual')?(data.scenes.every(v=>v.captionCues?.length)?'Timed phrase sync':'Manual scene sync'):'Estimated sync'):'Auto-sync';
  $('sync').classList.toggle('ready',voiceOn);
- $('sync').title=data?.scenes?.every(v=>v.timing==='manual')?(data.scenes.every(v=>v.captionCues?.length)?'Scene and phrase cue times supplied by JSON':'Scene timing supplied by JSON; captions are estimated from speech gaps'):align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
+ $('sync').title=data?.scenes?.every(v=>v.timing==='manual')?(data.scenes.every(v=>v.captionCues?.length)?'Scene and phrase cues supplied by JSON; proportionally retimed to audio duration when needed':'Scene timing supplied by JSON; captions estimated from speech gaps'):align?'Matched to duration and nearby pauses':'Matched to voice-over duration';
  $('export').disabled=voiceLoading;
 }
 function timings(scenes){
@@ -74,8 +77,8 @@ function timings(scenes){
  return best
  })
 }
-async function pauses(file){
- if(file.size>90000000||audio.duration>1500)return null;
+async function pauses(file,duration=audio.duration){
+ if(file.size>90000000||duration>1500)return null;
  const buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(await file.arrayBuffer());
  const signal=buf.getChannelData(0),width=320,levels=[];
  for(let i=0;i<signal.length;i+=width){
@@ -89,5 +92,7 @@ async function pauses(file){
  if(v<threshold){if(start<0)start=i}
  else{if(start>=0&&i-start>=6){gaps.push((start+i)*.01);ranges.push([start*.02,i*.02])}start=-1}
  });
- gaps.ranges=ranges;return gaps.length?gaps:null
+ if(start>=0&&levels.length-start>=6){gaps.push((start+levels.length)*.01);ranges.push([start*.02,levels.length*.02])}
+ gaps.ranges=ranges;
+ const peak=Math.max(.002,pct(.90));gaps.envelope=Float32Array.from(levels,v=>s((v-threshold*.75)/(peak*.72)));return gaps
 }

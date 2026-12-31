@@ -43,3 +43,5 @@ Phase 10 cast fields:
 Facing (8): front, front_right, right, back_right, back, back_left, left, front_left; auto selects movement heading.
 Age styles: child, teen, young_adult, adult, senior.
 New action: walk_talk. Optional cast controls: facing, turnTo, position, movement (from, to, duration, delay, avoidObstacles). Optional scene control: cameraFollow.
+
+Phase 11 optional scene control: hardCut (boolean). Compatible same-background/cast transitions blend automatically; object, feet and phone_screen remain cutaways.

@@ -4,7 +4,7 @@ const BUILTIN_AUDIO = (() => {
     {id:'warm',name:'Warm moments',file:'./assets/audio/warm-moments.ogg'},
     {id:'reflective',name:'Quiet reflection',file:'./assets/audio/quiet-reflection.ogg'}
   ];
-  let seed=0,ambientGain,cache=new Map(),musicBuffers=new Map(),loadingMusic=new Map(),musicErrors=new Set(),plan=null;
+  let seed=0,ambientGain,cache=new Map(),musicBuffers=new Map(),loadingMusic=new Map(),musicErrors=new Set(),plan=null,scheduledUntil=0;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const hash=s=>{let h=2166136261;for(const x of String(s)){h^=x.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
   const random=s=>()=>{s+=0x6D2B79F5;let n=Math.imul(s^s>>>15,1|s);n^=n+Math.imul(n^n>>>7,61|n);return ((n^n>>>14)>>>0)/4294967296};
@@ -113,24 +113,32 @@ const BUILTIN_AUDIO = (() => {
     })());
     await loadingMusic.get(m.id);
   }
-  function cue(v,when){
-    plan=makePlan(shots,data.title);
+  // Only keep an upcoming window of events scheduled; long stories do not create thousands of nodes at Play.
+  function reset(){scheduledUntil=0;plan=null}
+  function prime(v){const p=makePlan(shots,data.title);if(enabled('autoAmbience'))for(const b of p.beds)if(b.end>v&&b.start<v+18)buffer(b.id,b.variant);if(enabled('autoSfx'))for(const e of p.effects)if(e.at>=v-2.2&&e.at<v+18)buffer(e.id,e.variant)}
+  function cue(v,when,extend=false){
+    if(!extend){plan=makePlan(shots,data.title);scheduledUntil=v}
+    if(!plan)return;
+    const low=scheduledUntil,high=Math.min(total,v+18);
+    const due=(at,end)=>end>v&&at<high&&(extend?at>=low: end>low);
     const attach=(buf,at,end,loop,master,level,offset=0,fade=0)=>{
       if(end<=v||end<=at)return;
-      const n=ac.createBufferSource(),g=ac.createGain(),begin=Math.max(at,v),start=when+begin-v,duration=end-begin;
-      n.buffer=buf;n.loop=loop;n.connect(g);g.connect(master);n._builtinGain=g;
-      const pos=loop?(offset+begin-at)%buf.duration:begin-at;
+      const begin=Math.max(at,v),pos=loop?(offset+begin-at)%buf.duration:begin-at;
       if(!loop&&pos>=buf.duration)return;
+      const n=ac.createBufferSource(),g=ac.createGain(),start=when+begin-v,duration=end-begin;
+      n.buffer=buf;n.loop=loop;n.connect(g);g.connect(master);n._builtinGain=g;
       g.gain.setValueAtTime(fade?0:level,start);
       if(fade){const f=Math.min(fade,duration*.45);g.gain.linearRampToValueAtTime(level,start+f);g.gain.setValueAtTime(level,start+duration-f);g.gain.linearRampToValueAtTime(0,start+duration)}
-      n.start(start,pos);n.stop(start+duration);nodes.push(n);
+      n.start(start,pos);n.stop(start+duration);trackNode(n);
     };
-    if(enabled('autoAmbience'))for(const b of plan.beds){if(b.end<=v)continue;attach(buffer(b.id,b.variant),b.start,b.end,true,ambientGain,.72,0,.12)}
-    if(enabled('autoSfx'))for(const e of plan.effects){const finish=Math.min(e.until,e.at+(e.id==='thunder'?2:2.15));if(finish<=v)continue;const b=buffer(e.id,e.variant);attach(b,e.at,Math.min(e.until,e.at+b.duration),false,gainFx,e.volume,0,.025)}
+    if(enabled('autoAmbience'))for(const b of plan.beds){if(!due(b.start,b.end))continue;attach(buffer(b.id,b.variant),b.start,b.end,true,ambientGain,.72,0,.12)}
+    if(enabled('autoSfx'))for(const e of plan.effects){const finish=Math.min(e.until,e.at+2.15);if(!due(e.at,finish))continue;const b=buffer(e.id,e.variant);attach(b,e.at,Math.min(e.until,e.at+b.duration),false,gainFx,e.volume,0,.025)}
     const m=plan.music,b=m&&musicBuffers.get(m.id);
-    if(!bg&&b)attach(b,0,total,true,gainMusic,.62,0,.08);
-    refresh();
+    if(!extend&&!bg&&b)attach(b,0,total,true,gainMusic,.62,0,.08);
+    scheduledUntil=high;
+    if(!extend)refresh();
   }
+  function tick(v){if(plan&&scheduledUntil<total&&scheduledUntil-v<7)cue(v,ac.currentTime,true)}
   function refresh(){
     const el=$('autoSoundStatus');if(!el||!data||!shots)return;
     const p=makePlan(shots,data.title);
@@ -142,5 +150,5 @@ const BUILTIN_AUDIO = (() => {
     $('shuffleSound').onclick=()=>{stop();seed++;refresh()};
     $('ambienceVol').oninput=()=>{const v=Number($('ambienceVol').value);$('ambienceVal').value=v+'%';if(ambientGain)ambientGain.gain.setTargetAtTime(v/100,ac.currentTime,.02)};
   }
-  return {has,prepare,cue,refresh,connectUI,makePlan,world,musicChoice,buffer};
+  return {has,prepare,cue,prime,tick,reset,refresh,connectUI,makePlan,world,musicChoice,buffer};
 })();

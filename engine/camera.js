@@ -26,7 +26,7 @@ function build(paint=true){
  else if(['tilt_up','tilt_down'].includes(r.camera)){const d=r.camera==='tilt_up'?24:-24;from={zoom:1.12,pos:0,dip:-d};to={zoom:1.12,pos:0,dip:d}}
  tl.set(cam,from,t0);tl.to(cam,{...to,duration:seconds,ease:'sine.inOut'},t0);
  r.layout=assignMotion(r,layout(r,false),history,seconds);
- let shot={...r,seconds,start:t0,end:t0+seconds,chunks:[]};
+ let shot={...r,seconds,start:t0,end:t0+seconds,chunks:[],cameraEnd:to};
  let words=r.text.replace(/,/g,' ').replace(/["“”„«»]/g,'').trim().split(/\s+/).flatMap(w=>w.match(/.{1,23}/gu)||[]);let line='';
  for(const word of words){if(line&&(line.length+word.length>17||line.split(' ').length===3)){shot.chunks.push(line);line=''}line+=(line?' ':'')+word}
  shot.chunks.push(line);
@@ -58,7 +58,24 @@ function build(paint=true){
  }
  t0+=seconds;return shot
  });
+ for(let i=1;i<shots.length;i++){const a=shots[i-1],b=shots[i],cut=new Set(['feet','object','phone_screen']);if(a.bgKey===b.bgKey&&a.layout.map(v=>v.name).join('|')===b.layout.map(v=>v.name).join('|')&&!cut.has(a.camera)&&!cut.has(b.camera)&&!a.hardCut&&!b.hardCut){b.cameraBridge=resolveShotCamera(a,a.end,a.cameraEnd,a.layout.map(v=>motionPose(v,a,a.end,1)));}}
  lastPrefetchedShot=-1;total=t0;$('scrub').max=total;$('scrub').value=0;$('clock').textContent=fmt(0)+' / '+fmt(total);syncUI();
  syncRenderScale();BUILTIN_AUDIO.refresh();
  if(paint)paintFrame(0)
+}
+
+// Camera framing is computed from the same world positions as the characters.
+function resolveShotCamera(r,time,base,poses){
+ const q={...base},focus=poses.find(a=>a.name===r.camera),follow=focus||(r.cameraFollow?poses.find(a=>a.motionActive):null);
+ if(follow){q.pos=270-follow.x;q.dip+=(716-follow.y)*q.zoom;}
+ // Baked plate covers [-165,705]. Never pan beyond its horizontal overscan.
+ const maxPan=Math.max(0,435-270/q.zoom);q.pos=Math.max(-maxPan,Math.min(maxPan,q.pos));
+ const up=Math.max(0,488*(q.zoom-1)),down=Math.max(0,472*(q.zoom-1));q.dip=Math.max(-up,Math.min(down,q.dip));
+ return q
+}
+function smoothShotCamera(r,t,base,poses){
+ const q=resolveShotCamera(r,t,base,poses);
+ if(r.cameraBridge){const f=smooth10((t-r.start)/Math.min(.42,r.seconds*.4));for(const k of ['zoom','pos','dip'])q[k]=mix(r.cameraBridge[k],q[k],f)}
+ // Interpolation can otherwise exceed the overscan at intermediate zoom.
+ const limit=Math.max(0,435-270/q.zoom);q.pos=Math.max(-limit,Math.min(limit,q.pos));q.dip=Math.max(-488*(q.zoom-1),Math.min(472*(q.zoom-1),q.dip));return q
 }

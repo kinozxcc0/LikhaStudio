@@ -101,6 +101,7 @@ const take=(src=$('code').value)=>{
  carrier.hold=r.props[0];r.props=[]
  }
  if(speaker!=='Narrator'&&!names.has(speaker))err('Include the speaker in cast or use Narrator.');
+ if(r.hardCut!=null&&typeof r.hardCut!=='boolean')err('hardCut must be true or false.');
  if(r.cameraFollow!=null&&typeof r.cameraFollow!=='boolean')err('cameraFollow must be true or false.');
  if(!cameras.includes(r.camera)&&!names.has(r.camera))err('Unknown camera ID or character name.');
  if(r.camera==='phone_screen'){const m=r.phoneMessage;if(!obj(m)||typeof m.sender!=='string'||m.sender.length>40||typeof m.text!=='string'||!m.text.trim()||m.text.length>240)err('Phone screen requires phoneMessage with sender and text.');}

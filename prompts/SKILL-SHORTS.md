@@ -1,0 +1,65 @@
+# LikhaStudio Animator — Shorts Production Guide (Phase 11)
+
+Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSON, not a standalone animation engine. Preserve all old location, prop and character IDs.
+
+## Workflow
+1. Write a 30–60 second Taglish story (or requested duration), with clear Narrator and named dialogue.
+2. Obtain the user's voice recording or timestamps. Preserve exact spoken wording. For measured timing, use timing: "manual" and relative ordered captionCues; timings sum to the actual recording length. If timing is estimated, say so. Upload the voice separately in the app.
+3. Choose approved presets, actions, environments and props from MASTER-PROMPT.md; do not invent IDs. School scenes use school uniforms and casual scenes use appropriate clothing. Preserve hair, face, colors and identity. The art stays round-headed, oblong-bodied and stick-limbed.
+4. Return a complete valid JSON story for Add/Paste Story, then Generate Animation. Use the built-in music and SFX controls in the app; no invented soundtrack JSON fields.
+5. Check facial expressions, prop continuity, paths, camera framing and voice timing. Export vertical 1080x1920 with a 60 FPS capture target. MP4 when browser supports it; otherwise WebM fallback. Actual browser speed is hardware-dependent.
+
+## Directing
+- 24 approved presets × 8 directions. facing: front, front_right, right, back_right, back, back_left, left, front_left, auto. ageStyle: child, teen, young_adult, adult, senior. turnTo changes heading during a shot.
+- walk/run/walk_talk plus movement.from/to/duration/delay moves the actor spatially and preserves the final position in a continuous scene. Set position for intentional new placement. Coordinates in 540x960 logical pixels, feet at the base; avoid actors, walls and furniture. Avoidance is basic and limited to explicit floor props and stationary actors, not all environment geometry.
+- Use restrained facial and body motion. Narrator is off-screen; assign named speaker for spoken dialogue. Listener reactions can use nod, shake or idle.
+- Use wide, slow_zoom, push, pull, pan_left/right, tilt_up/down or the actor's exact name. Compatible dialogue cuts blend framing; hardCut:true deliberately disables smoothing. cameraFollow:true tracks locomotion. feet, object and phone_screen are intentional cutaways.
+- Use text_phone + hold:"phone" for text messages, phone for calls only, camera:"phone_screen" with phoneMessage:{sender,text} to show the text, sit_laugh for seated laughter.
+- Maintain props across adjacent shots. Set props.type/x/y/scale for furniture and grounded objects, hold for hand-held items. For give/receive use two front-facing actors and only one giver holding the prop.
+- Use appropriate light/weather, without random foreground clutter. Use explicit animals, vehicles or effects only for story needs and safe placement. Automatic background objects may already be present.
+- Use built-in Random/Warm moments/Quiet reflection/Off soundtrack controls, automatic ambience and action SFX. Existing user audio is not changed. No new audio asset is needed.
+- Default website demo remains the six-second voice sample. Load longer showcase JSON manually.
+
+## Valid example (illustrative timings)
+```json
+{
+  "title": "Sa Parke",
+  "subtitleMode": "chunk",
+  "characters": {"Nico": {"preset": "ls_casual_male"}},
+  "scenes": [
+    {
+      "place": "park",
+      "seconds": 3,
+      "light": "afternoon",
+      "weather": "clear",
+      "speaker": "Narrator",
+      "cast": [{"name": "Nico", "action": "walk", "movement": {"from": [85, 720], "to": [300, 720], "duration": 3}}],
+      "camera": "wide",
+      "text": "Naglakad si Nico sa parke."
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "light": "afternoon",
+      "weather": "clear",
+      "speaker": "Nico",
+      "cast": [{"name": "Nico", "action": "text_phone", "hold": "phone", "emotion": "happy"}],
+      "camera": "Nico",
+      "text": "May bagong mensahe."
+    },
+    {
+      "place": "park",
+      "seconds": 2,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "phone_screen",
+      "phoneMessage": {"sender": "Kaibigan", "text": "Nandito na ako."},
+      "light": "afternoon",
+      "weather": "clear",
+      "text": "Nandito na ako."
+    }
+  ]
+}
+```
+
+For the complete registered lists (61 places, 100 props, 24 approved presets, 12 animals, 10 vehicles, 14 effects, 38 actions, 16 emotions including aliases), consult MASTER-PROMPT.md. All locations use pre-baked perspective 3D scenes with 2.5D characters and live overlays; not a live mesh-based character rig. Voice energy controls mouth opening, not linguistic lip sync. Do not claim device-specific performance without testing.

@@ -1,0 +1,68 @@
+Phase 11 verification (local offscreen engine / mocked audio scheduling / independent FFmpeg encoding)
+
+=== reg8 ===
+PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and six-second startup unchanged
+PASS showcase 0 20.52 ms/frame local offscreen
+PASS showcase 1 9.10 ms/frame local offscreen
+PASS showcase 2 8.14 ms/frame local offscreen
+PASS showcase 3 11.70 ms/frame local offscreen
+PASS showcase 4 4.27 ms/frame local offscreen
+PASS showcase 5 0.78 ms/frame local offscreen
+PASS showcase 6 4.25 ms/frame local offscreen
+PASS showcase 7 8.27 ms/frame local offscreen
+PASS showcase 8 2.27 ms/frame local offscreen
+PASS showcase 9 1.88 ms/frame local offscreen
+PASS one prop in give/receive; midpoint grip displacement 0.000 px
+PASS 1080x1920 composition; MP4 encoding not tested
+PASS legacy character and object camera, explicit coordinates accepted
+
+=== reg9 ===
+PASS 22 unique animated animal/vehicle renders
+PASS alternating gait phase, stance support and direction
+PASS 14 distinct nonempty effect renders
+PASS 16 full scene compositions, zero live WebGL
+PASS 38 actions, 16 base emotions, 24 approved character presets
+PASS 1080x1920 compositor; actual MP4 encoding and live browser FPS not tested
+
+=== reg10 ===
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
+
+=== stable-final ===
+PASS reload initializes single 6s demo, zero background canvas bakes or GL calls
+PASS 61 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 14.79 ms; 6045 sampled colors
+PASS 120 preview frames: 19.39 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS capture request preserved (actual encode not verified)
+
+=== phase11-final ===
+location 1 karinderya
+location 11 classroom
+location 21 beach
+location 31 bookstore
+location 41 town_plaza
+location 51 playground
+location 61 underwater
+PASS all 61 locations, bounded plate cache; local first-frame median 28.7 ms, p95 62.1 ms
+PASS named-camera preserves both actors; compatible cuts start from exact previous framing; hardCut override
+PASS manual scene and phrase cue retiming, exact shot boundaries
+PASS 240s story schedules 42 initial audio nodes (18s window); extension has no duplicate nodes
+encoded frame 1
+encoded frame 61
+encoded frame 121
+encoded frame 181
+encoded frame 241
+encoded frame 301
+PASS real MP4 H.264 + AAC, 1080x1920, 60/1 FPS, 360 frames, 6.000s, encoded in 49.0s; offscreen FFmpeg, not browser MediaRecorder
+
+=== ffprobe ===
+{"codec_type": "video", "codec_name": "h264", "width": 1080, "height": 1920, "avg_frame_rate": "60/1", "nb_frames": "360", "duration": "6.000000"}
+{"codec_type": "audio", "codec_name": "aac", "avg_frame_rate": "0/0", "nb_frames": "142", "duration": "6.000000"}
+
+Browser/MediaRecorder, real-device FPS, refresh behavior, full audio mix and all combinations are not verified. No separate video supplied.

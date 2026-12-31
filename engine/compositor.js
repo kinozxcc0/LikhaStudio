@@ -16,21 +16,31 @@ function footsteps(p){
  }
  
 let lastPrefetchedShot=-1,lastPrefetchedQuality=false;
+function shotIndexAt(sec){let lo=0,hi=shots.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(shots[mid].end>sec)hi=mid;else lo=mid+1}return lo}
+function prepareScenePlate(r){const look=getSkyLook(r.light,r.weather),world=STREET_WORLD.has(r.place)?STREET_WORLD:ROOM_WORLD.has(r.place)?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;return plate(r.bgKey,()=>{skyBakeLook=look;if(STABLE_PLATES.paint(r,look))return;if(world)world.paint(r,look);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)})}
+let warmToken=0;
+function schedulePlateWarm(i){
+ const token=++warmToken,quality=exportQuality,activeShots=shots,cur=shots[i];let next=null;
+ for(let j=i+1;j<Math.min(shots.length,i+5);j++){if(shots[j].bgKey!==cur.bgKey){next=shots[j];break}}
+ if(!next||cache.has(next.bgKey))return;
+ STABLE_PLATES.prefetch(next);
+ const warm=()=>{if(token!==warmToken||activeShots!==shots||quality!==exportQuality||cache.has(next.bgKey))return;const e=STABLE_PLATES.request(next);if(e&&!e.ready&&!e.failed)return;prepareScenePlate(next)};
+ // Never dispatch a heavy synchronous custom-sign bake from the animation frame itself.
+ if(typeof requestIdleCallback==='function')requestIdleCallback(warm,{timeout:900});
+}
 function paintFrame(sec,forced){
  syncRenderScale();
  const fw=Math.round(1080*renderScale),fh=Math.round(1920*renderScale);if(canvas.width!==fw||canvas.height!==fh){canvas.width=fw;canvas.height=fh}
- t=min(total,max(0,sec));tl.seek(t,false);let i=shots.findIndex(r=>r.end>t);if(i===-1)i=shots.length-1;
+ t=min(total,max(0,sec));tl.seek(t,false);let i=shotIndexAt(t);
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds);
- const shotCam={...cam};
  const poses=r.layout.map(a=>motionPose(a,r,t,p));
- const focused=poses.find(a=>a.name===r.camera),tracked=focused&&(focused.tracked||focused.motionActive)||r.cameraFollow&&poses.find(a=>a.motionActive);
- if(tracked){const a=focused||poses.find(a=>a.motionActive);shotCam.pos=270-a.x;shotCam.dip+=(716-a.y)*shotCam.zoom;}
+ const shotCam=smoothShotCamera(r,t,cam,poses);
  const z=shotCam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
  const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;
- if(i!==lastPrefetchedShot||exportQuality!==lastPrefetchedQuality){lastPrefetchedShot=i;lastPrefetchedQuality=exportQuality;STABLE_PLATES.prefetch(r,shots[i+1])}
- plate(r.bgKey,()=>{skyBakeLook=skyLook;if(STABLE_PLATES.paint(r,skyLook))return;if(world)world.paint(r,skyLook);else stall(r.place,r.signboard,r.light);sceneFinish(r.place)});
+ if(i!==lastPrefetchedShot||exportQuality!==lastPrefetchedQuality){lastPrefetchedShot=i;lastPrefetchedQuality=exportQuality;STABLE_PLATES.prefetch(r,shots[i+1]);schedulePlateWarm(i)}
+ prepareScenePlate(r);
  if(!world&&!indoor)plate('sky',sky); // R4 worlds have no compulsory foreground geometry.
  c.setTransform(canvas.width/540,0,0,canvas.height/960,0,0);c.lineJoin=c.lineCap='round';
  function layer(key,depth){
@@ -55,8 +65,10 @@ function paintFrame(sec,forced){
  analyser.getByteTimeDomainData(bins);let sum=0;for(const n of bins)sum+=(n-128)**2;
  a=s(Math.sqrt(sum/bins.length)/14)
  }
+ if(a==null&&voiceOn)a=voiceEnvelopeAt(t);
  if(a==null)a=.22+.78*abs(sin(14*t)*cos(4*t));
  if(voiceOn&&t>=audio.duration)a=0;
+ if(r.speaker==='Narrator')a=0;
  if(r.camera==='feet')footsteps(p);
  else if(!['object','phone_screen'].includes(r.camera))at(270+shotCam.pos*z,472+shotCam.dip,()=>{
  if(r.props?.length)furniture(r.props,r,t,p,false,false,'ground');

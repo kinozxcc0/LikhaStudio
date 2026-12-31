@@ -17,21 +17,25 @@ function step(){
  if(!playing)return;
  let now=(performance.now()-zero)/1000;
  if(voiceOn){now=audio.ended?total:audio.currentTime;zero=performance.now()-1000*now}
- const begin=performance.now();paintFrame(now);
+ const begin=performance.now();paintFrame(now);if(ac&&hasMix()&&!audio.seeking)BUILTIN_AUDIO.tick(now);
  if(!recording){const cost=performance.now()-begin;slowFrames=cost>25?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>=10){previewCap=Math.min(previewCap,renderScale>.5?.5:.375);slowFrames=0}}
  if(t>=total){stop();if(recording)finish(false);return}
  raf=requestAnimationFrame(step)
 }
-async function start(v){
+async function start(v,opts={}){
  if(voiceLoading){msg('Wait for the voice-over to finish syncing.');return}
- stop();msg();const rev=startRevision;v=v>=total?0:v;const at=Math.max(0,shots.findIndex(r=>r.end>v));
+ stop();msg();const rev=startRevision;v=v>=total?0:v;const at=shotIndexAt(v);
  const soundReady=hasMix()?sound().then(()=>null,e=>e):Promise.resolve(null);
  await STABLE_PLATES.prepare(shots[at],shots[at+1]);if(rev!==startRevision)return;paintFrame(v);
  const soundError=await soundReady;if(rev!==startRevision)return;
- if(soundError){msg('Audio initialization failed. '+soundError.message);if(recording)finish(true);return}
+ if(soundError){msg('Audio initialization failed. '+soundError.message);if(recording)finish(true);return false}
+ if(ac&&hasMix())BUILTIN_AUDIO.prime(v);if(rev!==startRevision)return false;
+ if(voiceOn&&audio.readyState<3){await Promise.race([new Promise(done=>audio.addEventListener('canplay',done,{once:true})),new Promise(done=>setTimeout(done,1400))]);if(rev!==startRevision)return false}
+ opts.beforeStart?.();
  if(voiceOn&&v<audio.duration){
- try{audio.currentTime=v;await audio.play()}catch(e){msg('Audio playback failed. '+e.message);if(recording)finish(true);return}}
- zero=performance.now()-1000*v;playing=true;cueBeds(v);$('playText').textContent='Pause';$('play').dataset.playing='true';step()
+ try{audio.currentTime=v;await audio.play()}catch(e){if(rev===startRevision){msg('Audio playback failed. '+e.message);if(recording)finish(true)}return false}}
+ if(rev!==startRevision){if(!playing)audio.pause();return false}
+ zero=performance.now()-1000*v;playing=true;cueBeds(v);$('playText').textContent='Pause';$('play').dataset.playing='true';step();return true
 }
 function generate(play=false,paint=true){
  clearTimeout(pending);highlight();try{const next=take();dropSample(next);data=next;build(play?false:paint);msg();codeState();if(play)start(0);return true}catch(e){codeState(e.message);return false}
@@ -41,7 +45,7 @@ function dropSample(next){
 }
 function setAudio(url,name,deferPaint=false){
  const version=++revision,file=typeof url!=='string'?url:null;
- sampleOn=typeof url==='string';voiceLoading=!!url;align=null;
+ sampleOn=typeof url==='string';voiceLoading=!!url;align=null;voiceEnvelope=null;
  stop();voiceOn=false;audio.onloadedmetadata=audio.onerror=null;
  audio.removeAttribute('src');$('audioName').textContent=name;$('duration').textContent='';msg();syncUI();
  if(voiceURL){URL.revokeObjectURL(voiceURL);voiceURL=null}
@@ -56,9 +60,12 @@ function setAudio(url,name,deferPaint=false){
  if(!Number.isFinite(audio.duration)||audio.duration<=0){audio.onerror();return}
  $('duration').textContent=fmt(audio.duration);
  let gaps=null;
- if(file)try{gaps=await pauses(file)}catch{}
+ try{
+ if(!file&&url===SHORT_VOICE_URL){gaps=SHORT_VOICE_PROFILE.gaps.slice();gaps.ranges=SHORT_VOICE_PROFILE.ranges;gaps.envelope=Float32Array.from(SHORT_VOICE_PROFILE.envelope)}
+ else{const source=file||await (await fetch(url)).blob();gaps=await pauses(source,audio.duration)}
+ }catch{}
  if(version!==revision)return;
- align=gaps;voiceLoading=false;voiceOn=true;syncUI();build(!deferPaint||$('startupPoster').hidden===true)
+ align=gaps;voiceEnvelope=gaps?.envelope||null;voiceLoading=false;voiceOn=true;syncUI();build(!deferPaint||$('startupPoster').hidden===true)
  };
  audio.src=url
 }
