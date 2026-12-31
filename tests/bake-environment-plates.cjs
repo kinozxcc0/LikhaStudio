@@ -20,7 +20,7 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 
 (async()=> {
 const dir=path.resolve(root,'assets/environments/baked');fs.mkdirSync(dir,{recursive:true});
-const native=process.argv[3],ids=run('ALL_PLACES');
+const native=process.argv[3],ids=process.env.ONLY_IDS?process.env.ONLY_IDS.split(','):run('ALL_PLACES');
 for(const id of ids){
  context.nativeWorld=await loadImage(path.join(native,id+'.png'));context.loc=id;
  const baked=run(`(()=>{REAL_WORLD.render=(faces)=>{if(!faces.length)return false;c.drawImage(nativeWorld,-165,0,870,960);return true};REAL_WORLD.mode=()=> 'webgl';cache.clear();renderScale=1;let r={place:loc,light:'day',weather:'clear'};let world=STREET_WORLD.has(loc)?STREET_WORLD:ROOM_WORLD.has(loc)?ROOM_WORLD:NATURE_WORLD;let look=getSkyLook(r.light,r.weather);skyBakeLook=look;plate('offline',()=>{world.paint(r,look);sceneFinish(loc)});return cache.get('offline')})()`);

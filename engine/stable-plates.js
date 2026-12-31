@@ -49,7 +49,7 @@ const STABLE_PLATES=(()=>{
   // Small animated pan keeps the cloud layer from looking completely static.
   const x=Math.sin(t*.045)*8-(cam?.pos||0)*.12;c.drawImage(e.img,-18+x,-10,576,984);return true
  }
- function needsSky(r){return r&&(!SKY_INDOOR.has(r.place)||ROOM_WORLD.facades.has(r.place))}
+ function needsSky(r){return r&&(NATURE_WORLD.has(r.place)?!NATURE_WORLD.interiors.has(r.place):!SKY_INDOOR.has(r.place)||ROOM_WORLD.facades.has(r.place))}
  function prefetch(r,next){request(r);if(next)request(next);if(needsSky(r))skyRequest(getSkyLook(r.light,r.weather));if(needsSky(next))skyRequest(getSkyLook(next.light,next.weather))}
  async function prepare(r,next){prefetch(r,next);const e=request(r),s=needsSky(r)?skyRequest(getSkyLook(r.light,r.weather)):null;const pending=[e,s].filter(x=>x&&!x.ready&&!x.failed);if(pending.length){let timer;await Promise.race([Promise.all(pending.map(x=>x.promise)),new Promise(resolve=>timer=setTimeout(resolve,1800))]);clearTimeout(timer)}}
  return {paint,sky,prefetch,prepare,request,eligible};

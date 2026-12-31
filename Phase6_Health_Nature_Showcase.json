@@ -1,0 +1,305 @@
+{
+  "title": "Likha Studio \u2014 Phase 6 Health and Nature",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    },
+    "Nurse": {
+      "preset": "ls_nurse"
+    },
+    "Visitor": {
+      "preset": "ls_basic_tee"
+    }
+  },
+  "scenes": [
+    {
+      "place": "clinic",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nurse",
+        "Visitor"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Clinic"
+    },
+    {
+      "place": "hospital",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nurse",
+        "Visitor"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Hospital"
+    },
+    {
+      "place": "hospital_ward",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nurse",
+        "Visitor"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Hospital Ward"
+    },
+    {
+      "place": "hospital_corridor",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nurse",
+        "Visitor"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Hospital Corridor"
+    },
+    {
+      "place": "beach",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Beach"
+    },
+    {
+      "place": "farm",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Farm"
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Park"
+    },
+    {
+      "place": "forest",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Forest"
+    },
+    {
+      "place": "mountain",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Mountain"
+    },
+    {
+      "place": "riverside",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Riverside"
+    },
+    {
+      "place": "fishing_dock",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Fishing Dock"
+    },
+    {
+      "place": "rice_field",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Rice Field"
+    },
+    {
+      "place": "garden",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Garden"
+    },
+    {
+      "place": "countryside",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Countryside"
+    },
+    {
+      "place": "waterfall",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Waterfall"
+    },
+    {
+      "place": "lake",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Lake"
+    },
+    {
+      "place": "coast",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Coast"
+    },
+    {
+      "place": "playground",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Playground"
+    },
+    {
+      "place": "campground",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Campground"
+    }
+  ]
+}
