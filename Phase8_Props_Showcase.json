@@ -1,0 +1,215 @@
+{
+  "title": "Likha Studio — Phase 8 Props Showcase",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "karinderya",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "sit"
+        },
+        {
+          "name": "Lia",
+          "action": "sit"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Pagkain sa mesa",
+      "props": [
+        "table",
+        "meal",
+        "adobo",
+        "cup"
+      ]
+    },
+    {
+      "place": "library",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "sit"
+        },
+        {
+          "name": "Lia",
+          "action": "sit"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Mga libro at notebook",
+      "props": [
+        "table",
+        "book",
+        "notebook",
+        "pencil"
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "give",
+          "hold": "medal"
+        },
+        {
+          "name": "Lia",
+          "action": "receive"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Iniabot ang medal"
+    },
+    {
+      "place": "house",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "sweep",
+          "hold": "stick_broom"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Walis tingting"
+    },
+    {
+      "place": "living_room",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Lia",
+          "action": "hold",
+          "hold": "guitar"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Guitar at bentilador",
+      "props": [
+        "electric_fan"
+      ]
+    },
+    {
+      "place": "bedroom",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Kama at TV",
+      "props": [
+        "bed",
+        "tv"
+      ]
+    },
+    {
+      "place": "cemetery",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Lapida at kandila",
+      "props": [
+        "tombstone",
+        "candle"
+      ]
+    },
+    {
+      "place": "fishing_dock",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "hold",
+          "hold": "paddle"
+        },
+        {
+          "name": "Lia",
+          "action": "hold",
+          "hold": "fishing_net"
+        }
+      ],
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Paddle, lambat at timba"
+    },
+    {
+      "place": "fishing_dock",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Timba",
+      "props": [
+        "pail"
+      ]
+    },
+    {
+      "place": "living_room",
+      "seconds": 3,
+      "speaker": "Narrator",
+      "cast": "none",
+      "camera": "wide",
+      "emotion": "calm",
+      "action": "idle",
+      "light": "day",
+      "weather": "clear",
+      "text": "Sofa at cake",
+      "props": [
+        "sofa",
+        "cake"
+      ]
+    }
+  ]
+}

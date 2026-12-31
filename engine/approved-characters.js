@@ -157,9 +157,9 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  if(outfit==='sweater'){for(let k=-5;k<=5;k++){let x=k*.027;line(x,.972,x,.998,dark,.003,.083);line(x,1.493,x,1.514,dark,.003,.091);}line(-.15,1.006,.15,1.006,dark,.008);}
  if(outfit==='hoodie'){neck();pocket(0,1.09,.13,.060,tone(shirt,.85));for(let k of [-1,1])line(k*.05,1.48,k*.06,1.29,lit,.005);}
 
- const twoHand=person.hold&&['sign','laptop','meal','plate','pot','book','lunchbox','adobo'].includes(person.hold)&&action!=='give';
- const transfer=r.layout.length===2&&r.layout.find(q=>q.action==='give'&&q.hold),exchange=transfer&&r.layout.some(q=>q.action==='receive'&&!q.hold);
- const carried=exchange&&action==='give'?(p<.5?person.hold:null):exchange&&action==='receive'?(p>=.5?transfer.hold:null):person.hold;
+ const exchange=handoverTarget(person,r,p);
+ const twoHand=person.hold&&PROP_TWO_HAND.has(person.hold)&&!['give','receive'].includes(action);
+ const carried=exchange?(exchange.carried?exchange.id:null):person.hold;
  const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
  let hands=[];
  for(const side of [-1,1]){
@@ -173,15 +173,16 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   else if(action==='cross'){hx=-side*.12;hy=1.22;}
   else if(action==='comfort'||action==='knock'){if(right){hx=.58;hy=1.36+.03*pulse;}}
   else if(action==='shrug'||action==='jump'||action==='dance'){hx=side*.48;hy=1.36+.09*pulse;}
-  else if(action==='sweep'){hx=side*.10+.13*pulse;hy=1.04+side*.05;}
+  else if(action==='sweep'){hx=(right?.49:.32)+.04*pulse;hy=right?.82:1.03;}
+  else if(held==='guitar'&&twoHand){hx=right?.27:-.20;hy=right?1.33:1.08;}
   else if(['type','write','read','count','text_phone'].includes(action)||twoHand){hx=side*.10+.012*pulse;hy=1.20+.02*sin(local*9+side);}
   else if(action==='sleep'){hx=side*.08+.12;hy=1.54;}
   else if(action==='cook'&&right){hx=.28+.12*pulse;hy=1.14+.05*cos(local*5);}
   else if(['eat','drink'].includes(action)&&right){hx=.25-.11*cycle;hy=1.15+.45*cycle;}
   else if(action==='phone'&&right){hx=.33;hy=1.74;}
   else if(action==='think'&&right){hx=.11;hy=1.55;}
-  else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;}
-  else if(held&&right){hx=.34;hy=1.14;}
+  else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;if(exchange){hx=mix(hx,exchange.x/scale,exchange.blend);hy=mix(hy,-exchange.y/scale+.035-bob-hop+sitDrop,exchange.blend)}}
+  else if(held&&right){const tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(held);hx=tall?.49:.34;hy=tall?.88:1.14;}
   else if(talk&&right){hx=.34+.14*cycle;hy=1.12+.12*strength*beat;}
   else if(mood==='sad'||mood==='shy'){hx=side*.14;hy=1.10;}
   const dx=hx-sx,dy=hy-sy,len=Math.max(.001,Math.hypot(dx,dy)),bend=Math.sqrt(Math.max(.002,.274**2-(len*.5)**2));
@@ -242,8 +243,9 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  }
  c.restore();
  if(held){const a=hands[1],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?0:a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy;
-  c.save();c.translate(x+(person.left?-1:1)*hx*scale,y-(hy-.035+bob+hop-sitDrop)*scale);if(person.left)c.scale(-1,1);
-  const propScale=k*size*(held==='phone'?.67:held==='broom'?1.45:.72);at(0,0,()=>item(held,t,r.signboard||undefined),0,propScale);c.restore();
+  c.save();c.translate(x+(person.left?-1:1)*hx*scale,y-(hy-.035+bob+hop-sitDrop)*scale);
+  const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?(hy-.035+bob+hop-sitDrop)*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);at(0,0,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
+  const handDot=(xx,yy)=>{c.beginPath();c.ellipse(xx,yy,3.2*k,3.7*k,0,0,TAU);c.fillStyle=ink;c.fill()};if(!center)handDot(0,0);else for(const h of hands)handDot((person.left?-1:1)*(h.hx-hx)*scale,-(h.hy-hy)*scale);c.restore();
  }
  };
 })();

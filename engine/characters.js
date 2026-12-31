@@ -75,7 +75,8 @@ const person=r.layout.find(v=>v.name===name),{girl,phase,skin,cloth,action,outfi
  }
  drawPortrait(person,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge);
 const cycle=(1-cos(t*4+phase))/2, pulse=sin(t*6+phase),ease=s(p*2.5),grip=person.hold;
-const twoHand=grip&&['sign','laptop','meal','plate','pot','book','lunchbox','adobo'].includes(grip)&&action!=='give';
+const exchange=handoverTarget(person,r,p);
+const twoHand=grip&&PROP_TWO_HAND.has(grip)&&!['give','receive'].includes(action);
 const joints=[];
 for(const d of [-1,1]){
  const right=d===1, ax=d*36,ay=-178;
@@ -95,7 +96,7 @@ for(const d of [-1,1]){
  else if(action==='shrug'||(wow||laugh)&&!grip){x=d*(action==='shrug'?83:wow?43:23);y=(action==='shrug'?-190:wow?-214:-176)+4*sin(t*11);hand=action==='shrug'?'open':'fist'}
  else if(action==='clap'){x=d*(9+37*abs(sin(t*6)));y=-164+4*pulse;hand='hand'}
  else if(action==='dance'||action==='jump'){x=d*73;y=-184+32*sin(t*7+d);hand='open'}
- else if(action==='sweep'){x=d*26+21*pulse;y=-121+d*15}
+ else if(action==='sweep'){x=(right?73:50)+6*pulse;y=right?-105:-135}
  else if(action==='type'||action==='write'){x=d*22+4*pulse;y=-125+6*sin(t*14+d)}
  else if(action==='sleep'){x=d*12+23;y=-203+bounce}
  else if(action==='cook'&&right){x=48+26*sin(t*4);y=-139+12*cos(t*4)}
@@ -103,10 +104,11 @@ for(const d of [-1,1]){
  else if(action==='drink'&&right){x=48-24*cycle;y=-135-64*cycle}
  else if(action==='text_phone'){x=right?22:-15;y=-152+(right?0:3*sin(t*5));hand='fist'}
  else if((action==='phone'||action==='think')&&right){x=action==='phone'?65:19;y=action==='phone'?-221:-191+2*pulse}
- else if((action==='give'||action==='receive')&&right){x=57+(person.girl?66:62)*sin(PI*p);y=-135-22*sin(PI*p);hand='open'}
+ else if((action==='give'||action==='receive')&&right){x=57+(person.girl?66:62)*sin(PI*p);y=-135-22*sin(PI*p);if(exchange){x=mix(x,exchange.x/(k*(person.bodyWidth||1)),exchange.blend);y=mix(y,(exchange.y+up*k*(person.bodyHeight||1))/(k*(person.bodyHeight||1)),exchange.blend)}hand='open'}
+ else if(grip==='guitar'&&twoHand){x=right?38:-30;y=right?-165:-136}
  else if(twoHand||action==='read'||action==='hold'&&!grip){x=d*(grip==='sign'?53:32);y=-141+4*bounce}
  else if(action==='count'){x=d*21+(right?14*pulse:0);y=-138+(right?13*cycle:0)}
- else if(grip&&right){x=63+4*pulse;y=grip==='bayong'?-105:-153+6*bounce}
+ else if(grip&&right){let tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(grip);x=tall?82:63+4*pulse;y=tall?-110:grip==='bayong'?-105:-153+6*bounce}
  else if(action==='talk'&&right&&!sad){x=59+18*cycle;y=-128-41*beat+9*pulse;hand='open'}
  else if(shy||sad){x=d*14;y=-132+4*bounce}
  else if(!right&&girl){x=-36;y=-132}
@@ -118,18 +120,16 @@ for(const d of [-1,1]){
  joints.push({x,y,hand,d})
 }
 const {x:hx,y:hy}=joints[1];
-const transfer=r.layout.length===2&&r.layout.find(q=>q.action==='give'&&q.hold);
-const exchange=transfer&&r.layout.some(q=>q.action==='receive'&&!q.hold);
-const carried=exchange&&action==='give'?(p<.5?grip:null):exchange&&action==='receive'?(p>=.5?transfer.hold:null):grip;
+const carried=exchange?(exchange.carried?exchange.id:null):grip;
 const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
 if(held){
- const lift=held==='bayong'?22:held==='cup'?-1:held==='phone'?-9:0;
+ const lift=0;
  const center=twoHand||['read','type','count','text_phone'].includes(action);
- const roll=action==='cook'?PI+sin(t*4)*.4:action==='drink'?-.56*cycle:action==='eat'?-.7:action==='sweep'?-.32+pulse*.32:.055*pulse;
+ const roll=action==='cook'?PI+sin(t*4)*.4:action==='drink'?-.56*cycle:action==='eat'?-.7:action==='sweep'?0:.055*pulse;
  at(center?0:hx,hy+lift,()=>{
- if(person.left&&['sign','money'].includes(held))c.scale(-1,1);
- item(held,t,r.signboard||undefined)
- },roll,held==='sign'?1.15:held==='broom'?1.75:held==='tissue'?.55:action==='text_phone'?1.14:.88)
+ if(person.left)c.scale(-1,1);
+ propArtAt(held,t,r.signboard||undefined,'grip')
+ },exchange?0:held==='guitar'?.82:roll,action==='sweep'&&['broom','stick_broom'].includes(held)?(-hy+up)/(propSprite(held).bottom+13):propGripScale(held))
 }
 for(const {x,y,hand,d} of joints){
  at(x,y,()=>{

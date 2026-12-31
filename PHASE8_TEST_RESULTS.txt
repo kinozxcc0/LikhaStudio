@@ -1,0 +1,29 @@
+PHASE 8 local verification
+PASS 100 unique non-empty prop sprites, bounded lazy cache; all 61 place IDs and six-second startup unchanged
+PASS showcase 0 14.89 ms/frame local offscreen
+PASS showcase 1 13.78 ms/frame local offscreen
+PASS showcase 2 8.14 ms/frame local offscreen
+PASS showcase 3 5.92 ms/frame local offscreen
+PASS showcase 4 3.34 ms/frame local offscreen
+PASS showcase 5 1.21 ms/frame local offscreen
+PASS showcase 6 3.54 ms/frame local offscreen
+PASS showcase 7 8.75 ms/frame local offscreen
+PASS showcase 8 1.07 ms/frame local offscreen
+PASS showcase 9 2.42 ms/frame local offscreen
+PASS one prop in give/receive; midpoint grip displacement 0.000 px
+PASS 1080x1920 composition; MP4 encoding not tested
+PASS legacy character and object camera, explicit coordinates accepted
+PASS default one scene / 6.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 6-second story
+PASS 1080x1920 canvas, 60 FPS capture setting unchanged
+PASS reload initializes single 6s demo, zero background canvas bakes or GL calls
+PASS 61 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 37.45 ms; 6037 sampled colors
+PASS 120 preview frames: 19.35 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS capture request preserved (actual encode not verified)
+PASS Phase 7 place ID list and 88 original prop IDs preserved in original order. faces.js, audio-sync.js, builtin-audio.js, exporter.js, playback.js, stable-plates.js, environment-samples.js, index.html and demo-voice.wav byte-identical to Phase 7.
+Not tested: browser refresh/playback performance on user hardware, MP4 file encoding, full historical suite, all action/camera/placement combinations. No guaranteed 60 FPS claim.

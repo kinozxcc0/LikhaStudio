@@ -1,10 +1,12 @@
 function layout(r,focus){
  const list=focus?r.people.filter(a=>a.name===r.camera):r.people,n=list.length;
  const rows=n<=3?1:n<=8?2:3,cols=Math.ceil(n/rows);
+ const giver=n===2&&list.find(a=>a.action==='give'&&a.hold);
+ const exchange=giver&&list.some(a=>a.action==='receive'&&(!a.hold||a.hold===giver.hold));
  const k=n<3?1:n===3?.78:n<=4?.72:n<=6?.64:n<=8?.54:.46;
  return list.map((person,i)=>{
  const row=Math.floor(i/cols),count=min(cols,n-row*cols),depth=rows-1-row;
- const x=270+(i%cols-(count-1)/2)*(count===1?0:count===2?238:count===3?174:129);
+ const x=270+(i%cols-(count-1)/2)*(count===1?0:count===2?(exchange?136:238):count===3?174:129);
  const left=x===270?person.left:x>270;
  return {...person,left,x,y:716-depth*(k*347+4),k:k*(person.girl?.965:1)*(1-depth*.042)}
  })

@@ -97,7 +97,7 @@ const take=(src=$('code').value)=>{
  action:v.action??(active?r.action:'idle'),emotion:v.emotion??(active?r.emotion:r.emotion==='sad'?'sad':'calm')}
  });
  const carrier=r.people.find(q=>['hold','give'].includes(q.action)&&!q.hold);
- if(carrier&&r.props?.length===1&&typeof r.props[0]==='string'&&objects.includes(r.props[0])&&r.camera!=='object'){
+ if(carrier&&r.props?.length===1&&typeof r.props[0]==='string'&&objects.includes(r.props[0])&&!PROP_FIXTURE.has(r.props[0])&&r.camera!=='object'){
  carrier.hold=r.props[0];r.props=[]
  }
  if(speaker!=='Narrator'&&!names.has(speaker))err('Include the speaker in cast or use Narrator.');

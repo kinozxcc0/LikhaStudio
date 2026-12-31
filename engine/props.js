@@ -25,7 +25,7 @@ function item(v,time=0,title='LUTONG MIGUEL'){
   oval(30,1,9,5,'#84a87a','#596d42',1);return
  }
 
- if(detailedProp(v,time)||drawExtraProp(v,time))return;
+ if(phase8Prop(v,time,title)||detailedProp(v,time)||drawExtraProp(v,time))return;
  const cream='#fff5d3',gold='#edb456';
  switch(v){
  case 'envelope':case 'letter':
@@ -61,44 +61,79 @@ function item(v,time=0,title='LUTONG MIGUEL'){
  default:smallProp(v)
  }
 }
-function tabletopIds(props){return props.some(o=>['table','rice','soup','pot','plate','meal','adobo','coins'].includes(o.type||o))}
-function sceneChair(x){
- const y=239;
- oval(x,y+4,48,7,'#47253740');
- rect(x-40,48,80,84,'#925a39',5,ink,2);
- for(const d of [-1,1])rect(x+d*32-4,126,8,y-126,'#795136',3,ink,1.5);
- rect(x-47,118,94,16,'#c98b54',4,ink,2)
+// Rasterize only requested props, lazily. Bounds are measured from their alpha
+// channel once, not guessed from a fixed origin or scanned on every frame.
+const PROP_GROUND=new Set(['tombstone','electric_fan','tv','sofa','bed','hospital_bed','wheelchair','iv_stand','bench','door','window','traffic_cone','road_sign','school_board','table','chair','potted_plant','pail','suitcase','broom','stick_broom','paddle','fishing_net']);
+const PROP_FIXTURE=new Set(['tombstone','electric_fan','tv','sofa','bed','hospital_bed','wheelchair','iv_stand','bench','door','window','school_board','table','chair','traffic_cone','road_sign']);
+const PROP_WALL=new Set(['window','school_board','clock','frame']);
+const PROP_FLAT=new Set(['book','notebook','letter','envelope','clipboard','certificate','calendar','money','pencil','coins']);
+const PROP_TWO_HAND=new Set(['sign','laptop','meal','plate','pot','book','lunchbox','adobo','rice','soup','cake','guitar']);
+const PROP_CACHE=new Map(),PROP_LIMIT=32;
+function propSprite(id,title){
+ const key=id+'|'+(['sign','bread','meal'].includes(id)?title||'':'');
+ if(PROP_CACHE.has(key)){let a=PROP_CACHE.get(key);PROP_CACHE.delete(key);PROP_CACHE.set(key,a);return a}
+ const cv=document.createElement('canvas');cv.width=cv.height=640;const ctx=cv.getContext('2d',{alpha:true}),old=c;
+ c=ctx;try{ctx.translate(320,320);ctx.scale(2,2);ctx.lineJoin=ctx.lineCap='round';item(id,0,title)}finally{c=old}
+ const pix=ctx.getImageData(0,0,640,640).data;let l=640,r=0,u=640,b=0;
+ for(let y=0;y<640;y++)for(let x=0;x<640;x++)if(pix[(y*640+x)*4+3]>26){l=Math.min(l,x);r=Math.max(r,x);u=Math.min(u,y);b=Math.max(b,y)}
+ if(r<l||b<u)throw Error('Empty prop artwork: '+id);
+ const crop=document.createElement('canvas');crop.width=r-l+1;crop.height=b-u+1;crop.getContext('2d').drawImage(cv,l,u,crop.width,crop.height,0,0,crop.width,crop.height);
+ const a={canvas:crop,l:(l-320)/2,r:(r-320)/2,top:(u-320)/2,bottom:(b-320)/2};PROP_CACHE.set(key,a);
+ while(PROP_CACHE.size>PROP_LIMIT)PROP_CACHE.delete(PROP_CACHE.keys().next().value);
+ return a
 }
-function furniture(props,r,t,p,objectOnly=false,skipTable=false){
- const list=props.filter(o=>!['chair','table'].includes(o.type||o));
- const tabletop=!objectOnly&&(tabletopIds(props)||skipTable);
- if(tabletop&&!skipTable){
- oval(0,247,206,13,'#47253738');
- for(const d of [-1,1]){
-   rect(d*174-8,147,17,96,'#75452c',4,ink,2);
-   rect(d*145-5,147,10,84,'#895f40',3,ink,1.3);
+function propArtAt(id,t,title,kind='center',flip=false){
+ const a=propSprite(id,title);let gx=0,gy=0;
+ if(kind==='base')gy=a.bottom;
+ if(kind==='grip'){
+  const grip={cup:[30,0],bag:[0,-40],bayong:[0,-40],basket:[0,-40],backpack:[0,-37],suitcase:[0,-36],shopping_bag:[0,-36],pail:[0,-49],broom:[0,-13],stick_broom:[0,-13],guitar:[0,-12],paddle:[0,0],fishing_net:[0,38],medal:[0,-35],umbrella:[0,30],pencil:[0,0],spoon:[0,0],phone:[0,7],plate:[0,8],meal:[0,8],rice:[0,8],adobo:[0,8],soup:[0,10],cake:[0,17],book:[0,12],laptop:[0,18],bottle:[0,2],water_bottle:[0,2]};
+  [gx,gy]=grip[id]||[0,0]
  }
- rect(-198,136,396,28,'#8f502e',5,ink,3);
- rect(-207,106,414,31,'#dc9251',8,'#623526',3);
- line(-199,121,199,121,'#aa693e',2);
+ c.save();if(flip)c.scale(-1,1);c.translate(-gx,-gy);
+ if(id==='electric_fan')item(id,t,title);else c.drawImage(a.canvas,a.l,a.top,a.canvas.width/2,a.canvas.height/2);c.restore();
+ return a
+}
+function propGripScale(id){return ['broom','stick_broom','paddle','fishing_net'].includes(id)?1.15:PROP_GROUND.has(id)? .45:id==='phone'?.65:id==='guitar'?.98:PROP_TWO_HAND.has(id)?.74:.77}
+function exchangePair(r){
+ if(r.layout?.length!==2)return null;
+ const giver=r.layout.find(a=>a.action==='give'&&a.hold),receiver=r.layout.find(a=>a.action==='receive'&&(!a.hold||a.hold===giver?.hold));
+ return giver&&receiver&&giver!==receiver?{giver,receiver,id:giver.hold,x:(giver.x+receiver.x)/2,y:(giver.y+receiver.y)/2-156*Math.min(giver.k,receiver.k),scale:Math.min(giver.k,receiver.k)}:null
+}
+function handoverTarget(person,r,p){
+ const e=exchangePair(r);if(!e||![e.giver.name,e.receiver.name].includes(person.name))return null;
+ return {x:Math.abs(e.x-person.x),y:e.y-person.y,blend:Math.sin(Math.PI*p)**2,scale:e.scale,id:e.id,carried:person.action==='give'?p<.5:p>=.5}
+}
+function tabletopIds(props){return props.some(o=>['table','rice','soup','pot','plate','meal','adobo','coins','cake'].includes(o.type||o))}
+function sceneChair(x,y=244,k=1){
+ at(x,y,()=>{oval(0,2,37,7,'#47253732');propArtAt('chair',0,undefined,'base')},0,k*1.05)
+}
+function furniture(props,r,t,p,objectOnly=false,skipTable=false,layer='all'){
+ const tabletop=!objectOnly&&(tabletopIds(props)||skipTable||ROOM_WORLD.studyPlaces.has(r.place)&&r.layout?.some(a=>['sit','read','write','type','think'].includes(a.action))&&props.some(o=>['book','notebook','pencil','laptop','calculator','clipboard'].includes(o.type||o)));
+ const ground=o=>(PROP_GROUND.has(o.type||o)||PROP_WALL.has(o.type||o))&&!['chair','table'].includes(o.type||o);
+ const list=props.filter(o=>objectOnly||!['chair','table'].includes(o.type||o));
+ const floorList=list.filter(o=>!tabletop||ground(o)),tableList=list.filter(o=>tabletop&&!ground(o));
+ const active=objectOnly?list:layer==='ground'?floorList:layer==='table'?tableList:list;
+ if(!objectOnly&&layer!=='ground'&&tabletop&&!skipTable){
+  oval(0,247,206,13,'#47253738');
+  for(const d of [-1,1]){rect(d*174-8,147,17,96,'#75452c',4,ink,2);rect(d*145-5,147,10,84,'#895f40',3,ink,1.3)}
+  poly([-207,106,185,106,207,121,-185,121],'#d1a371','#623526',2);
+  rect(-198,121,396,28,'#8f502e',5,ink,2);line(-194,128,194,128,'#bd8a59',2)
  }
- // In enhanced rooms, individual place settings follow the actors rather than clustering left.
- const meals=list.filter(o=>['meal','rice','adobo','soup','plate'].includes(o.type||o));
- const splitMeals=skipTable&&r.layout?.length===2&&meals.length===2;
- const studyItems=list.filter(o=>['book','notebook','clipboard','laptop','calculator'].includes(o.type||o));const splitStudy=skipTable&&ROOM_WORLD.studyPlaces.has(r.place)&&r.layout?.length===2&&studyItems.length===2;
- list.forEach((o,j)=>{
- const kind=o.type||o,mealIndex=splitMeals?list.slice(0,j).filter(v=>['meal','rice','adobo','soup','plate'].includes(v.type||v)).length:-1,
- x=o.x!=null?o.x-270:splitStudy&&['book','notebook','clipboard','laptop','calculator'].includes(kind)?r.layout[list.slice(0,j).filter(v=>['book','notebook','clipboard','laptop','calculator'].includes(v.type||v)).length].x-270:splitMeals&&['meal','rice','adobo','soup','plate'].includes(kind)?r.layout[mealIndex].x-270:splitMeals&&['cup','bottle','water_bottle'].includes(kind)?0:(j-(list.length-1)/2)*min(106,348/Math.max(1,list.length)),
- y=o.y!=null?o.y-472:objectOnly?127:tabletop?119:145;
- const k=o.scale??((splitMeals||splitStudy)? .89:min(1.2,3.6/Math.max(1,list.length)));
- // Paper/book assets lie flat on the tabletop, not upright over its front.
- const flat=tabletop&&['book','notebook','letter','envelope','clipboard','certificate','calendar','money','pencil'].includes(kind)&&y>=95&&y<=150;
- if(!tabletop&&['book','notebook'].includes(kind)&&y>195){
-  at(x,y,()=>item(kind,t,o.label||r.signboard||undefined),-.12,k,k*.5)
- }else if(flat){
-  const fy=min(120,max(110,y));
-  at(x,fy+4,()=>oval(0,0,27,5,'#523b293b'),0,k);
-  at(x,fy,()=>item(kind,t,o.label||r.signboard||undefined),0,k,k*.43)
- }else at(x+(o.move==='slide'?(1-p)*94:0),y,()=>item(kind,t,o.label||r.signboard||undefined),0,k)
+ const meals=tableList.filter(o=>['meal','rice','adobo','soup','plate'].includes(o.type||o)),study=tableList.filter(o=>['book','notebook','clipboard','laptop','calculator'].includes(o.type||o));
+ active.forEach((o,j)=>{
+  const id=o.type||o,isFloor=!objectOnly&&(!tabletop||ground(o)),wall=!objectOnly&&PROP_WALL.has(id),group=isFloor?floorList:tableList,
+   split=(meals.length===2&&meals.includes(o)?meals:study.length===2&&study.includes(o)?study:null),
+   title=o.label||r.signboard||undefined;
+  let x=o.x!=null?o.x-270:objectOnly?(j-(active.length-1)/2)*Math.min(118,348/Math.max(1,active.length)):split&&r.layout?.length===2?r.layout[split.indexOf(o)].x-270:!isFloor&&meals.length===2&&['cup','bottle','water_bottle'].includes(id)?0:isFloor&&r.layout?.length?((j%2===0?-1:1)*(196-(Math.floor(j/2)*48))):(group.indexOf(o)-(group.length-1)/2)*Math.min(104,348/Math.max(1,group.length));
+  let k=o.scale??(objectOnly?Math.min(1,3.3/Math.max(1,active.length)):isFloor?PROP_GROUND.has(id)?1.35:.67:split?.89:Math.min(1,3.6/Math.max(1,group.length)));
+  if(isFloor&&o.scale==null&&['door','window','sofa','bed','hospital_bed','tv','school_board'].includes(id))k=1.32;
+  let y=o.y!=null?o.y-472:objectOnly?127:wall?-75:isFloor?244:skipTable?110:117;
+  if(isFloor&&!r.layout?.length&&group.length>1&&o.x==null){x=(group.indexOf(o)-(group.length-1)/2)*Math.min(200,400/Math.max(1,group.length-1));if(group.length===2&&['bed','hospital_bed','sofa'].includes(id))k=Math.min(k,1.15)}
+  if(isFloor&&tabletop&&id==='sofa'&&o.y==null){y=166;k=Math.min(k,1.8);x=0;}
+  if(!isFloor&&meals.length===2&&['cup','bottle','water_bottle'].includes(id)&&o.scale==null)k=.65;
+  x+=o.move==='slide'?(1-p)*94:0;
+  const flat=!objectOnly&&!isFloor&&PROP_FLAT.has(id)&&(o.y==null||y>=95&&y<=150),anchor=o.y!=null||objectOnly||wall?'center':'base';
+  if(!objectOnly&&o.y==null&&!wall){const a=propSprite(id,title),width=(a.r-a.l)*k;oval(x,y+(isFloor?2:1),Math.max(4,width*.47),isFloor?5:2.8,'#44342b28')}
+  at(x,y,()=>propArtAt(id,t,title,anchor),0,k,flat?k*.45:k)
  })
 }
