@@ -1,5 +1,5 @@
 {
-  "title": "Likha Studio — Kamay at langit",
+  "title": "Likha Studio — Langit sa parke",
   "subtitleMode": "none",
   "characters": {
     "Nico": {
@@ -34,12 +34,12 @@
       "cast": [
         {
           "name": "Nico",
-          "action": "knock",
+          "action": "talk",
           "facing": "front",
           "emotion": "happy"
         }
       ],
-      "action": "knock",
+      "action": "talk",
       "seconds": 2,
       "camera": "wide"
     },
@@ -52,12 +52,12 @@
       "cast": [
         {
           "name": "Nico",
-          "action": "point",
+          "action": "nod",
           "facing": "front",
           "emotion": "happy"
         }
       ],
-      "action": "point",
+      "action": "nod",
       "seconds": 2,
       "camera": "wide"
     },
@@ -70,12 +70,12 @@
       "cast": [
         {
           "name": "Nico",
-          "action": "wave",
+          "action": "talk",
           "facing": "front",
           "emotion": "happy"
         }
       ],
-      "action": "wave",
+      "action": "talk",
       "seconds": 2,
       "camera": "wide"
     },
@@ -88,13 +88,12 @@
       "cast": [
         {
           "name": "Nico",
-          "action": "hold",
+          "action": "idle",
           "facing": "front",
-          "emotion": "happy",
-          "hold": "hammer"
+          "emotion": "happy"
         }
       ],
-      "action": "hold",
+      "action": "idle",
       "seconds": 2,
       "camera": "wide"
     }

@@ -162,7 +162,7 @@ for(const d of [-1,1]){
  const dx=x-ax,dy=y-ay,len=max(1,Math.hypot(dx,dy)),bend=Math.sqrt(max(20,44**2-(len*.5)**2));
  const elbow=d*Math.tanh((dy-d*dx-9)/10),mx=(x+ax)*.5+elbow*dy/len*bend,my=(y+ay)*.5-elbow*dx/len*bend;
  poly([ax,ay,mx,my,x,y],null,'#000',6.7);
- joints.push({x,y,hand,d,mx,my})
+ joints.push({x,y,hand,d})
 }
 const {x:hx,y:hy}=joints[1];
 const carried=exchange?(exchange.carried?exchange.id:null):grip;
@@ -176,11 +176,15 @@ if(held){
  propArtAt(held,t,r.signboard||undefined,'grip')
  },exchange?0:held==='guitar'?.82:roll,action==='sweep'&&['broom','stick_broom'].includes(held)?(-hy+up)/(propSprite(held).bottom+13):propGripScale(held))
 }
-for(const {x,y,hand,d,mx,my} of joints){
- const gripping=held&&(d>0||twoHand||['read','type','count','text_phone','sweep'].includes(action));
- const pose=gripping?'grip':d>0&&action==='wave'?'wave':hand==='point'?'point':angry||action==='knock'||action==='run'?'fist':'open';
- const angle=pose==='wave'?.28+.32*pulse:pose==='point'?1.48:gripping?.21*d:Math.atan2(x-mx,my-y);
- at(x,y,()=>{CARTOON_HAND(c,pose,skin);if(gripping)CARTOON_HAND(c,'fingers',skin)},angle,.63*d*(pose==='open'?-1:1),.63)
+for(const {x,y,hand,d} of joints){
+ at(x,y,()=>{
+ oval(0,0,hand==='fist'?8:9,8,'#000');
+ if(hand==='point'){line(2,0,17,-4,'#000',5);line(2,0,4,-9,'#000',4)}
+ if(hand==='open'||hand==='hand'){
+ for(let j=-1;j<=1;j++)line(j*4,-2,j*5,-11-2*(1-abs(j)),'#000',4);
+ line(-5,0,-12,-5,'#000',5)
+ }
+ },hand==='open'?.23*pulse:0,d,1)
 }
  },0,(person.left?-k:k)*(person.bodyWidth||1),k*(person.bodyHeight||1))
 }

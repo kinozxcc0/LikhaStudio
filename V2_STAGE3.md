@@ -1,11 +1,7 @@
-# Likha Studio V2 Stage 3
+# Likha Studio V2 Stage 3 — stick hands and arm motion
 
-Extract over V2 Stage 2 in the directory containing index.html. Merge folders and replace matching files. Keep existing audio, export and other source files. No package installation is required by the website. Reload the page after deployment.
+Extract this single patch into the folder containing index.html over V2 Stage 2 or Stage 3. Merge folders and replace matching files. Refresh the page after deployment.
 
-Use Add/Paste Story with V2_Stage3_Demo.json for a separate silent 10-second gesture test. This optional story replaces your current editor content when applied. The startup story and voice are unchanged.
+This package retains the cartoon sky, restores simple stick hands and uses smooth timed gestures for the approved rig. The mouth still uses audio amplitude. The near arm gradually passes behind the torso during walking turns. The default voice demo remains the original walking route. V2_Stage3_Demo.json is a separate optional sky sample.
 
-The live Canvas renderer projects a stylized sky with three layers of drifting vector clouds. The sun and moon remain fixed in the viewport during the supported camera moves. The character shadow uses the same side as the lighting preset. Park scenes have per-time background renders. Other baked locations keep their original geometry and shadow directions. This does not add a free-orbit 3D camera.
-
-The wrist is the endpoint of the drawn forearm. Intentional arm overlap can occur for crossing, covering, holding and profile poses. The hand shape follows the existing action and character color. Legacy and approved drawings share the same hand artwork.
-
-Run node tests/v2-stage3.cjs with a temporary output directory using @napi-rs/canvas for local development. Verification used offscreen rasterization. Live Chrome performance, WebCodecs output, slow connections and the Vercel deployment were not tested.
+Tests run locally in offscreen Canvas. No live Vercel or Chrome export test. Arm stability uses the built-in demo route. Values measure frame-to-frame changes in wrist velocity, in actor-relative logical units per frame squared, excluding camera transforms. The analysis uses both arms with the sample voice envelope, silence and alternating amplitude. No exporter, codec, mouth sync, music or audio file was replaced.

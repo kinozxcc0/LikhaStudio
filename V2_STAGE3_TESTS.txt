@@ -1,14 +1,89 @@
-stage3
-PASS 5 distinct gesture rasters
-PASS 3 full scenes with deterministic redraw after seek
-PASS 190 action/angle draws without exceptions
-PASS 5 shot JSON, 10 seconds
+base
+{
+  "voice": [
+    {
+      "peak": 6.972992753408682,
+      "at": 1.5333333333333334,
+      "rms": 1.0349638959543577
+    },
+    {
+      "peak": 46.80485112483682,
+      "at": 1.5333333333333334,
+      "rms": 4.636175492108766
+    }
+  ],
+  "quiet": [
+    {
+      "peak": 3.2347900990307026,
+      "at": 3.2333333333333334,
+      "rms": 0.4088043346038899
+    },
+    {
+      "peak": 3.5701607692541804,
+      "at": 3.566666666666667,
+      "rms": 0.4001592966491651
+    }
+  ],
+  "pulse": [
+    {
+      "peak": 19.29170625344775,
+      "at": 8.883333333333333,
+      "rms": 7.6356170098652925
+    },
+    {
+      "peak": 83.31263185022186,
+      "at": 2.816666666666667,
+      "rms": 33.951831177509966
+    }
+  ]
+}
 
-walking-demo
-PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 7.43ms/frame; not browser FPS
+fixed
+{
+  "voice": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "quiet": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "pulse": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ]
+}
+PASS matched wrist coordinates for both arms across 600 frames and three audio inputs
+
+walk
+PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 9.39ms/frame; not browser FPS
 PASS 4 stationary speech arm checks and one-scene startup, no live WebGL
 
-phase10
+dir
 PASS 192 distinct per-preset direction rasterizations (24 x 8)
 PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
 PASS 36 real scene frames, 12 shots, no live WebGL
@@ -16,30 +91,7 @@ PASS deterministic camera tracking repeated frame
 PASS child, teen, adult and senior distinct render
 PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
 
-v2-rig
-PASS 641 consecutive stance samples, maximum world foot anchor drift 0.00e+0 logical px (excludes start/end settling)
-PASS 73 continuous yaw rasterizations from -180 to 180 degrees; no errors
-
-codec-contract
-PASS fixed-frame exporter calls encoder exactly 600 times, 10s audio sample durations, rejects intentionally dropped video frame (mock native codecs)
-
-stable-r7
-PASS reload initializes single 10s demo, zero background canvas bakes or GL calls
-PASS 61 locations with two resolution assets each, plus 6 sky assets
-PASS real demo background composed, 540x960 preview, first baked frame 14.69 ms; 9158 sampled colors
-PASS 120 preview frames: 16.56 ms/frame (offscreen Node, not browser FPS)
-PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
-PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
-PASS 60 FPS encoder target preserved (actual encode not verified)
-
-short-demo-r6
-PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
-PASS 3 actual Canvas frames, one cached world
-PASS sample audio clears when switching to a custom story
-PASS Load sample restores audio and 10-second story
-PASS 1080x1920 canvas, 60 FPS encoder setting verified
-
-post
-PASS 72 front rasters recorded
-PASS demo head and foot margins at 600 timestamps [ 276.9101189567724, 843.7600366264264 ]
-PASS all 30 park light/weather combinations without live WebGL
+check
+PASS original stick hands, no Stage 3 palm renderer
+PASS 3 full scenes with deterministic redraw after seek
+PASS 5 shot JSON, 10 seconds

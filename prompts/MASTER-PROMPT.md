@@ -207,12 +207,8 @@ Weather accepts clear, wind, rain, storm, snow or fog. The standard park uses
 offline 3D renders and three moving cartoon cloud layers. Other locations retain their own
 lighting and grading. Keep captions enabled when you need lower screen space.
 
-## V2 Stage 3 hands and cartoon sky
+## V2 Stage 3 sky update
 
-Use existing story fields. The renderer selects the hands automatically.
-Use idle for an open relaxed hand, knock for a fist, point to indicate something,
-wave for an animated greeting, and hold with a hand-sized hold ID for grasping.
-Do not add a new action named fist or grip. The live sky is drawn in Canvas.
-It has three drifting cloud layers. Day, afternoon and night use distinct
-palettes with a fixed light position during camera tracking. For examples,
-see V2_Stage3_Demo.json. The default story and voice are unchanged.
+Use the existing story fields and original Stage 2 stick hands. The live sky uses
+three drifting vector cloud layers and a fixed light position during tracking.
+V2_Stage3_Demo.json shows the park by day, afternoon and night.

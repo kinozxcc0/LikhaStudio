@@ -5,28 +5,6 @@ for(const [id,p] of Object.entries(APPROVED_DESIGNS)){
  const female=['ponytail','bob','long','bun','pigtails'].includes(p.hairStyle);
  CHARACTER_PRESETS['ls_'+id]={approvedDesign:id,style:female?'female':'male',skin:p.skin,hair:p.hair,shirt:p.shirt,bottom:p.bottom||'#344957'};
 }
-// Palm coordinates start at the wrist. Positive artwork y points down.
-// The same paths are used by the shot renderer and the detail tests.
-const CARTOON_HAND=(()=>{
- const shapes={
-  open:['M-5 0 Q-7 -2 -10 -7 L-15 -14 C-17 -18 -13 -20 -10 -17 L-7 -14 L-9 -26 C-10 -31 -4 -31 -3 -27 L-2 -20 L-2 -30 C-2 -35 4 -35 4 -30 L4 -20 L6 -26 C7 -30 13 -28 12 -24 L10 -12 Q10 -4 5 0 Q0 3 -5 0Z','M-7 -14 Q-2 -13 -2 -9 M-2 -17 L4 -17'],
-  wave:['M-5 0 C-7 -1 -11 -8 -16 -14 C-19 -18 -15 -21 -11 -18 L-7 -15 L-12 -28 C-14 -33 -8 -35 -6 -30 L-2 -21 L-2 -34 C-2 -39 5 -39 5 -34 L5 -21 L10 -30 C12 -34 18 -31 16 -26 L11 -12 Q10 -4 5 0 Q0 3 -5 0Z','M-7 -15 Q-1 -14 -1 -8 M-1 -17 Q2 -16 6 -18'],
-  fist:['M-6 0 Q-12 -5 -12 -12 Q-12 -17 -9 -18 L-9 -22 Q-8 -27 -3 -25 Q1 -29 5 -25 Q11 -26 11 -20 L11 -12 Q11 -4 6 0 Q0 3 -6 0Z','M-10 -17 Q-7 -20 1 -16 Q4 -12 0 -11 L-5 -12 M-3 -24 L-3 -19 M4 -24 L4 -17 Q7 -15 10 -17'],
-  point:['M-5 0 Q-12 -5 -12 -15 Q-12 -19 -8 -19 L-8 -34 C-8 -40 -1 -40 -1 -34 L-1 -21 Q3 -24 6 -21 Q12 -21 12 -15 L11 -9 Q10 -3 5 0 Q0 3 -5 0Z','M-9 -18 Q-5 -19 0 -15 Q2 -11 -2 -10 L-6 -11 M5 -20 L5 -15 Q7 -13 11 -15'],
-  grip:['M-5 0 Q-10 -2 -12 -9 L-13 -18 Q-12 -23 -8 -20 L-5 -16 L-4 -22 Q-3 -26 2 -24 Q7 -26 10 -21 L10 -11 Q9 -3 5 0 Q0 3 -5 0Z','M-10 -18 L-5 -13 Q-1 -10 -4 -6'],
-  fingers:['M1 -22 Q10 -25 11 -20 Q12 -18 10 -16 Q13 -13 10 -10 Q10 -6 4 -6 L1 -6 Q-4 -7 -2 -11 Q-6 -14 -3 -17 Q-5 -21 1 -22Z','M-3 -17 L6 -17 M-2 -11 L6 -11']
- };
- const paths={};
- function paint(p,pose,skin,ink='#2b2027'){
-  const [shape,crease]=paths[pose]||(paths[pose]=shapes[pose].map(d=>new Path2D(d)));
-  p.save();p.lineCap=p.lineJoin='round';p.strokeStyle=ink;
-  p.fillStyle=skin;p.fill(shape);p.save();p.clip(shape);
-  p.fillStyle='rgba(93,33,20,.16)';p.beginPath();p.moveTo(-20,-18);p.quadraticCurveTo(-4,2,14,-8);p.lineTo(14,5);p.lineTo(-20,5);p.fill();p.restore();
-  p.lineWidth=2.6;p.stroke(shape);p.lineWidth=1.65;p.stroke(crease);p.restore();
- }
- return paint;
-})();
-
 const drawApprovedActor=(()=>{
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},tone=(hex,k)=>'#'+hex.slice(1).match(/../g).map(v=>Math.round(clamp(parseInt(v,16)/255*k)*255).toString(16).padStart(2,'0')).join('');
  function poly2(points){return {points}}
@@ -105,7 +83,7 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   const e=EMOTIONS[mood],size=ageSize,hs=actor.hairStyle,outfit=actor.outfit,pants=actor.pants,female=['ponytail','bob','long','bun','pigtails'].includes(hs),skin=actor.skin,h=actor.hair,shirt=actor.shirt,bottom=actor.bottom,ink='#2b2027';
   const envelope=smooth(local/.25)*smooth((r.end-t)/.25), strength=talk?envelope:0, exchangePose=handoverTarget(person,r,p);
   let upper=false,bodyOffset=0,commands=[],scale=k*137*size,section='limb';
-  const gait=actorGait(r,person,t,scale),beatMotion=gestureBeat(local,phase),mouthPower=clamp(power||0);
+  const gait=actorGait(r,person,t,scale),beatMotion=gestureBeat(local,phase),gestureEnergy=.48+.18*sin(local*2.14+phase)+.09*sin(local*3.48+phase*.72);
   const jumpCycle=phase9Mod(local*1.35,1),jumpLift=action==='jump'?Math.pow(Math.sin(PI*jumpCycle),2)*.18:0;
   const danceLift=action==='dance'?.025*(1-Math.cos(local*7)):0;
   const hop=jumpLift+danceLift;
@@ -231,60 +209,56 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  const carried=exchange?(exchange.carried?exchange.id:null):person.hold;
  const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
  let hands=[];
- // Draw from projected joints, including child and teen proportions.
- function armSegment(ax,ay,bx,by,z){
-  const a=upperPoint(ax,ay,bodyOffset),b=upperPoint(bx,by,bodyOffset);
-  a.y=ageY(a.y);b.y=ageY(b.y);
-  commands.push({arm:true,a:a.x,b:a.y,dx:b.x-a.x,dy:b.y-a.y,d:z});
- }
- // Upper arm and forearm are joined in the same coordinate space as the wrist.
- function wrist(side,x,y,ex,ey,depth,pose){
-  const unit=.0046,dx=x-ex,dy=y-ey;
-  let roll=Math.atan2(-dx,dy);
-  if(pose==='wave')roll=-side*(.34+.30*sin(local*8));
-  if(pose==='point')roll=-(x<0?-1:1)*1.50;
-  if(pose==='grip')roll=-side*.24;
-  const flip=pose==='wave'||pose==='point'||pose==='grip'?side:-side;
-  const point=upperPoint(x,y,bodyOffset);
-  const cmd={a:point.x,b:ageY(point.y),d:depth+.005,roll:roll+lean,sx:unit*flip,ry:-unit,hand:pose,col:skin};
-  commands.push(cmd);
-  hands.push({hx:x,hy:y,cmd});
- }
  for(const side of [-1,1]){
   const right=side===1,cycle=(1-cos(local*4+phase))/2,pulse=gestureBeat(local,phase+side*.35),beat=sin(PI*p),sx=side*.235,sy=1.46;
   // Relaxed bare stick limbs: stable shoulders, gravity-aligned elbows, modest
   // opposite-leg swing, and a single speech-driven gesture rather than akimbo.
   if(!held&&actor.accessory!=='cane'&&(walk||['talk','walk_talk','idle','nod','shake'].includes(action))){
    const swing=walk?-gait.swing(side):0;
-   const emphasis=talk?strength*(.12+.88*mouthPower)*smooth(.46+.54*pulse)*(right?1:.24):0;
+   const emphasis=talk?strength*(walk?.64:1)*gestureEnergy*smooth(.46+.54*pulse)*(right?1:.24):0;
    const upperAngle=.38*swing+.20*emphasis,foreAngle=upperAngle+.12+.89*emphasis;
    const upperOut=.032+.085*emphasis,foreOut=.018+.13*emphasis;
    // The rear shoulder follows the silhouette. Ease away from the
    // centreline so the projected wrist cannot cross the actor's back.
    const near=side*YS<0,profile=smooth((sideView-.54)/.46);
-   const wrap=smooth(rear/.62);
-   const sx2=directed?mix(sx*YC-.045*YS*profile,-side*.218,wrap):sx;
-   const followBack=v=>rear>0?mix(v,-side*Math.max(.274*(.82+.18*rear),Math.min(.375,-side*v)),wrap):v;
-   const boundSwing=(v,reach)=>followBack(mix(v,turn*Math.max(-reach,turn*v),profile));
-   // Let the far hand peek past the silhouette on its forward swing.
-   const silhouette=side*(front-rear)*.045;
+   // Preserve the silhouette as the shoulder rotates. Blend from the
+   // unbounded projected positions only once per joint. A hard clamp at
+   // the wrist would stall the swing then release it in a single frame.
+   const wrap=smooth(rear/.66);
+   const sx2=directed?sx*YC-.045*YS*profile*(1-wrap):sx;
+   const shoulder=mix(sx2,-side*.222,wrap);
+   const boundSwing=(v,reach,offset)=>{
+    const d=turn*v+reach;
+    const gentleLimit=turn*(.5*(d+Math.hypot(d,.067))-reach);
+    return mix(mix(v,gentleLimit,profile),-side*offset,wrap)
+   };
    const upperForward=.275*Math.sin(upperAngle),foreForward=.265*Math.sin(foreAngle);
-   const ex=boundSwing(sx2+side*upperOut*(directed?YC:1)+(directed?YS*upperForward:side*upperForward*.18),.108);
+   const elbowRaw=sx2+side*upperOut*(directed?YC:1)+(directed?YS*upperForward:side*upperForward*.18);
+   const wristRaw=elbowRaw+side*foreOut*(directed?YC:1)+(directed?YS*foreForward:side*foreForward*.18);
+   const ex=boundSwing(elbowRaw,.108,.267+.02*emphasis);
    const ey=sy-.275*Math.cos(upperAngle);
-   const hx=boundSwing(ex+silhouette+side*foreOut*(directed?YC:1)+(directed?YS*foreForward:side*foreForward*.18),.132);
+   const hx=boundSwing(wristRaw,.142,.302+.077*emphasis+.018*swing);
    const hy=ey-.265*Math.cos(foreAngle);
-   const depth=directed?(near&&rear<.62?.138:.010):.028;
-   armSegment(sx2,sy,ex,ey,depth);armSegment(ex,ey,hx,hy,depth+.002);
-   wrist(side,hx,hy,ex,ey,depth,mood==='angry'||gait.run?'fist':'open');continue
+   const depth=directed?.010:.028;
+   // Keep the entire limb behind the torso and draw a connected near-arm
+   // pass over it. Only the occluded portion changes visibility at a turn.
+   bar(shoulder,sy,ex,ey,depth,.016,ink);bar(ex,ey,hx,hy,depth+.002,.016,ink);
+   oval(hx,hy,depth+.004,.022,.028,ink);
+   const visibility=near?smooth(sideView/.35)*(1-smooth((rear-.23)/.47)):0;
+   if(visibility>0){
+    const joint=(a,b)=>{const v=upperPoint(a,b,bodyOffset);return [v.x,ageY(v.y)]};
+    commands.push({d:.138,limb:[joint(shoulder,sy),joint(ex,ey),joint(hx,hy)],visibility});
+   }
+   hands.push({hx,hy});continue
   }
   let hx=side*(.325+.012*pulse),hy=.94,gesture='rest';
   if(walk){const swing=-gait.swing(side);hx+=swing*(gait.run?.15:.09);hy+=Math.abs(swing)*(gait.run?.18:.065);if(held&&right){hx=.36;hy=1.10;gesture='grip'}}
-  else if(action==='wave'&&right){hx=.565+.045*sin(local*8);hy=1.65+.025*sin(local*4);gesture='open';}
-  else if(action==='point'&&right){hx=.685+.06*beat;hy=1.385+.035*pulse;gesture='point';}
+  else if(action==='wave'&&right){hx=.46+.07*sin(local*8);hy=1.70+.04*sin(local*4);gesture='open';}
+  else if(action==='point'&&right){hx=.53+.07*beat;hy=1.33+.06*pulse;gesture='point';}
   else if(action==='clap'||action==='plead'||action==='cover'){hx=side*(action==='clap'?.022+.14*Math.abs(sin(local*5)):.052);hy=action==='cover'?1.76:1.25+.025*pulse;gesture='open';}
   else if(action==='cry'||action==='wipe'){const u=.5+.5*sin(local*3.3);hx=right?.22-.07*u:-.15;hy=right?1.27+.43*u:1.16;gesture=right?'open':'rest';}
   else if(action==='cross'){hx=-side*.12;hy=1.22;}
-  else if(action==='comfort'||action==='knock'){if(right){hx=action==='knock'?.53+.08*sin(local*10):.54;hy=(action==='knock'?1.445:1.36)+.035*pulse;gesture=action==='comfort'?'open':'grip';}}
+  else if(action==='comfort'||action==='knock'){if(right){hx=action==='knock'?.45+.11*sin(local*10):.54;hy=1.36+.035*pulse;gesture=action==='comfort'?'open':'grip';}}
   else if(action==='shrug'||action==='jump'||action==='dance'){hx=side*(.43+.07*pulse);hy=action==='jump'?1.20+.45*Math.sin(PI*jumpCycle):1.36+.15*sin(local*4+side);gesture='open';}
   else if(action==='sweep'){hx=(right?.49:.32)+.04*pulse;hy=right?.82:1.03;}
   else if(held==='guitar'&&twoHand){hx=right?.27:-.20;hy=right?1.33:1.08;}
@@ -295,32 +269,16 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   else if(action==='phone'&&right){hx=.33;hy=1.74;}
   else if(action==='think'&&right){hx=.11;hy=1.55;}
   else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;if(exchange){hx=mix(hx,exchange.x/scale,exchange.blend);hy=mix(hy,-exchange.y/scale+.035-bob-hop+sitDrop,exchange.blend)}}
-  else if(held&&right){const tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(held);hx=tall?.49:.455;hy=tall?.88:1.15;}
-  else if(talk&&right){let amp=mood==='angry'?.13:mood==='sad'?.04:.10;hx=.34+amp*(.5+.5*beatMotion)*strength;hy=1.10+.20*strength*(.5+.5*beatMotion)*(.4+.6*mouthPower);gesture=mood==='angry'?'grip':'open';}
+  else if(held&&right){const tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(held);hx=tall?.49:.34;hy=tall?.88:1.14;}
+  else if(talk&&right){let amp=mood==='angry'?.13:mood==='sad'?.04:.10;hx=.34+amp*(.5+.5*beatMotion)*strength;hy=1.10+.20*strength*(.5+.5*beatMotion)*(.4+.6*gestureEnergy);gesture=mood==='angry'?'grip':'open';}
   else if(talk&&!right){hx=-.31-.09*strength*Math.max(0,-beatMotion);hy=1.02+.12*strength*Math.max(0,-beatMotion);gesture='open';}
   else if(mood==='sad'||mood==='shy'){hx=side*.14;hy=1.10;}
   let dx=hx-sx,dy=hy-sy,len=Math.max(.001,Math.hypot(dx,dy));const maxReach=action==='sweep'?.65:.565;if(!exchange&&len>maxReach){hx=sx+dx*maxReach/len;hy=sy+dy*maxReach/len;dx=hx-sx;dy=hy-sy;len=maxReach}const bend=Math.sqrt(Math.max(.001,.285**2-(len*.5)**2));
-  const relaxed=gesture==='rest'&&side*hx>.285&&hy<1.04;
-  const carrying=held&&right&&action==='hold'&&!twoHand&&hy>=1;
-  const elbow=side*Math.tanh((side*dx+.54*dy-.043)*12);
-  const ex=relaxed?side*.304:carrying?side*.293:(hx+sx)*.5+elbow*dy/len*bend;
-  const ey=relaxed?1.195:carrying?1.17:(hy+sy)*.5-elbow*dx/len*bend;
+  const elbow=side*Math.tanh((dy-side*dx-.05)*10),ex=(hx+sx)*.5+elbow*dy/len*bend,ey=(hy+sy)*.5-elbow*dx/len*bend;
   let SX=sx,EX=ex,HX=hx;
   let depth=Math.abs(hx)<.24?.13:.028;
   if(directed){const near=side*YS<0;depth=near?.138:.010;SX=sx*YC+side*YS*.034;const fore=walk?-gait.swing(side)*.15:(right&&held?.25:right&&gesture!=='rest'?.22:.02);HX=hx*YC+YS*fore;EX=ex*YC+YS*fore*.4; if(!walk&&held&&right){HX+=YS*.10;EX+=YS*.05}}
-  const grips=held&&(right||twoHand||['read','type','count','text_phone','sweep'].includes(action));
-  const pose=grips||actor.accessory==='cane'&&!right?'grip':right&&action==='wave'?'wave':right&&action==='point'?'point':gesture==='grip'||mood==='angry'||action==='run'?'fist':'open';
-  // Project the extended reach in profile. Keep a turned-away hand
-  // behind the shirt if it is on the far side of the body.
-  if(directed&&right&&['point','wave'].includes(action)){
-   const reach=action==='wave'?.53:.47;
-   HX=hx*YC+YS*reach;EX=ex*YC+YS*reach*.54;
-  }
-  if(directed&&rear>.62)depth=.010;
-  if(carrying&&(!directed||front>.90))depth=.138;
-  if(directed&&sideView<.001&&front>.99)depth=Math.abs(hx)<.24?.13:.028;
-  armSegment(SX,sy,EX,ey,depth);armSegment(EX,ey,HX,hy,depth+.002);
-  wrist(side,HX,hy,EX,ey,depth,pose);
+  bar(SX,sy,EX,ey,depth,.016,ink);bar(EX,ey,HX,hy,depth+.002,.016,ink);oval(HX,hy,depth+.004,gesture==='open'?.030:.023,gesture==='open'?.034:.029,ink);if(gesture==='point'&&right)bar(HX,hy,HX+.067*(directed?turn:1),hy+.008,depth+.007,.009,ink);if(gesture==='open'&&!(held&&right)){for(let j=0;j<3;j++)bar(HX+(j-1)*.012,hy+.014,HX+(j-1)*.020,hy+.047,depth+.006,.006,ink)}hands.push({hx:HX,hy});
   if(actor.accessory==='cane'&&side===-1&&!held){bar(HX,hy,HX-.018,.02,.043,.016,'#805b3c');}
  }
  oval(0,1.62,.051,.070,.080,ink);oval(0,1.62,.058,.058,.071,skin);
@@ -424,26 +382,25 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  }
  // Stable z sort recreates the approved vector planes; paths are reused per character.
  c.save();c.translate(x,y);c.scale(directed?scale:person.left?-scale:scale,-scale);
- for(const q of commands.sort((a,b)=>a.d-b.d)){c.save();c.translate(q.a,q.b);
-  if(q.arm){c.lineCap='round';c.lineWidth=.032;c.strokeStyle=ink;c.beginPath();c.moveTo(0,0);c.lineTo(q.dx,q.dy);c.stroke();c.restore();continue}
-  c.rotate(q.roll);c.scale(q.sx,q.ry);let fill=q.col;if(q.paint===2){const g=c.createLinearGradient(0,-1,0,1);g.addColorStop(0,tone(q.col,.91));g.addColorStop(1,q.col);fill=g;}
-  if(q.hand)CARTOON_HAND(c,q.hand,q.col,ink);
-  else if(q.mesh.ring){c.beginPath();c.arc(0,0,1,0,TAU);c.arc(0,0,.82,0,TAU,true);c.fillStyle=fill;c.fill('evenodd');}
+ for(const q of commands.sort((a,b)=>a.d-b.d)){c.save();
+  if(q.limb){
+   const [a,b,h]=q.limb;
+   c.globalAlpha*=q.visibility;c.strokeStyle=c.fillStyle=ink;
+   c.lineWidth=.032;c.lineCap=c.lineJoin='round';
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...h);c.stroke();
+   c.beginPath();c.ellipse(...h,.022,.028,lean,0,TAU);c.fill();
+   c.restore();continue
+  }
+  c.translate(q.a,q.b);c.rotate(q.roll);c.scale(q.sx,q.ry);let fill=q.col;if(q.paint===2){const g=c.createLinearGradient(0,-1,0,1);g.addColorStop(0,tone(q.col,.91));g.addColorStop(1,q.col);fill=g;}
+  if(q.mesh.ring){c.beginPath();c.arc(0,0,1,0,TAU);c.arc(0,0,.82,0,TAU,true);c.fillStyle=fill;c.fill('evenodd');}
   else{const pts=q.mesh.points;c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.closePath();c.fillStyle=fill;c.fill();}
   c.restore();
  }
  c.restore();
  if(held&&!(directed&&rear>.7&&['read','text_phone','type','count'].includes(action))){const a=hands[1],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?(directed?(hands[0].hx+a.hx)/2:0):a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy,grip=upperPoint(hx,hy,-.035);grip.y=ageY(grip.y);
   c.save();c.translate(x+(directed?1:person.left?-1:1)*grip.x*scale,y-grip.y*scale);
-  const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?grip.y*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);const handle=['hammer','microphone','paintbrush','flashlight','wrench'].includes(held);
-  const handleShift=handle?-.066*scale:0;
-  at(handle?(directed?1:person.left?-1:1)*.016*scale:0,handleShift,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
-  c.restore();
-  c.save();c.translate(x,y);c.scale(directed?scale:person.left?-scale:scale,-scale);
-  for(const {cmd:q} of hands)if(q.hand==='grip'&&!(rear>.45&&Math.abs(q.a)<.24)){
-   c.save();c.translate(q.a,q.b);c.rotate(q.roll);c.scale(q.sx,q.ry);CARTOON_HAND(c,'fingers',skin,ink);c.restore();
-  }
-  c.restore();
+  const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?grip.y*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);at(0,0,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
+  const handDot=(xx,yy)=>{c.beginPath();c.ellipse(xx,yy,3.2*k,3.7*k,0,0,TAU);c.fillStyle=ink;c.fill()};if(!center)handDot(0,0);else for(const h of hands){let q=upperPoint(h.hx,h.hy,-.035);handDot((directed?1:person.left?-1:1)*(q.x-grip.x)*scale,-(ageY(q.y)-grip.y)*scale)}c.restore();
  }
  };
 })();
