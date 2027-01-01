@@ -88,7 +88,7 @@ const SKY_DOME=(()=>{
    c.restore()
   }
  }
- return {paint(l,t,cam){if(typeof LIVE_GPU_ENABLED!=='undefined'&&!LIVE_GPU_ENABLED){if(!STABLE_PLATES.sky(l,t,cam))fallback(l,t,cam);else lastMode='baked';return}if(!draw(l,t,cam))fallback(l,t,cam)},mode:()=>lastMode};
+ return {paint(l,t,cam){if(typeof SKY_V3!=='undefined'&&SKY_V3.paint(l,t,cam)){lastMode='three-sky';return}if(typeof LIVE_GPU_ENABLED!=='undefined'&&!LIVE_GPU_ENABLED){if(!STABLE_PLATES.sky(l,t,cam))fallback(l,t,cam);else lastMode='baked';return}if(!draw(l,t,cam))fallback(l,t,cam)},mode:()=>lastMode};
 })();
 function skySceneLight(l,indoor){if(l.opacity>0){const k=indoor?l.opacity*.60:l.opacity;c.save();c.globalAlpha=k;rect(0,0,540,960,l.tint);c.restore()}}
 function skyContactShadow(x,y,k,r,opacity=1){const l=getSkyLook(r.light,r.weather),shift=(l.night?5:8)*(-l.side)*k;

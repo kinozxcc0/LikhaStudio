@@ -1,3 +1,7 @@
+# Likha Studio Animator V3.6
+
+See [V3_README.md](V3_README.md) for current setup, camera IDs, limitations and credits. See [V3_TESTS.txt](V3_TESTS.txt) for the tested scope. The notes below describe earlier versions.
+
 # Likha Studio Animator — Phase 1 R2 Realistic Rendering
 
 Current upgrade: see PHASE1_REALISM_README.md, PHASE5_README.md, PHASE34_README.md, PHASE2_README.md and PHASE1_README.md. The remaining sections are legacy V10 documentation. Current export capture target is 60 FPS, not a measured sustained frame rate.

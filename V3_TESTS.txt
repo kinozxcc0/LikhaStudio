@@ -1,0 +1,36 @@
+LIKHA STUDIO V3.6  |  Local verification, January 1, 2027
+
+Conditions
+Chrome for Testing headless shell 131.0.6778.204 on Linux, Playwright, localhost.
+No physical GPU. Software compositing and SwiftShader were explicitly selected in the browser harness.
+Node Canvas and FFmpeg ran independent regression tests. Historical test reports in this package refer to earlier releases.
+
+V3.1   Sky
+PASS   30 different sky renders for five lighting presets and six weather settings.
+PASS   Same-time translation preserved pixels, yaw changed the view, the sky root tracked camera position without camera rotation. Drift changed a later frame and returning to the initial time reproduced the frame. Cache limited to 32.
+
+V3.2   Camera
+PASS   Camera case tested 42 camera choices including two names, 120 timing samples each. Finite framing, horizontal overscan bounds and smootherstep endpoints checked. Compatible cuts, manual hard cuts and exact shot boundaries checked in the Phase 11 regression.
+
+V3.3   Perspective
+PASS   All 61 compressed mesh payloads had valid headers, indices and required label atlas files. The 61 location render regression used pre-rendered sets.
+PASS   Forced WebGL2 executed 8 preview angle cases in park. One orbit pose repeated at 1080x1920 with matching camera projection and sky centre. Additional live checks used library and lake.
+LIMIT  The forced SwiftShader path took hundreds of milliseconds for individual frames. The normal adaptive check rejected the software GPU. No claim of realtime live WebGL on this machine.
+
+V3.4   Direction
+PASS   14 expected automatic or manual choices, including text vs missing message, mood, movement, handoff, manual override and phone screen. All 31 camera showcase scenes loaded and rendered through the software fallback.
+PASS   A missing mesh triggered the fallback and a legacy character named medium kept its actor camera.
+
+V3.5   Lens
+PASS   Six scene checks covering rack focus, close-up, lake reflection, library, park and Dutch angle. Two-person rack focus composition visually inspected and corrected. Live asset cache stayed within two entries. No independent pixel reference for realistic lighting or reflections.
+
+V3.6   Browser and export
+PASS   Three isolated local reloads to the voice-ready condition took 730, 568 and 358 ms. Sample reached 10.0 seconds. Adaptive preview produced 379 animation callbacks in 10.152 seconds (about 37 per second), 95th percentile gap 45.9 ms, maximum 144.4 ms. Before cadence adaptation, 271 callbacks in 10.666 seconds, 95th percentile gap 89.4 ms, maximum 323.2 ms. Single runs are variable. Under simultaneous encoding and regression load an earlier run only reached 148 callbacks in about 11 seconds.
+PASS   The demo's 600 camera and actor pose samples compared equal between preview and full-size mode. A sampled full-size frame repeated exactly after seeking. This is not pixel parity of all preview and encoded frames.
+PASS   The browser's existing export action generated a muted ten-second H.264 MP4 verified with ffprobe, 600 frames at 1080x1920 and 60/1 FPS. The browser separately mixed non-silent stereo PCM, 480000 samples per channel at 48000 Hz.
+LIMIT  Browser export with audio returned AAC unavailable. No native browser MP4 with sound was produced here.
+PASS   A separate Node Canvas and FFmpeg run encoded 600 H.264 frames with the demo voice as AAC, 10.000 seconds at 1080x1920 and 60/1 FPS. Mock codec-contract tests checked dropped-frame rejection separately.
+PASS   Walking, legacy pose rig, wrists, foot color, hair, expression, short demo, audio scheduling and timeline regressions passed. All 298 baseline paths remain. The 21 checked character, audio, movement, sample, playback, MP4 and studio files were byte-identical to the input working copy. 50 script paths resolved.
+
+Untested
+Production deployment, physical GPU/driver performance, Chrome on Windows or Android, every possible cast/lighting/prop combination, every location in live WebGL, long-form export, and actual sustained 60 FPS preview. This package contains no deployment or push.

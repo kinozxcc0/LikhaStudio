@@ -1,4 +1,4 @@
-// R7: pre-rendered 3D environment images. No WebGL contexts are created in the live editor.
+// V3: baked environments remain available in parallel with the adaptive Three.js stage.
 // Only the current and next environment are fetched; the source meshes remain available for offline baking.
 const LIVE_GPU_ENABLED=false;
 const STABLE_PLATES=(()=>{
@@ -102,9 +102,15 @@ const STABLE_PLATES=(()=>{
   }
   c.restore();return true;
  }
- function prefetch(r,next){request(r);if(next)request(next)}
+ function prefetch(r,next){
+  const entry=request(r);if(next)request(next);
+  if(entry&&!entry.ready&&!entry.failed)entry.promise.then(ok=>{
+   if(!playing&&!recording&&!exportQuality&&shots[idx]===r)paintFrame(t)
+  });
+  LIVE_STAGE.prefetch(r,next);SKY_V3.warm?.(r)
+ }
  async function prepare(r,next){
-  const e=request(r);if(next)request(next);
+  const e=request(r);if(next)request(next);await Promise.all([LIVE_STAGE.prepare(r),SKY_V3.warm?.(r)]);
   if(!e||e.ready||e.failed)return;
   // A slow full image must not switch the set between frames zero and one.
   let timer;

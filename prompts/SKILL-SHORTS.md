@@ -1,4 +1,4 @@
-# LikhaStudio Animator — Shorts Production Guide (Phase 11)
+# LikhaStudio Animator — Shorts Production Guide (V3.6)
 
 Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSON, not a standalone animation engine. Preserve all old location, prop and character IDs.
 
@@ -114,3 +114,14 @@ happy, shy, sad, shocked, angry, calm, cry, worried, relieved, sleepy, proud, co
 Use wink for a timed one-eye wink. Use emotion laugh for a smile with closed eyes and an open mouth. Choose action laugh or sit_laugh to include the body movement. Laugh, cry, wipe and sleep actions take priority over the requested expression. In consecutive shots in the same location, a returning character eases into a different expression over up to 0.22 seconds. Use a front or three-quarter view for subtle eye movements.
 
 During dialogue the mouth responds to the existing volume envelope. The engine does not identify individual phonemes. Narrator audio does not drive cast speech. Reading and texting direct the gaze downward. Both character renderers omit ears. Classic portrait characters use simplified equivalents for the extra emotions.
+
+## V3.6 camera guide
+
+Keep the existing scene schema. Use one value in the existing `camera` field.
+
+- With `auto`, the director considers explicit movement, speaker, emotion, scene changes and actions. For a chat insert supply `action: "text_phone"` with a complete `phoneMessage` containing `sender` and `text`. Never invent a message. Use `phone` for a call.
+- For exact framing set a camera ID or a character's name. Keep cast order and background consistent across dialogue. Use `hardCut: true` only for intentional cuts. Keep existing insert IDs `phone_screen`, `object` and `feet`.
+- New motion and focus options include cinematic_push, cinematic_pull, glide_left, glide_right, tracking, side_tracking, front_tracking, rear_tracking, orbit_left, orbit_right, crane_up, crane_down, dolly_zoom, reveal, reaction, rack_focus.
+- New framing and angle options include extreme_wide, full_body, medium, medium_close, close_up, extreme_close, over_shoulder, low_angle, high_angle, overhead, bird_eye, three_quarter, side_profile, pov, dutch.
+- For a handoff keep both actors in the frame with `wide`. Use `rack_focus` for two people, with the speaker in focus first. Give glides and turns room to finish. A tracking camera needs a moving actor to show actual travel.
+- Actors remain 2.5D. High and overhead views are angled. Camera travel varies by scene and graphics capability. Never add renderer settings to story JSON.

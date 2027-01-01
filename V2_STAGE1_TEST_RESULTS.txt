@@ -1,0 +1,35 @@
+V2 stage 1 local test results — actual Canvas render, not deployed browser
+PASS 641 consecutive stance samples, maximum world foot anchor drift 0.00e+0 logical px (excludes start/end settling)
+PASS 73 continuous yaw rasterizations from -180 to 180 degrees; no errors
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
+PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 7.74ms/frame; not browser FPS
+PASS 4 stationary speech arm checks and one-scene startup, no live WebGL
+PASS fixed-frame exporter calls encoder exactly 600 times, 10s audio sample durations, rejects intentionally dropped video frame (mock native codecs)
+location 1 karinderya
+location 11 classroom
+location 21 beach
+location 31 bookstore
+location 41 town_plaza
+location 51 playground
+location 61 underwater
+PASS all 61 locations, bounded plate cache; local first-frame median 19.7 ms, p95 34.2 ms
+PASS named-camera preserves both actors; compatible cuts start from exact previous framing; hardCut override
+PASS manual scene and phrase cue retiming, exact shot boundaries
+PASS 240s story schedules 42 initial audio nodes (18s window); extension has no duplicate nodes
+encoded frame 1
+encoded frame 61
+encoded frame 121
+encoded frame 181
+encoded frame 241
+encoded frame 301
+encoded frame 361
+encoded frame 421
+encoded frame 481
+encoded frame 541
+PASS real MP4 H.264 + AAC, 1080x1920, 60/1 FPS, 600 frames, 10.000s, encoded in 45.2s; offscreen FFmpeg, not browser MediaRecorder
+Limitations: offscreen FFmpeg encode with supplied demo voice only; actual browser native codec/full audio mix/real-time FPS not verified. Foot anchor test excludes endpoint settling. Legacy renderer and special actions not exhaustively visually reviewed. No new sky, lighting, environment or camera rework in this stage.

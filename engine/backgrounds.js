@@ -16,7 +16,7 @@ const cache=new Map();
 let renderScale=1,exportQuality=false,previewCap=1;
 function syncRenderScale(){
  const h=canvas.clientHeight||0,dpr=window.devicePixelRatio||1;
- const next=exportQuality?1:Math.min(previewCap,!h?1:h*dpr<=1000?.5:h*dpr<=1450?.75:1);
+ const next=exportQuality?1:Math.min(typeof previewBudget==='undefined'?1:previewBudget,previewCap,!h?1:h*dpr<=1000?.5:h*dpr<=1450?.75:1);
  if(next!==renderScale){renderScale=next;cache.clear()}
  return renderScale
 }

@@ -23,33 +23,79 @@ function schedulePlateWarm(i){
  const token=++warmToken,quality=exportQuality,activeShots=shots,cur=shots[i];let next=null;
  for(let j=i+1;j<Math.min(shots.length,i+5);j++){if(shots[j].bgKey!==cur.bgKey){next=shots[j];break}}
  if(!next||cache.has(next.bgKey))return;
- STABLE_PLATES.prefetch(next);
+ STABLE_PLATES.request(next);
  const warm=()=>{if(token!==warmToken||activeShots!==shots||quality!==exportQuality||cache.has(next.bgKey))return;const e=STABLE_PLATES.request(next);if(e&&!e.ready&&!e.failed)return;prepareScenePlate(next)};
  // Never dispatch a heavy synchronous custom-sign bake from the animation frame itself.
  if(typeof requestIdleCallback==='function')requestIdleCallback(warm,{timeout:900});
 }
+// Account for time spent by the browser compositing a frame after Canvas
+// commands have returned. Media time and export resolution stay independent.
+let previewBudget=1;
+const PREVIEW_CADENCE=(()=>{
+ let previous=0,revision=-1,gaps=[];
+ return function(){
+  if(exportQuality||!playing||recording||typeof location==='undefined'){
+   previous=0;gaps.length=0;previewBudget=1;
+   return
+  }
+  const now=performance.now();
+  if(revision!==startRevision){previous=0;revision=startRevision;gaps.length=0}
+  if(previous&&now-previous<550)gaps.push(now-previous);
+  previous=now;
+  if(gaps.length<18)return;
+  gaps.sort((a,b)=>a-b);
+  const median=gaps[9],tail=gaps[15];gaps.length=0;
+  if(median>31||tail>48){
+   const scale=Math.min(renderScale,previewBudget);
+   previewBudget=Math.min(previewBudget,scale>.5?.5:scale>.375?.375:1/3);
+  }
+ }
+})();
 function paintFrame(sec,forced){
+ PREVIEW_CADENCE();
  syncRenderScale();
  const fw=Math.round(1080*renderScale),fh=Math.round(1920*renderScale);if(canvas.width!==fw||canvas.height!==fh){canvas.width=fw;canvas.height=fh}
  t=min(total,max(0,sec));tl.seek(t,false);let i=shotIndexAt(t);
  idx=i;
  const r=shots[i],p=s((t-r.start)/r.seconds);
- const poses=r.layout.map(a=>motionPose(a,r,t,p));
+ let poses=r.layout.map(a=>motionPose(a,r,t,p));
  const shotCam=smoothShotCamera(r,t,cam,poses);
  const z=shotCam.zoom;
  const skyLook=getSkyLook(r.light,r.weather),indoor=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
  const room=ROOM_WORLD.has(r.place),street=STREET_WORLD.has(r.place), world=street?STREET_WORLD:room?ROOM_WORLD:NATURE_WORLD.has(r.place)?NATURE_WORLD:null;
  if(i!==lastPrefetchedShot||exportQuality!==lastPrefetchedQuality){lastPrefetchedShot=i;lastPrefetchedQuality=exportQuality;STABLE_PLATES.prefetch(r,shots[i+1]);schedulePlateWarm(i)}
- prepareScenePlate(r);
+ const live=LIVE_STAGE.frame(r,shotCam,t,poses,skyLook,indoor);
+ if(live)poses=live.projected;else {
+  // While scrubbing, let the decoder finish instead of constructing thousands
+  // of polygons for a throwaway frame. prefetch repaints the current shot.
+  if(typeof location!=='undefined'&&!playing&&!exportQuality&&!cache.has(r.bgKey)){
+   const pendingPlate=STABLE_PLATES.request(r);
+   if(pendingPlate&&!pendingPlate.ready&&!pendingPlate.failed){
+    $('scrub').value=t;$('clock').textContent=fmt(t)+' / '+fmt(total);
+    return
+   }
+  }
+  poses=LIVE_STAGE.fallback(r,shotCam,poses);prepareScenePlate(r)
+ }
  if(!world&&!indoor)plate('sky',sky); // R4 worlds have no compulsory foreground geometry.
  c.setTransform(canvas.width/540,0,0,canvas.height/960,0,0);c.lineJoin=c.lineCap='round';
+ c.save();
+ if(shotCam.roll){c.translate(270,480);c.rotate(shotCam.roll);const pad=1+Math.abs(shotCam.roll)*1.8;c.scale(pad,pad);c.translate(-270,-480)}
  function layer(key,depth){
  const k=1+(z-1)*depth;
- at(270+shotCam.pos*k*depth,472+shotCam.dip*depth,()=>c.drawImage(cache.get(key),-435,-472,870,960),0,k)
+ // Low-power projection. Sweep distant scenery at a different rate from the stage.
+ if(depth===1&&(shotCam.orbit||shotCam.travel||shotCam.lift)){
+  const img=cache.get(key),a=shotCam.orbit||0,l=shotCam.lift||0,h=shotCam.travel||0;
+  const sx=Math.max(1,1+.035*h+.042*Math.abs(a)),sy=Math.max(1,1+.06*Math.abs(l));
+  const margin=Math.max(0,435-270/k-Math.abs(shotCam.pos)),dx=Math.max(-margin,Math.min(margin,200*a));
+  const dy=Math.max(-472*(k-1)-shotCam.dip,Math.min(488*(k-1)-shotCam.dip,l*83));
+  at(270+(shotCam.pos+dx)*k,472+shotCam.dip+dy,()=>c.drawImage(img,-435,-472,870,960),0,k*sx,k*sy);return
  }
- if((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place)))rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,shotCam);if(!world)layer('sky',.36);
+ at(270+shotCam.pos*k*depth,472+shotCam.dip*depth,()=>c.drawImage(LENS.soft(cache.get(key),r,shotCam),-435,-472,870,960),0,k)
+ }
+ if((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place)))rect(0,0,540,960,skyLook.horizon);else{SKY_DOME.paint(skyLook,t,live?.sky||shotCam);if(!world)layer('sky',.36);
  if(r.weather==='fog'||r.weather==='rain'||r.weather==='storm'){c.save();c.globalAlpha=skyLook.blend*.29;rect(0,318,540,300,grad(0,318,0,618,skyLook.horizon+'00',skyLook.horizon,skyLook.horizon+'00'));c.restore();}}
- if(world){layer(r.bgKey,1);at(270+shotCam.pos*z,472+shotCam.dip,()=>{c.translate(-270,-472);world.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
+ if(live){c.drawImage(LENS.soft(live.image,r,shotCam,true),0,0,540,960);LIVE_STAGE.sample(live)}else if(world){layer(r.bgKey,1);at(270+shotCam.pos*z,472+shotCam.dip,()=>{c.translate(-270,-472);world.motion(r,t,skyLook)},0,z)}else if(['object','phone_screen'].includes(r.camera)){layer(r.bgKey,.87);}else if(r.layout.length>3){
  const edge=r.layout[0].y-35, key=cache.get(r.bgKey);
  at(270+shotCam.pos*z*.7,472,()=>{
  c.drawImage(key,0,0,key.width,key.height*(1332/1920),-435,-472,870,edge);
@@ -59,6 +105,7 @@ function paintFrame(sec,forced){
  if(!world&&!indoor){let k=1+(z-1)*.87;at(270+shotCam.pos*k*.87,472+shotCam.dip*.87,()=>{c.translate(-270,-472);WATER_SURFACE.paint(r,skyLook,t)},0,k)}
  if(!world||REAL_WORLD.mode()!=='webgl')skySceneLight(skyLook,indoor||room);
  if(world)WORLD_ATMOSPHERE.grade(skyLook,!indoor||room&&ROOM_WORLD.facades.has(r.place));
+ LENS.grade(skyLook,indoor);
  if(!['phone_screen','feet','object'].includes(r.camera))at(270+shotCam.pos*z,472+shotCam.dip,()=>{c.translate(-270,-472);drawWorldObjects(r,t)},0,z);
  let a=forced;
  if(a==null&&voiceOn&&analyser&&playing){
@@ -77,7 +124,7 @@ function paintFrame(sec,forced){
  const {name,x,y,k,left,action}=pose;
  if(['sit','eat','sit_laugh'].includes(action))sceneChair(x-270,y-472,k*1.45);
  if(!indoor&&r.place!=='underwater'&&pose.approvedDesign)directionalGroundShadow(pose,skyLook);
- drawActor(name,x-270,y-472,k,r,t,p,a,pose)
+ LENS.focus(r,shotCam,pose,()=>drawActor(name,x-270,y-472,k,r,t,p,a,pose))
  }
  },0,z);
  if(!['feet','phone_screen'].includes(r.camera)&&r.props?.length){
@@ -85,6 +132,7 @@ function paintFrame(sec,forced){
  else at(270+shotCam.pos*z,472+shotCam.dip,()=>{let table3=false;if(room){c.save();c.translate(-270,-472);table3=ROOM_WORLD.storyTable(r);c.restore()}furniture(r.props,r,t,p,false,table3,'table')},0,z)
  }
 
+ c.restore();
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);
  if(indoor){const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c26');rect(0,0,540,960,shade)}
  if(r.camera==='phone_screen')drawPhoneScreen(r);

@@ -1,0 +1,452 @@
+{
+  "title": "Likha Studio V3 camera tour",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male",
+      "hairStyle": "two_block"
+    },
+    "Lia": {
+      "preset": "ls_ponytail_female"
+    }
+  },
+  "scenes": [
+    {
+      "place": "park",
+      "camera": "cinematic_push",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Cinematic Push"
+    },
+    {
+      "place": "park",
+      "camera": "cinematic_pull",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Cinematic Pull"
+    },
+    {
+      "place": "park",
+      "camera": "glide_left",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Glide Left"
+    },
+    {
+      "place": "park",
+      "camera": "glide_right",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Glide Right"
+    },
+    {
+      "place": "park",
+      "camera": "tracking",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk_talk",
+          "facing": "auto",
+          "movement": {
+            "from": [
+              130,
+              706
+            ],
+            "to": [
+              398,
+              706
+            ],
+            "duration": 3
+          }
+        }
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Tracking"
+    },
+    {
+      "place": "park",
+      "camera": "side_tracking",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk_talk",
+          "facing": "auto",
+          "movement": {
+            "from": [
+              130,
+              706
+            ],
+            "to": [
+              398,
+              706
+            ],
+            "duration": 3
+          }
+        }
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Side Tracking"
+    },
+    {
+      "place": "park",
+      "camera": "front_tracking",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk_talk",
+          "facing": "auto",
+          "movement": {
+            "from": [
+              260,
+              635
+            ],
+            "to": [
+              270,
+              790
+            ],
+            "duration": 3
+          }
+        }
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "day",
+      "text": "Front Tracking"
+    },
+    {
+      "place": "park",
+      "camera": "rear_tracking",
+      "seconds": 3,
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "walk_talk",
+          "facing": "auto",
+          "movement": {
+            "from": [
+              270,
+              790
+            ],
+            "to": [
+              270,
+              635
+            ],
+            "duration": 3
+          }
+        }
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Rear Tracking"
+    },
+    {
+      "place": "lake",
+      "camera": "orbit_left",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Orbit Left"
+    },
+    {
+      "place": "lake",
+      "camera": "orbit_right",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Orbit Right"
+    },
+    {
+      "place": "park",
+      "camera": "crane_up",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Crane Up"
+    },
+    {
+      "place": "park",
+      "camera": "crane_down",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Crane Down"
+    },
+    {
+      "place": "park",
+      "camera": "dolly_zoom",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Dolly Zoom"
+    },
+    {
+      "place": "park",
+      "camera": "reveal",
+      "seconds": 3,
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "afternoon",
+      "text": "Reveal"
+    },
+    {
+      "place": "park",
+      "camera": "reaction",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "shocked",
+      "light": "evening",
+      "text": "Reaction"
+    },
+    {
+      "place": "library",
+      "camera": "rack_focus",
+      "seconds": 3,
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Rack Focus"
+    },
+    {
+      "place": "park",
+      "camera": "extreme_wide",
+      "seconds": 3,
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Extreme Wide"
+    },
+    {
+      "place": "park",
+      "camera": "full_body",
+      "seconds": 3,
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Full Body"
+    },
+    {
+      "place": "park",
+      "camera": "medium",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Medium"
+    },
+    {
+      "place": "park",
+      "camera": "medium_close",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Medium Close"
+    },
+    {
+      "place": "park",
+      "camera": "close_up",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "evening",
+      "text": "Close Up"
+    },
+    {
+      "place": "park",
+      "camera": "extreme_close",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Extreme Close"
+    },
+    {
+      "place": "library",
+      "camera": "over_shoulder",
+      "seconds": 3,
+      "cast": [
+        "Nico",
+        "Lia"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Over Shoulder"
+    },
+    {
+      "place": "park",
+      "camera": "low_angle",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Low Angle"
+    },
+    {
+      "place": "park",
+      "camera": "high_angle",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "High Angle"
+    },
+    {
+      "place": "park",
+      "camera": "overhead",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Overhead"
+    },
+    {
+      "place": "park",
+      "camera": "bird_eye",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Bird Eye"
+    },
+    {
+      "place": "park",
+      "camera": "three_quarter",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "night",
+      "text": "Three Quarter"
+    },
+    {
+      "place": "park",
+      "camera": "side_profile",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "dawn",
+      "text": "Side Profile"
+    },
+    {
+      "place": "park",
+      "camera": "pov",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "dawn",
+      "text": "Pov"
+    },
+    {
+      "place": "park",
+      "camera": "dutch",
+      "seconds": 3,
+      "cast": [
+        "Nico"
+      ],
+      "speaker": "Nico",
+      "emotion": "happy",
+      "light": "dawn",
+      "text": "Dutch"
+    }
+  ]
+}
