@@ -16,6 +16,9 @@ const CINEMA=(()=>{
  }
  function compose(q,r,time,poses){
   const id=r.camera,u=glide((time-r.start)/r.seconds),a=target(r,poses),sweep=u*2-1;
+  // The baked tracking camera pans by shifting the stage in logical pixels.
+  // Keep this separate from physical travel and the live stage's own view.
+  q.skyFollow=+(!!r.cameraFollow||id==='tracking'||id.endsWith('_tracking'));
   const key=!r.actorLens&&ids.includes(id);
   if(!key){
    if(a&&id===a.name){const pt=aim(r,a,time);q.pos=270-pt.x;q.dip=356-472-(pt.y-247*a.k-472)*q.zoom}
@@ -62,12 +65,14 @@ const CINEMA=(()=>{
    const dist=Math.hypot(old.pos-q.pos,(old.dip-q.dip)*.44,(old.zoom-q.zoom)*124);
    const dur=Math.min(r.seconds*.63,r.camera==='reaction'?.42:clamp(.58+.002*dist,.62,1.25));
    const f=glide((t-r.start)/dur);
-   for(const key of ['zoom','pos','dip','travel','roll','orbit','lift'])q[key]=mix(old[key]||0,q[key]||0,f);
+   for(const key of ['zoom','pos','dip','travel','roll','orbit','lift','skyFollow'])q[key]=mix(old[key]||0,q[key]||0,f);
   }
   const limit=Math.max(0,435-270/q.zoom);
   q.pos=clamp(q.pos,-limit,limit);q.dip=clamp(q.dip,-488*(q.zoom-1),472*(q.zoom-1));
   // Distinguish a physical truck from a pan or tilt. Translation alone never scrolls the sky.
   q.yaw=r.camera.startsWith('pan')?-q.pos/640:-(q.orbit||0)*.51;
+  // Convert the pan to a view angle, leaving the dome and cloud rings world-aligned.
+  if(q.skyFollow&&!r.camera.startsWith('pan'))q.yaw-=q.skyFollow*Math.atan(q.pos/640);
   q.pitch=r.camera.startsWith('tilt')?q.dip/640:-(q.lift||0)*.21;
   q.focal=640*q.zoom*(1-(q.travel||0)/6);
   q.cy=472+(335-472)*q.zoom+(q.pitch?0:q.dip);
