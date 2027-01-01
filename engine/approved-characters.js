@@ -151,7 +151,7 @@ function mouthPath(width,bend,gap,skew,round){
   const hop=jumpLift+danceLift;
   const sitDrop=seated?.32:0, lean=exchangePose?0:walk?.027*gait.swing(1)*(directed?YS:1):action==='dance'?.045*sin(local*3.5):mood==='sad'?.025:.023*strength*beatMotion;
   const sway=exchangePose?0:walk?.012*gait.swing(1):action==='dance'?.025*sin(local*3.5):.010*strength*beatMotion;
-  const bob=.005*sin(local*2.2+phase)+gait.rootBob+(action==='laugh'||action==='sit_laugh'?.018*Math.sin(local*12)**2:0)+(mood==='cry'?.008*Math.sin(local*10):0);
+  const bob=.005*sin(local*2.2+phase)+gait.rootBob+(action==='laugh'||action==='sit_laugh'?.018*Math.sin(local*12+phase)**2:0)+(mood==='cry'?.008*Math.sin(local*10):0);
   const m={strength};
   function upperPoint(a,b,offset){let Y=b-.95;return {x:a*cos(lean)-Y*sin(lean)+sway,y:.95+a*sin(lean)+Y*cos(lean)+offset+bob+hop-sitDrop}}
   function art(mesh,a,b,d,sx,ry,col,roll=0,paint=1){let q=upper?upperPoint(a,b,bodyOffset):{x:a,y:b+bodyOffset};if(directed&&section==='torso'){q.x*=.78+.22*Math.abs(YC);sx*=.78+.22*Math.abs(YC)}
@@ -266,20 +266,27 @@ function mouthPath(width,bend,gap,skew,round){
  if(outfit==='apron')line(.14*turn,1.46,.12*turn,1.03,actor.accent||'#4b8279',.020,.098)}
  }
  section='arm';
- const exchange=directed?null:exchangePose;
+ const exchange=(!directed||person.facing==='front'&&!person.turnTo)?exchangePose:null;
+ // A front-facing rig is not mirrored by the canvas. Reach with the inner hand.
+ const handSide=exchange&&directed&&exchangePair(r).x<person.x?-1:1;
+ const offering=action==='give';
+ const reach=exchange?(offering?smooth((p-.06)/.37)*(1-smooth((p-.54)/.24))
+                              :smooth((p-.26)/.22)*(1-smooth((p-.57)/.39))):0;
+ const armTime=local*(1+.065*sin(phase*2))+phase*.73;
  const twoHand=person.hold&&PROP_TWO_HAND.has(person.hold)&&!['give','receive'].includes(action);
  const carried=exchange?(exchange.carried?exchange.id:null):person.hold;
  const held=carried||({read:'book',write:'pencil',drink:'cup',phone:'phone',text_phone:'phone',type:'laptop',sweep:'broom',eat:'spoon',cook:'spoon',count:'money',wipe:'tissue'})[action];
  let hands=[];
  for(const side of [-1,1]){
-  const right=side===1,cycle=(1-cos(local*4+phase))/2,pulse=gestureBeat(local,phase+side*.35),beat=sin(PI*p),sx=side*.235,sy=1.46;
+  const right=side===1,cycle=(1-cos(armTime*4))/2,pulse=gestureBeat(local,phase+side*.35),beat=sin(PI*p),sx=side*.235,sy=1.46;
   // Relaxed bare stick limbs: stable shoulders, gravity-aligned elbows, modest
   // opposite-leg swing, and a single speech-driven gesture rather than akimbo.
   if(!held&&actor.accessory!=='cane'&&(walk||['talk','walk_talk','idle','nod','shake'].includes(action))){
    const swing=walk?-gait.swing(side):0;
    const emphasis=talk?strength*(walk?.64:1)*gestureEnergy*smooth(.46+.54*pulse)*(right?1:.24):0;
    const upperAngle=.38*swing+.20*emphasis,foreAngle=upperAngle+.12+.89*emphasis;
-   const upperOut=.032+.085*emphasis,foreOut=.018+.13*emphasis;
+   const rest=walk?0:.006*sin(armTime*1.8+side);
+   const upperOut=.032+.085*emphasis+rest,foreOut=.018+.13*emphasis+rest;
    // The rear shoulder follows the silhouette. Ease away from the
    // centreline so the projected wrist cannot cross the actor's back.
    const near=side*YS<0,profile=smooth((sideView-.54)/.46);
@@ -313,10 +320,20 @@ function mouthPath(width,bend,gap,skew,round){
    }
    hands.push({hx,hy});continue
   }
+  if(exchange){
+   const active=side===handSide;
+   const carry=active?(offering?1-smooth((p-.53)/.24):smooth((p-.51)/.18)):0;
+   const blend=active?reach:0;
+   const hx=side*mix(.295+.03*carry+.007*pulse,exchange.x/scale,blend);
+   const hy=mix(.93+.225*carry+.006*pulse,-exchange.y/scale+.035-bob-hop+sitDrop,blend);
+   const ex=(sx+hx)/2+side*(.04+.04*carry),ey=(sy+hy)/2-.102*blend-.025*carry;
+   bar(sx,sy,ex,ey,.028,.016,ink);bar(ex,ey,hx,hy,.135,.016,ink);
+   oval(hx,hy,.14,.023,.029,ink);hands.push({hx,hy});continue
+  }
   let hx=side*(.325+.012*pulse),hy=.94,gesture='rest';
   if(walk){const swing=-gait.swing(side);hx+=swing*(gait.run?.15:.09);hy+=Math.abs(swing)*(gait.run?.18:.065);if(held&&right){hx=.36;hy=1.10;gesture='grip'}}
   else if(action==='wave'&&right){hx=.46+.07*sin(local*8);hy=1.70+.04*sin(local*4);gesture='open';}
-  else if(action==='point'&&right){hx=.53+.07*beat;hy=1.33+.06*pulse;gesture='point';}
+  else if(action==='point'&&right){const lift=smooth(p/.24)*(1-smooth((p-.69)/.31));hx=.30+.26*lift;hy=.94+(.36+.025*pulse)*lift;gesture='point';}
   else if(action==='clap'||action==='plead'||action==='cover'){hx=side*(action==='clap'?.022+.14*Math.abs(sin(local*5)):.052);hy=action==='cover'?1.76:1.25+.025*pulse;gesture='open';}
   else if(action==='cry'||action==='wipe'){const u=.5+.5*sin(local*3.3);hx=right?.22-.07*u:-.15;hy=right?1.27+.43*u:1.16;gesture=right?'open':'rest';}
   else if(action==='cross'){hx=-side*.12;hy=1.22;}
@@ -324,19 +341,19 @@ function mouthPath(width,bend,gap,skew,round){
   else if(action==='shrug'||action==='jump'||action==='dance'){hx=side*(.43+.07*pulse);hy=action==='jump'?1.20+.45*Math.sin(PI*jumpCycle):1.36+.15*sin(local*4+side);gesture='open';}
   else if(action==='sweep'){hx=(right?.49:.32)+.04*pulse;hy=right?.82:1.03;}
   else if(held==='guitar'&&twoHand){hx=right?.27:-.20;hy=right?1.33:1.08;}
-  else if(['type','write','read','count','text_phone'].includes(action)||twoHand){hx=side*.10+.012*pulse;hy=1.20+.02*sin(local*9+side);}
+  else if(['type','write','read','count','text_phone'].includes(action)||twoHand){hx=side*.10+.012*pulse;hy=1.20+.012*sin(armTime*3.4+side);}
   else if(action==='sleep'){hx=side*.08+.12;hy=1.54;}
   else if(action==='cook'&&right){hx=.28+.12*pulse;hy=1.14+.05*cos(local*5);}
   else if(['eat','drink'].includes(action)&&right){hx=.25-.11*cycle;hy=1.15+.45*cycle;}
   else if(action==='phone'&&right){hx=.33;hy=1.74;}
   else if(action==='think'&&right){hx=.11;hy=1.55;}
-  else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;if(exchange){hx=mix(hx,exchange.x/scale,exchange.blend);hy=mix(hy,-exchange.y/scale+.035-bob-hop+sitDrop,exchange.blend)}}
+  else if(['give','receive'].includes(action)&&right){hx=.38+.16*beat;hy=1.20+.04*beat;}
   else if(held&&right){const tall=['paddle','fishing_net','broom','stick_broom','umbrella'].includes(held);hx=tall?.49:.34;hy=tall?.88:1.14;}
   else if(talk&&right){let amp=mood==='angry'?.13:mood==='sad'?.04:.10;hx=.34+amp*(.5+.5*beatMotion)*strength;hy=1.10+.20*strength*(.5+.5*beatMotion)*(.4+.6*gestureEnergy);gesture=mood==='angry'?'grip':'open';}
   else if(talk&&!right){hx=-.31-.09*strength*Math.max(0,-beatMotion);hy=1.02+.12*strength*Math.max(0,-beatMotion);gesture='open';}
   else if(mood==='sad'||mood==='shy'){hx=side*.14;hy=1.10;}
   let dx=hx-sx,dy=hy-sy,len=Math.max(.001,Math.hypot(dx,dy));const maxReach=action==='sweep'?.65:.565;if(!exchange&&len>maxReach){hx=sx+dx*maxReach/len;hy=sy+dy*maxReach/len;dx=hx-sx;dy=hy-sy;len=maxReach}const bend=Math.sqrt(Math.max(.001,.285**2-(len*.5)**2));
-  const elbow=side*Math.tanh((dy-side*dx-.05)*10),ex=(hx+sx)*.5+elbow*dy/len*bend,ey=(hy+sy)*.5-elbow*dx/len*bend;
+  const elbow=action==='point'&&right?-1:side*Math.tanh((dy-side*dx-.05)*10),ex=(hx+sx)*.5+elbow*dy/len*bend,ey=(hy+sy)*.5-elbow*dx/len*bend;
   let SX=sx,EX=ex,HX=hx;
   let depth=Math.abs(hx)<.24?.13:.028;
   if(directed){const near=side*YS<0;depth=near?.138:.010;SX=sx*YC+side*YS*.034;const fore=walk?-gait.swing(side)*.15:(right&&held?.25:right&&gesture!=='rest'?.22:.02);HX=hx*YC+YS*fore;EX=ex*YC+YS*fore*.4; if(!walk&&held&&right){HX+=YS*.10;EX+=YS*.05}}
@@ -581,7 +598,7 @@ function mouthPath(width,bend,gap,skew,round){
   c.restore();
  }
  c.restore();
- if(held&&!(directed&&rear>.7&&['read','text_phone','type','count'].includes(action))){const a=hands[1],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?(directed?(hands[0].hx+a.hx)/2:0):a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy,grip=upperPoint(hx,hy,-.035);grip.y=ageY(grip.y);
+ if(held&&!(directed&&rear>.7&&['read','text_phone','type','count'].includes(action))){const a=hands[handSide===1?1:0],center=twoHand||['read','type','count','text_phone'].includes(action),hx=center?(directed?(hands[0].hx+a.hx)/2:0):a.hx,hy=center?(hands[0].hy+a.hy)/2:a.hy,grip=upperPoint(hx,hy,-.035);grip.y=ageY(grip.y);
   c.save();c.translate(x+(directed?1:person.left?-1:1)*grip.x*scale,y-grip.y*scale);
   const propScale=action==='sweep'&&['broom','stick_broom'].includes(held)?grip.y*scale/(propSprite(held).bottom+13):(exchange?mix(k*size,exchange.scale,exchange.blend):k*size)*propGripScale(held);at(0,0,()=>propArtAt(held,t,r.signboard||undefined,'grip'),held==='guitar'?.82:0,propScale);
   const handDot=(xx,yy)=>{c.beginPath();c.ellipse(xx,yy,3.2*k,3.7*k,0,0,TAU);c.fillStyle=ink;c.fill()};if(!center)handDot(0,0);else for(const h of hands){let q=upperPoint(h.hx,h.hy,-.035);handDot((directed?1:person.left?-1:1)*(q.x-grip.x)*scale,-(ageY(q.y)-grip.y)*scale)}c.restore();
