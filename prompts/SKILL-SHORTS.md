@@ -62,7 +62,7 @@ Use with MASTER-PROMPT.md. Produce original Filipino stories and valid scene JSO
 }
 ```
 
-For the complete registered lists (61 places, 100 props, 24 approved presets, 12 animals, 10 vehicles, 14 effects, 38 actions, 16 emotions including aliases), consult MASTER-PROMPT.md. All locations use pre-baked perspective 3D scenes with 2.5D characters and live overlays; not a live mesh-based character rig. Voice energy controls mouth opening, not linguistic lip sync. Do not claim device-specific performance without testing.
+For the complete registered lists (61 places, 100 props, 24 approved presets, 12 animals, 10 vehicles, 14 effects, 38 actions, 25 emotions), consult MASTER-PROMPT.md. All locations use pre-baked perspective 3D scenes with 2.5D characters and live overlays; not a live mesh-based character rig. Voice energy controls mouth opening, not linguistic lip sync. Do not claim device-specific performance without testing.
 
 ## Walking sample revision
 Optional movement.via is an array of up to 16 intermediate [x,y] waypoints between from and to; duration covers the whole route. The sample uses walk_talk, facing:auto, a continuous loop, camera:push and cameraFollow:true to show eight directions. Keep the route within the visible walkable area. Ordinary approved-character talk/idle/walk poses now use relaxed stick limbs and modest speech-driven gestures. The startup sample uses the first ten seconds of the original provided voice recording.
@@ -102,3 +102,15 @@ Use an ls_ preset and set hairStyle on the character. An individual cast entry c
 The exact hairStyle IDs are
 
 sidepart, two_block, middle_part, low_fade, undercut, pompadour, wavy, messy, swept, crop, buzzcut, mohawk, pixie, spiky, curls, afro, mullet, top_knot, ponytail, bob, long, bun, pigtails, braid, double_bun, curtain_bangs, wavy_long, wolf_cut, half_ponytail, blunt_bangs, twin_braids, high_pony, tuft, bald, cap.
+
+## Facial expressions
+
+Use the emotion field on the scene for its speaker or on a cast entry for a specific reaction. For listeners, set the reaction on their own cast entry. The approved ls_ presets support the full set of 25 IDs.
+
+happy, shy, sad, shocked, angry, calm, cry, worried, relieved, sleepy, proud, confused, excited, tired, serious, embarrassed, laugh, curious, skeptical, scared, annoyed, amused, wink, nervous, in_love.
+
+    {"name":"Nico","action":"talk","emotion":"curious","facing":"front"}
+
+Use wink for a timed one-eye wink. Use emotion laugh for a smile with closed eyes and an open mouth. Choose action laugh or sit_laugh to include the body movement. Laugh, cry, wipe and sleep actions take priority over the requested expression. In consecutive shots in the same location, a returning character eases into a different expression over up to 0.22 seconds. Use a front or three-quarter view for subtle eye movements.
+
+During dialogue the mouth responds to the existing volume envelope. The engine does not identify individual phonemes. Narrator audio does not drive cast speech. Reading and texting direct the gaze downward. Both character renderers omit ears. Classic portrait characters use simplified equivalents for the extra emotions.

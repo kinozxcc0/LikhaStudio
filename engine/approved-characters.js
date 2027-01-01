@@ -56,8 +56,6 @@ const spikeHair=poly2([[-.58,.01],[-.59,.28],[-.44,.47],[-.24,.57],[-.06,.55],[.
 const femaleHair=poly2(pathParts(cubic([-.58,-.04],[-.67,.35],[-.41,.63],[-.05,.60]),cubic([-.05,.60],[.33,.64],[.63,.37],[.59,-.05]),cubic([.59,-.05],[.48,.04],[.41,.24],[.22,.33]),cubic([.22,.33],[.02,.16],[-.24,.20],[-.50,.08]),cubic([-.50,.08],[-.54,.02],[-.56,-.02],[-.58,-.04])).slice(0,-1));
 const fringe=poly2(pathParts(cubic([-.35,.47],[-.20,.55],[.02,.54],[.12,.43]),cubic([.12,.43],[.02,.47],[-.18,.50],[-.35,.47])).slice(0,-1));
 const lensRing={points:circlePoints(48),ring:true};
-const earArt=poly2(pathParts(cubic([-.15,1],[.65,1],[1,.54],[.84,-.15]),cubic([.84,-.15],[.65,-.70],[.20,-1],[-.28,-.91]),cubic([-.28,-.91],[-.9,-.72],[-1,-.16],[-.85,.43]),cubic([-.85,.43],[-.73,.88],[-.40,1],[-.15,1])).slice(0,-1));
-const earFold=poly2(pathParts(cubic([-.55,.43],[-.12,.74],[.65,.38],[.45,-.34]),cubic([.45,-.34],[.39,-.03],[.15,.38],[-.55,.43])).slice(0,-1));
 const hairSweep=poly2(pathParts(cubic([-.48,.24],[-.40,.50],[-.12,.62],[.19,.51]),cubic([.19,.51],[-.06,.55],[-.32,.42],[-.48,.24])).slice(0,-1));
 const hairSweep2=poly2(pathParts(cubic([-.36,.34],[-.19,.46],[.02,.49],[.26,.40]),cubic([.26,.40],[.05,.44],[-.17,.41],[-.36,.34])).slice(0,-1));
 const hairSweep3=poly2(pathParts(cubic([.22,.46],[.37,.44],[.47,.32],[.51,.19]),cubic([.51,.19],[.44,.33],[.33,.40],[.22,.46])).slice(0,-1));
@@ -85,13 +83,8 @@ const floralPetal=poly2(pathParts(cubic([0,-.30],[-.8,.10],[-.80,1],[0,1]),cubic
 const palmArt=poly2(pathParts(cubic([-.22,.92],[-.48,.92],[-.61,.28],[-.55,-.32]),cubic([-.55,-.32],[-.47,-.93],[-.04,-1.0],[.14,-.66]),cubic([.14,-.66],[.32,-.46],[.20,-.14],[.29,-.10]),cubic([.29,-.10],[.43,-.24],[.65,-.13],[.61,.13]),cubic([.61,.13],[.56,.52],[.31,.84],[.10,.95]),cubic([.10,.95],[-.03,.99],[-.12,.96],[-.22,.92])).slice(0,-1));
 const pantsArt=poly2([[-.27,.18],[.27,.18],[.27,-.18],[.04,-.18],[0,-.10],[-.04,-.18],[-.27,-.18]]);
 const collar=poly2([[-.13,.10],[0,-.04],[.13,.10],[.06,.13],[0,.05],[-.06,.13]]);
-const happyMouth=poly2(pathParts(cubic([-.08,.025],[-.03,.00],[.03,.00],[.08,.025]),cubic([.08,.025],[.05,-.06],[-.05,-.06],[-.08,.025])).slice(0,-1));
-const openMouth=poly2(ellipsePts(0,0,.073,.048)),tongue=poly2(ellipsePts(0,-.017,.036,.017));
 const browShape=poly2([[-.09,-.012],[-.06,.021],[.005,.032],[.065,.021],[.085,.001],[.02,.006],[-.05,-.003]]);
-const mouthFrown=poly2(pathParts(cubic([-.075,-.020],[-.026,.032],[.025,.032],[.075,-.020]),cubic([.075,-.020],[.027,.009],[-.027,.009],[-.075,-.020])).slice(0,-1));
 const mouthStraight=poly2(ellipsePts(0,0,.056,.011));
-const mouthWide=poly2(pathParts(cubic([-.088,.026],[-.035,.013],[.035,.013],[.088,.026]),cubic([.088,.026],[.068,-.075],[-.068,-.075],[-.088,.026])).slice(0,-1));
-const teeth=poly2(pathParts(cubic([-.068,.017],[-.022,.011],[.022,.011],[.068,.017]),cubic([.068,.017],[.048,-.014],[-.048,-.014],[-.068,.017])).slice(0,-1));
 const lashCurve=poly2(pathParts(cubic([-.060,-.014],[-.026,.048],[.026,.048],[.060,-.014]),cubic([.060,-.014],[.026,.020],[-.026,.020],[-.060,-.014])).slice(0,-1));
 const tearShape=poly2(pathParts(cubic([0,.035],[.014,.010],[.030,-.004],[.024,-.022]),cubic([.024,-.022],[.015,-.046],[-.015,-.046],[-.024,-.022]),cubic([-.024,-.022],[-.03,-.004],[-.014,.010],[0,.035])).slice(0,-1));
 const EMOTIONS={
@@ -101,10 +94,36 @@ const EMOTIONS={
  angry:[.59,.37,-.025,-.83,.8,.018,0,0],shocked:[1.44,-.12,.052,-.05,1.25,-.02,0,0],
  cry:[.53,-.36,.022,-.96,.72,.06,1,.08],shy:[.78,-.04,.012,.55,.65,-.06,0,.55],
  sleepy:[.12,.04,-.013,-.22,.25,0,0,0],relieved:[.7,.03,.014,.72,.6,-.025,0,.12],
- proud:[1.02,0,.025,.78,.86,-.025,0,.08],confused:[.96,-.18,.025,-.15,.7,.08,0,0],tired:[.38,-.08,-.012,-.22,.5,.04,0,0],serious:[.77,.11,-.01,-.18,.68,0,0,0],embarrassed:[.65,-.10,.005,.32,.6,.08,0,.7]
+ proud:[1.02,0,.025,.78,.86,-.025,0,.08],confused:[.96,-.18,.025,-.15,.7,.08,0,0],tired:[.38,-.08,-.012,-.22,.5,.04,0,0],serious:[.77,.11,-.01,-.18,.68,0,0,0],embarrassed:[.65,-.10,.005,.32,.6,.08,0,.7],
+ curious:[1.12,.06,.017,.24,.85,-.115,0,0],
+ skeptical:[.68,.09,.002,-.18,.62,.062,0,0],
+ scared:[1.32,-.35,.033,-.66,.85,.037,0,0],
+ annoyed:[.45,.16,-.018,-.22,.66,-.018,0,0],
+ amused:[.62,.08,.012,.8,1,.056,0,.18],
+ wink:[1,.03,.021,.93,.88,-.083,0,.26],
+ nervous:[.93,-.24,.014,.41,.73,-.042,0,.26],
+ in_love:[1.12,-.11,.015,.91,.83,.065,0,.87]
 };
 const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'shocked',scared:'shocked',fear:'shocked',embarrassed:'shy',proud:'happy',tired:'sleepy',sleep:'sleepy',crying:'cry',laughing:'laugh',smile:'happy'};
 
+// Sample the timeline directly so scrubbing and playback yield identical poses.
+function moodFor(a){
+ const act=a.action;
+ if(act==='laugh'||act==='sit_laugh')return 'laugh';
+ if(act==='cry'||act==='wipe')return 'cry';
+ if(act==='sleep')return 'sleepy';
+ return EMOTIONS[a.emotion]?a.emotion:moodAlias[a.emotion]||'calm';
+}
+function pulse(time,start,rise,hold,fall){
+ return smooth((time-start)/rise)*(1-smooth((time-start-rise-hold)/fall));
+}
+function mouthPath(width,bend,gap,skew,round){
+ // Two curved edges meet at the corners. Keep the smile through a syllable.
+ const left=[-width,bend-skew],right=[width,bend+skew];
+ const inner=width*(.45+.76*round),top=gap*.43-bend*.32,bottom=-gap*.9-bend*.32;
+ return poly2(pathParts(cubic(left,[-inner,top],[inner,top],right,12),
+  cubic(right,[inner,bottom],[-inner,bottom],left,12)).slice(0,-1));
+}
  return function(person,x,y,k,r,t,p,power){
   const spec=APPROVED_DESIGNS[person.approvedDesign],actor={...spec,skin:person.skin,hair:person.hair,shirt:person.cloth,bottom:person.hem,ageStyle:person.ageStyle||spec.ageStyle};
   if(person.hairStyle)actor.hairStyle=person.hairStyle;
@@ -116,8 +135,14 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   const aged=person.ageStyle,ageSize=aged==='child'?.88:aged==='teen'?.96:aged==='senior'?.96:aged?1:spec.size||1,bodyRatio=aged==='child'?.82:aged==='teen'?.94:1;
   const ageY=v=>v<1.55?v*bodyRatio:1.55*bodyRatio+(v-1.55);
   const action=person.action||'idle',talk=r.speaker===person.name&&action!=='text_phone',local=t-r.start,phase=person.phase||0;
-  const walk=person.motionActive?person.walking:MOVE_ACTIONS.has(action),seated=['sit','eat','sit_laugh'].includes(action),mood=action==='laugh'||action==='sit_laugh'?'laugh':action==='cry'||action==='wipe'?'cry':action==='sleep'?'sleepy':EMOTIONS[person.emotion]?person.emotion:moodAlias[person.emotion]||'calm';
-  const e=EMOTIONS[mood],size=ageSize,hs=actor.hairStyle,outfit=actor.outfit,pants=actor.pants,female=['ponytail','bob','long','bun','pigtails'].includes(hs),skin=actor.skin,h=actor.hair,shirt=actor.shirt,bottom=actor.bottom,ink='#2b2027';
+  const walk=person.motionActive?person.walking:MOVE_ACTIONS.has(action),seated=['sit','eat','sit_laugh'].includes(action),mood=moodFor(person);
+  const blend=smooth(local/Math.min(.22,(r.end-r.start)*.5));
+  const last=blend<1&&typeof shots!=='undefined'&&idx>0&&shots[idx]===r?shots[idx-1]:null;
+  const prior=last&&last.place===r.place&&last.layout.find(a=>a.name===person.name);
+  const before=prior?moodFor(prior):mood;
+  const weight=id=>(before===id?1-blend:0)+(mood===id?blend:0);
+  const e=before===mood?EMOTIONS[mood]:EMOTIONS[mood].map((v,i)=>mix(EMOTIONS[before][i],v,blend));
+  const size=ageSize,hs=actor.hairStyle,outfit=actor.outfit,pants=actor.pants,female=['ponytail','bob','long','bun','pigtails'].includes(hs),skin=actor.skin,h=actor.hair,shirt=actor.shirt,bottom=actor.bottom,ink='#2b2027';
   const envelope=smooth(local/.25)*smooth((r.end-t)/.25), strength=talk?envelope:0, exchangePose=handoverTarget(person,r,p);
   let upper=false,bodyOffset=0,commands=[],scale=k*137*size,section='limb';
   const gait=actorGait(r,person,t,scale),beatMotion=gestureBeat(local,phase),gestureEnergy=.48+.18*sin(local*2.14+phase)+.09*sin(local*3.48+phase*.72);
@@ -323,13 +348,13 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  const hy=2.04,headScale=.655;
  let [eyeOpen,browAngle,browUp,smile,speech,tilt,tears,blush]=e;
  const nod=action==='nod'?.065*sin(local*5):action==='shake'?.095*sin(local*8):0,headRoll=tilt+nod+.030*strength*beatMotion+.009*sin(local*2.1+phase);
- const expressiveLift=action==='nod'?.032*sin(local*5):mood==='shocked'?.022*smooth(local/.18):mood==='sad'?-.014:0;
+ const expressiveLift=action==='nod'?.032*sin(local*5):.022*weight('shocked')-.014*weight('sad')+.008*strength*beatMotion;
  const C=cos(headRoll),S=sin(headRoll);
  function head(mesh,x,y,z,sx,sy,col,roll=0,paint=1){art(mesh,headScale*(C*x-S*y),hy+expressiveLift+headScale*(S*x+C*y),z,sx*headScale,sy*headScale,col,roll+headRoll,paint)}
  function hOval(x,y,z,sx,sy,col,roll=0){head(disc,x,y,z,sx,sy,col,roll)}
  // One round skull and one set of facial landmarks for the entire turn.
  // Longitude is measured around the scalp, not changed by discrete direction IDs.
- const radius=.55,earShade=tone(skin,.76),hairLight=tone(h,1.22);
+ const radius=.55,hairLight=tone(h,1.22);
  const project=(lx,z)=>({x:lx*YC+z*YS,depth:z*YC-lx*YS});
  const surface=(lx,yy)=>Math.sqrt(Math.max(.018,radius*radius-lx*lx-yy*yy));
  const rearX=-YS*.43;
@@ -403,33 +428,9 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  if(hs==='long'){hOval(rearX*.32,-.13,-.025,.58,.69,ink);hOval(rearX*.32,-.13,-.019,.56,.67,h)}
  if(hs==='bun'){hOval(rearX*.45,.60,-.025,.22,.185,ink);hOval(rearX*.45,.60,-.019,.195,.162,h);hOval(rearX*.45-.055,.65,-.012,.027,.10,hairLight,-.25)}
  if(hs==='pigtails')for(const d of [-1,1]){const p=project(d*.49,-.15);hOval(p.x,.22,p.depth>0?.126:-.02,.17,.145,ink,d*.45);hOval(p.x,.22,p.depth>0?.129:-.014,.148,.123,h,d*.45)}
- // Far ears are behind the outline; near ear moves naturally across the skull.
- for(const d of [-1,1]){
-  const ear=project(d*.555,-.035),near=ear.depth>0;
-  // Preserve the approved straight-on artwork exactly.
-  if(sideView<.00001&&!rear){
-   const visibility=near?1:smooth(1-Math.abs(ear.depth)/.27);
-   const ex=ear.x,ey=-.075,ez=near?.150:.092,w=(.053+.013*sideView)*visibility;
-   head(earArt,ex,ey,ez,d*(w+.008),.092*visibility,ink,d*.16);
-   head(earArt,ex,ey,ez+.003,d*w,.080*visibility,skin,d*.16);
-   head(earFold,ex,ey+.006,ez+.005,d*.030*visibility,.049*visibility,earShade,d*.14);
-   continue;
-  }
-  const rearView=smooth(rear/.84),toward=-d*YS,visible=toward>=0?1:Math.max(rearView,1-smooth(sideView/.34));
-  if(visible<.015)continue;
-  const ex=mix(ear.x-.092*YS, -d*.578,rearView),ey=-.061-.014*(1-sideView);
-  const z=toward>.13&&rearView<.98?.150:.092;
-  const w=(.050+.016*sideView)*visible,height=(.085+.009*sideView)*visible;
-  const orientation=turn;
-  head(earArt,ex,ey,z,orientation*(w+.008*visible),height,ink,-turn*.13);
-  head(earArt,ex,ey,z+.003,orientation*w,height*.86,skin,-turn*.13);
-  head(earFold,ex,ey+.006,z+.005,turn*.044*visible,.060*visible,earShade,-turn*.13);
-  if(toward>.2&&rearView<.98)hOval(ex-turn*.012,ey-.011,z+.007,.008,.015,earShade,-turn*.24);
-
- }
  head(disc,0,0,.10,.579,.579,ink);head(disc,0,0,.112,radius,radius,skin,0,2);
  if(hs==='bald'){
-  // Plain scalp in every view. The skull and ears were already painted.
+  // Plain scalp in every view.
  }else if(hs==='tuft'){
   const p=project(-.06,.08);hOval(p.x,.48,.137,.19,.12,ink,-.25*YC);hOval(p.x,.49,.141,.166,.10,h,-.25*YC);
  }else{
@@ -443,9 +444,9 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
     const angle=Math.atan2(sin(longitude),cos(longitude));
     hairline=scalpFringe(cut[0],angle)-.39*b;
    }
-   const yy=mix(hairline,-.55*cos(theta),smooth(rear/.95));
+   const yy=mix(hairline,-.557*cos(theta),smooth(rear/.70));
    const xx=Math.sqrt(Math.max(.02,radius*radius-hairline*hairline))*sin(theta);
-   edge.push([mix(xx,.562*sin(theta),smooth(rear/.95)),yy]);
+   edge.push([mix(xx,.562*sin(theta),smooth(rear/.70)),yy]);
   }
   const right=edge.at(-1),left=edge[0],a0=Math.atan2(right[1],right[0]),a1=Math.atan2(left[1],left[0]);
   const arc=[];
@@ -503,17 +504,42 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   if(front>.01)hOval(YS*.44,.464,.174,.068*front,.065,'#ffdc86');
  }
  if(actor.hat){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='flatcap'?'#8d7751':actor.hat==='helmet'?'#e5b94e':actor.accent||tone(shirt,.88);hOval(0,.47,.17,.56,.19,ink);hOval(0,.49,.173,.53,.16,hc);hOval(YS*.22,.36,.178,actor.hat==='straw'?.67:.36+.12*sideView,.061,hc)}
- const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),op=eyeOpen*blink;
- const lookingDown=['read','text_phone','write','type'].includes(action),gaze=lookingDown?0:.010*sin(local*1.1+phase);
+ // Gentle eye darts and staggered blinks use the actor phase, not frame counts.
+ const time=phase9Mod(t+phase*.71,10.4);
+ const blink=pulse(time,1.03,.066,.024,.108)+pulse(time,4.28,.08,.038,.135)+pulse(time,8.54,.068,.03,.10);
+ const wink=pulse(phase9Mod(local,2.4),.29,.115,.24,.14)*weight('wink');
+ const laugh=weight('laugh'),shock=weight('shocked'),fear=weight('scared');
+ const sleepy=weight('sleepy'),relief=weight('relieved'),love=weight('in_love');
+ const unsure=weight('skeptical'),curious=weight('curious'),amused=weight('amused');
+ const nervous=weight('nervous'),confused=weight('confused'),annoyed=weight('annoyed');
+ const lookingDown=['read','text_phone','write','type'].includes(action);
+ const other= !talk&&r.layout?.find(a=>a.name===r.speaker);
+ const focus=other?clamp((other.x-person.x)/100,-1,1)*.018*envelope:0;
+ const dart=pulse(time,2.14,.16,.76,.20)-pulse(time,6.43,.14,.53,.17);
+ const gaze=lookingDown?0:front*clamp(focus+.012*dart+.023*(unsure-annoyed-weight('shy'))+.024*nervous*sin(t*4+phase),-.034,.034);
+ const drop=lookingDown?.034:.019*(weight('shy')+weight('embarrassed')+weight('sad'))-.015*curious;
+ const raised=.037*unsure+.026*curious-.033*confused-.015*amused;
+ const voice=talk&&action!=='sleep'?smooth(((power||0)-.028)/.95):0;
  for(const d of [-1,1]){
   const lx=d*.166,eye=project(lx,surface(lx,.02)),vis=smooth((eye.depth+.015)/.19);
   if(vis<.03)continue;
-  const ex=eye.x*(1-.13*sideView),ey=.02-(lookingDown?.020:0),w=Math.max(.53,eye.depth/.51)*vis;
-  if(mood==='laugh'&&op<.42)head(lashCurve,ex,ey,.156,w,vis,ink);
-  else{hOval(ex+gaze*w,ey,.156,.036*w,Math.max(.005,.054*op)*vis,ink);if(op>.36)hOval(ex-.008*w,ey+.016*op,.159,.008*w,.010*op*vis,'#fff7df')}
-  const brow=project(lx,surface(lx,.135+browUp));head(browShape,brow.x*(1-.13*sideView),.135+browUp+.009*strength*beatMotion,.155,w,vis,ink,d*(browAngle+.04*strength*beatMotion));
-  if(blush>.08)hOval(ex,-.095,.151,.058*blush*w,.021*blush*vis,tone(skin,.88));
-  if(tears>.08)head(tearShape,ex,-.095-phase9Mod(local*.55+phase*.15,1)*.17,.161,.65*w,.65*vis,'#a9dcf3');
+  const ex=eye.x*(1-.13*sideView),ey=.02-drop,w=Math.max(.53,eye.depth/.51)*vis;
+  const closed=clamp(laugh+sleepy+relief*.95+(d===1?wink:0));
+  const lid=(1-blink*(1-wink))*(1-closed);
+  const op=lid*(eyeOpen+d*raised*5+.04*strength*beatMotion+.028*sin(t*2.4+phase));
+  const irisX=ex+gaze*w;
+  if(lid>.015)hOval(irisX,ey,.156,.036*w*lid,.054*op*vis,ink);
+  const shine=smooth((op-.25)/.45);
+  if(shine>0)hOval(irisX-.008*w,ey+.016*op,.159,.009*w*shine,.011*op*vis*shine,'#fff7df');
+  if(lid<.99)head(lashCurve,ex,ey,.156,w*(1-lid),vis*(1-lid)*mix(-.69,1,clamp(laugh+wink+relief)),ink);
+  const by=.135+browUp+d*raised+.012*strength*beatMotion+.004*sin(t*2.35+phase)+.012*(d===1?wink:0);
+  const brow=project(lx,surface(lx,by));
+  head(browShape,brow.x*(1-.13*sideView),by,.155,w,vis,ink,d*(browAngle+.04*strength*beatMotion)-raised*3);
+  if(blush>.08)hOval(ex,-.095,.151,.084*blush*w,.035*blush*vis,'#da625e9c');
+  if(tears>.01){
+   const fall=phase9Mod(t*.73+phase*.15+d*.14,1),size=.86*tears*smooth(fall/.13)*smooth((1-fall)/.18);
+   head(tearShape,ex,-.041-fall*fall*.285,.161,size*w,size*vis,'#bce7fe');
+  }
   if(actor.accessory==='glasses')head(lensRing,ex,.024,.167,.12*w,.103*vis,ink);
  }
  if(actor.accessory==='glasses'&&front>.12)hOval(YS*.48,.028,.17,.052*front,.012,ink);
@@ -522,11 +548,20 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  if(noseVis>.02&&sideView>.10)hOval(nose.x,-.058,.164,.028*sideView*noseVis,.018*noseVis,tone(skin,.85),-.2*YS);
  const mouth=project(0,surface(0,-.185)),mv=smooth((mouth.depth+.16)/.20),mw=Math.max(.57,front)*mv;
  if(mv>.025){
-  const mx=mouth.x*(1-.13*sideView),voice=talk?clamp(power||0)*(.88+.12*Math.abs(sin(local*9+phase))):0;
+  const mx=mouth.x*(1-.13*sideView);
   if(actor.mustache){for(const d of [-1,1])hOval(mx+d*.048*mw,-.108,.171,.07*mw,.027*mv,h,d*.14)}
-  if(mood==='laugh'){head(mouthWide,mx,-.175,.165,1.02*mw,1.05*mv,ink);head(teeth,mx,-.175,.167,.87*mw,.8*mv,'#fff4e5');head(tongue,mx,-.189,.168,.85*mw,.8*mv,'#d28c82')}
-  else if(voice>.14||mood==='shocked'){const opening=Math.max(mood==='shocked'?.65:.10,voice*speech);head(openMouth,mx,-.182,.165,(.72+.28*voice)*mw,opening*mv,ink);if(voice>.52)head(tongue,mx,-.187,.168,.70*mw,voice*.65*mv,'#d28c82')}
-  else head(smile<-.22?mouthFrown:smile>.33?happyMouth:mouthStraight,mx,-.185,.165,mw,.85*mv,ink);
+  const round=clamp(shock+.68*fear+.62*curious+voice*(.43+.33*sin(t*14+phase)+.22*sin(t*23)));
+  const base=.084*shock+.063*fear+.077*laugh+.036*weight('excited')+.019*curious+.015*nervous;
+  const gape=.024+.008*Math.abs(smile)+Math.max(base,.103*voice*speech)+laugh*.017*sin(t*12+phase);
+  const width=(.066+.030*Math.abs(smile)+.021*laugh+.026*voice+.011*love)*(1-.34*round);
+  const bend=smile*.043*(1-.45*voice),skew=.024*amused+.016*weight('proud')-.014*unsure+.011*confused;
+  const my=-.185-.16*gape;
+  head(mouthPath(width,bend,gape,skew,round),mx,my,.165,mw,mv,ink);
+  const inside=smooth((gape-.047)/.062);
+  if(inside>.01){
+   hOval(mx,my-(.40*gape+.22*bend)*mv,.167,.46*width*mw*inside,.135*gape*mv*inside,'#e28b89');
+   if(smile>.1)hOval(mx,my+(.14*gape+.17*bend)*mv,.168,.60*width*mw*inside,.009*mv*inside*smooth(smile/.6),'#fff4e5');
+  }
   if(['senior','elder'].includes(actor.ageStyle))for(const d of [-1,1]){const z=project(d*.24,surface(d*.24,-.08));if(z.depth>0)head(mouthStraight,z.x,-.08,.156,.42*mw,.40*mv,tone(skin,.69),d*.44)}
  }
  // Stable z sort recreates the approved vector planes; paths are reused per character.

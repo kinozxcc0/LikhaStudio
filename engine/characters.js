@@ -47,7 +47,7 @@ const approved=pose||r.layout.find(v=>v.name===name);if(approved.approvedDesign&
 if(Number.isFinite(approved.angle)||approved.motionActive||['child','teen'].includes(approved.ageStyle))return drawApprovedActor({...approved,approvedDesign:approved.girl?'ponytail_female':'casual_male',legacyDirectional:true},x,y,k,r,t,p,power);
 const person=approved,{girl,phase,skin,cloth,action,outfit,hem}=person,
  active=r.speaker===name||r.speaker==='Narrator',
- walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action),mood=({proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
+ walk=['walk','run'].includes(action),laugh=['laugh','sit_laugh'].includes(action)||person.emotion==='laugh',mood=({in_love:'shy',amused:'happy',scared:'shocked',nervous:'worried',annoyed:'angry',skeptical:'worried',curious:'happy',wink:'happy',laugh:'happy',proud:'happy',confused:'worried',excited:'shocked',tired:'sleepy',serious:'calm',embarrassed:'shy'})[person.emotion]||person.emotion,
  crying=action==='cry'||action==='wipe'||mood==='cry',sad=crying||mood==='sad'||mood==='worried',angry=mood==='angry',shy=mood==='shy',wow=mood==='shocked',
  beat=Math.sin(PI*p),bounce=sin(t*3.7+phase),step=sin(t*(action==='run'?19:11)+phase),dark=person.hair,gait=actorGait(r,person,t,k*137),
  hop=action==='jump'?Math.sin(PI*phase9Mod((t-r.start)*1.35,1))**2*38:action==='dance'?abs(sin(t*7))*8:walk?gait.rootBob*137:laugh?abs(sin(t*14))*6:0,

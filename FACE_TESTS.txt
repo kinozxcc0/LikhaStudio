@@ -1,0 +1,71 @@
+expression-library
+PASS 25 distinct frontal renders. 200 angle / emotion combinations unaffected by narrator audio.
+PASS mouth reacts to simulated voice energy, silence for texting/sleep, repeatable mid-transition seek.
+
+walking-demo
+PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 10.88ms/frame; not browser FPS
+PASS 4 stationary speech arm checks and one-scene startup, no live WebGL
+
+hair-library
+Front renders 35
+PASS 35 codes x 8 angles, shirt unchanged, bald invariant to hair color in eight views
+
+phase10
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
+
+feet-hair
+PASS 9 preset hairstyles, legacy catalog 35
+PASS 600 demo poses, 3600 leg and foot colors
+
+arm-stability
+{
+  "voice": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "quiet": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "pulse": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ]
+}
+PASS matched wrist coordinates for both arms across 600 frames and three audio inputs
+
+short-demo-r6
+PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 10-second story
+PASS 1080x1920 canvas, 60 FPS encoder setting verified

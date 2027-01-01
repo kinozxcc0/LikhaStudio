@@ -41,9 +41,8 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
    if(hs==='long'||hs==='bob'){const h=hs==='long'?103:55;path('M-59 -17Q-72 -65 0 -77Q67 -72 68 -15L74 '+h+'Q45 '+(h+7)+' 37 '+(h-6)+'L32 -7H-34L-38 '+(h-6)+'Q-58 '+(h+7)+' -73 '+h+'Z',hairFill,hairEdge,4);for(let d of [-1,1])for(let i=0;i<6;i++)path('M'+d*(42+i*4)+' -36Q'+d*(52+i*3)+' 16 '+d*(48+i*4)+' '+(h-3),null,shade(dark,.12+i*.025),1.5)}
    if(hs==='bun'||hs==='double_bun'){for(let d of hs==='bun'?[-1]:[-1,1]){oval(d*45,-65,25,23,hairFill,hairEdge,4);for(let i=0;i<5;i++)path('M'+(d*45-17+i*6)+' -80Q'+(d*45-3+i*3)+' -69 '+(d*45-11+i*4)+' -47',null,shade(dark,.14+i*.03),1.5)}}
   }
-  // Neck blends into head and shirt; ears are placed behind the face.
+  // Neck blends into head and shirt.
   rect(-15,38,30,29,grad(-15,38,15,67,warm,skin),8,edge,3);
-  for(let d of [-1,1]){oval(d*56,1,10,14,grad(d*64,-8,d*52,15,warm,skin),edge,3);path('M'+d*59+' -4q'+d*5+' 4 0 10',null,shade(skin,-.32),1.6)}
   path(shape,grad(-54,-52,53,60,shade(skin,.18),skin,shade(skin,-.12)),edge,3.2);
   c.save();c.clip(new Path2D(shape));
   // gentle ambient light, subtle paper-like freckles not heavy anime blush lines
@@ -96,7 +95,7 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
     let h={round:8.5,almond:7.8,soft:8,small:7.0,large:8.8,narrow:6.5,droopy:7.2,bright:8.4}[q.eyes]||8;
     w*=identity.eyeW;h*=identity.eyeH;
     if(wow){w*=1.06;h*=1.17}if(mature)h*=elder?.74:.90;
-    const closed=blink||q.action==='sleep'||mood==='sleepy'||laugh||mood==='relieved'||(crying&&sin(t*5)>.28);
+    const closed=blink||(q.emotion==='wink'&&d===1&&phase9Mod(t,2.4)>.35&&phase9Mod(t,2.4)<.74)||q.action==='sleep'||mood==='sleepy'||laugh||mood==='relieved'||(crying&&sin(t*5)>.28);
     if(closed)path(sad?'M-'+w+' 0Q0 6 '+w+' 0':'M-'+w+' 1Q0 -10 '+w+' 1',null,edge,2.8);
     else {
       const eye='M-'+w+' 1C-'+(w*.90)+' -'+(h*.75)+' -'+(w*.49)+' -'+h+' 0 -'+h+'C'+(w*.56)+' -'+h+' '+(w*.9)+' -'+(h*.5)+' '+w+' 1Q'+(w*.4)+' '+h+' 0 '+(h*.8)+'Q-'+(w*.65)+' '+(h*.7)+' -'+w+' 1Z';
@@ -133,6 +132,6 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
   if(q.glasses){for(let d of [-1,1]){let x=d*spacing,y=identity.eyeY;
     if(q.faceProfile==='roundish')oval(x,y,16,14,'#faffff15',edge,2.7);else rect(x-15,y-12,30,24,'#faffff15',6,edge,2.7);
     line(x+d*15,y-4,d*53,y-4,edge,2)}line(-spacing+15,identity.eyeY-4,spacing-15,identity.eyeY-4,edge,2)}
-  if(q.accessory==='earrings'){for(let d of [-1,1])oval(d*57,13,5,7,'#dfa747',edge,1.5)}
+  if(q.accessory==='earrings'){for(let d of [-1,1])oval(d*48,15,4,5,'#dfa747',edge,1.5)}
  },hinge,identity.headX,identity.headY)
 }

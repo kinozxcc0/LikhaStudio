@@ -1,0 +1,412 @@
+{
+  "title": "Likha Studio — 25 reactions",
+  "subtitleMode": "chunk",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male",
+      "hairStyle": "two_block"
+    }
+  },
+  "scenes": [
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "happy",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "shy",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "shy",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "sad",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "sad",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "shocked",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "shocked",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "angry",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "angry",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "calm",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "calm",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "cry",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "cry",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "worried",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "worried",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "relieved",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "relieved",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "sleepy",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "sleepy",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "proud",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "proud",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "confused",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "confused",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "excited",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "excited",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "tired",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "tired",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "serious",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "serious",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "embarrassed",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "embarrassed",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "laugh",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "laugh",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "curious",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "curious",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "skeptical",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "skeptical",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "scared",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "scared",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "annoyed",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "annoyed",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "amused",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "amused",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "wink",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "wink",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "nervous",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "nervous",
+          "facing": "front"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "in love",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "in_love",
+          "facing": "front"
+        }
+      ]
+    }
+  ]
+}

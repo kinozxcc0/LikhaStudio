@@ -80,8 +80,8 @@ classic, tee, hoodie, cardigan, polo, apron, uniform, barong
 Accessories (8):
 none, tie, badge, earrings, headband, scarf, bowtie, necklace
 
-ExpressionAliases (6):
-proud, confused, excited, tired, serious, embarrassed
+Additional emotions (15)
+proud, confused, excited, tired, serious, embarrassed, laugh, curious, skeptical, scared, annoyed, amused, wink, nervous, in_love
 
 Actions and cameras: see engine/animations.js. Phase 9 provides distinct animal, vehicle and effect artwork. Other IDs can include shared templates and aliases.
 
@@ -90,7 +90,7 @@ Actions and cameras: see engine/animations.js. Phase 9 provides distinct animal,
 walk_talk, talk, idle, wave, point, walk, laugh, sit, eat, hold, cook, give, run, jump, dance, read, write, drink, phone, text_phone, sit_laugh, clap, think, sleep, sweep, type, cry, wipe, cover, plead, cross, shrug, count, knock, comfort, receive, nod, shake
 
 ## Emotions
-happy, shy, sad, shocked, angry, calm, cry, worried, relieved, sleepy; legacy aliases proud, confused, excited, tired, serious, embarrassed.
+happy, shy, sad, shocked, angry, calm, cry, worried, relieved, sleepy, proud, confused, excited, tired, serious, embarrassed, laugh, curious, skeptical, scared, annoyed, amused, wink, nervous, in_love.
 
 ## Cameras
 auto, wide, push, pan, object, phone_screen, feet, pull, pan_left, pan_right, tilt_up, tilt_down, slow_zoom; or exact character name in cast.
@@ -222,3 +222,15 @@ Use an ls_ preset and set hairStyle on the character. An individual cast entry c
 The exact hairStyle IDs are
 
 sidepart, two_block, middle_part, low_fade, undercut, pompadour, wavy, messy, swept, crop, buzzcut, mohawk, pixie, spiky, curls, afro, mullet, top_knot, ponytail, bob, long, bun, pigtails, braid, double_bun, curtain_bangs, wavy_long, wolf_cut, half_ponytail, blunt_bangs, twin_braids, high_pony, tuft, bald, cap.
+
+## Facial expressions
+
+Use the emotion field on the scene for its speaker or on a cast entry for a specific reaction. For listeners, set the reaction on their own cast entry. The approved ls_ presets support the full set of 25 IDs.
+
+happy, shy, sad, shocked, angry, calm, cry, worried, relieved, sleepy, proud, confused, excited, tired, serious, embarrassed, laugh, curious, skeptical, scared, annoyed, amused, wink, nervous, in_love.
+
+    {"name":"Nico","action":"talk","emotion":"curious","facing":"front"}
+
+Use wink for a timed one-eye wink. Use emotion laugh for a smile with closed eyes and an open mouth. Choose action laugh or sit_laugh to include the body movement. Laugh, cry, wipe and sleep actions take priority over the requested expression. In consecutive shots in the same location, a returning character eases into a different expression over up to 0.22 seconds. Use a front or three-quarter view for subtle eye movements.
+
+During dialogue the mouth responds to the existing volume envelope. The engine does not identify individual phonemes. Narrator audio does not drive cast speech. Reading and texting direct the gaze downward. Both character renderers omit ears. Classic portrait characters use simplified equivalents for the extra emotions.
