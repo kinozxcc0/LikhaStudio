@@ -61,7 +61,7 @@ function setAudio(url,name,deferPaint=false){
  $('duration').textContent=fmt(audio.duration);
  let gaps=null;
  try{
- if(!file&&url===SHORT_VOICE_URL){gaps=SHORT_VOICE_PROFILE.gaps.slice();gaps.ranges=SHORT_VOICE_PROFILE.ranges;gaps.envelope=Float32Array.from(SHORT_VOICE_PROFILE.envelope)}
+ if(!file&&typeof SHORT_VOICE_URL!=='undefined'&&url===SHORT_VOICE_URL){gaps=SHORT_VOICE_PROFILE.gaps.slice();gaps.ranges=SHORT_VOICE_PROFILE.ranges;gaps.envelope=Float32Array.from(SHORT_VOICE_PROFILE.envelope)}
  else{const source=file||await (await fetch(url)).blob();gaps=await pauses(source,audio.duration)}
  }catch{}
  if(version!==revision)return;
@@ -72,7 +72,7 @@ function setAudio(url,name,deferPaint=false){
 function setSample(name,paint=true){
  $('code').value=JSON.stringify(samples[name],null,2);editor.scrollTop=0;editor.scrollLeft=0;setAudio(null,'No audio selected');
  if(name==='story'&&!paint)$('startupPoster').hidden=false;
- if(generate(false,paint)&&name==='story')setAudio(SHORT_VOICE_URL,'Pochology — 10-second demo',!paint);
+ if(generate(false,paint)&&name==='story')STABLE_PLATES.prefetch(shots[0],shots[1]);
 }
 audio.addEventListener('waiting',()=>{if(playing&&voiceOn)stopBeds()});
 audio.addEventListener('playing',()=>{if(playing&&voiceOn){stopBeds();cueBeds(audio.currentTime)}});

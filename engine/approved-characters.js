@@ -320,6 +320,16 @@ function mouthPath(width,bend,gap,skew,round){
    }
    hands.push({hx,hy});continue
   }
+  // Front wave uses the story clock so adjacent shots share the same wrist arc.
+  if(action==='wave'&&!held&&Math.abs(yaw)<1e-6&&actor.accessory!=='cane'){
+   const a=.26+.34*sin(t*TAU*1.2+phase);
+   const ex=right?.51:-.28,ey=right?1.51:1.19;
+   const hx=right?ex+.30*sin(a):-.30+.008*sin(t*2+phase),hy=right?ey+.30*cos(a):.925;
+   bar(sx,sy,ex,ey,.03,.016,ink);bar(ex,ey,hx,hy,.034,.016,ink);
+   oval(hx,hy,.04,right?.03:.022,.029,ink);
+   if(right)for(let j=-1;j<=1;j++)bar(hx+j*.012,hy+.012,hx+.046*sin(a+j*.48),hy+.053*cos(a+j*.48),.042,.007,ink);
+   hands.push({hx,hy});continue
+  }
   if(exchange){
    const active=side===handSide;
    const carry=active?(offering?1-smooth((p-.53)/.24):smooth((p-.51)/.18)):0;

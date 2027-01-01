@@ -98,12 +98,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 --><link rel="stylesheet" href="./styles.css"></head><body>
 <header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none"><path d="M2 24L18 32L34 24" stroke="#e97929" stroke-width="3.4" stroke-linejoin="round"/><path d="M2 17L18 25L34 17" stroke="#ff9f22" stroke-width="3.4" stroke-linejoin="round"/><path d="M1 10L18 1L35 10L18 19Z" fill="#ffca43"/><path d="M15 6L23 10L15 14Z" fill="#322317"/></svg><strong>Likha Studio <span>Animator</span></strong></header>
 <main><figure>
-<div class="well"><canvas id="film" width="1080" height="1920" aria-label="Vertical animation preview"></canvas><img id="startupPoster" src="./assets/environments/startup-walking.webp" width="1080" height="1920" alt="10-second walking voice demo, ready to play" fetchpriority="high" decoding="async"></div>
+<div class="well"><canvas id="film" width="1080" height="1920" aria-label="Vertical animation preview"></canvas><img id="startupPoster" src="./assets/environments/startup-hi.webp" width="1080" height="1920" alt="10-second scene tour, ready to play" fetchpriority="high" decoding="async"></div>
 <footer><button id="play"><svg viewBox="0 0 16 16"><path class="go" d="M2 1L15 8L2 15Z"/><path class="pause" d="M2 2H6V14H2ZM10 2H14V14H10Z"/></svg><span id="playText">Play</span></button><button id="replay" class="icon" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4V10H10M4 10A8.5 8.5 0 1 1 6 18"/></svg></button><input type="range" id="scrub" min="0" max="10" step="0.01" value="0" aria-label="Timeline"><span id="clock"></span><button class="text" id="mute">Mute</button></footer>
 </figure>
 <aside><div id="lock">
 <article><div class="row"><h2>1. Story</h2></div>
-<div class="sample-tools"><div class="row"><span>10-second walking voice demo</span><button id="loadSample" type="button">Load sample</button></div><div class="sample-help">Load the short sample with its included voice-over. This replaces the current story and voice-over.</div></div>
+<div class="sample-tools"><div class="row"><span>10-second scene tour</span><button id="loadSample" type="button">Load sample</button></div><div class="sample-help">Nico waves in four locations. Loading the sample replaces the current story and removes its voice-over.</div></div>
 <div class="editor"><div class="head"><span>Scene JSON</span><span id="live">Live preview</span><button class="text" id="toggle" aria-expanded="true">Hide code</button></div><div class="pad" id="pad"><pre aria-hidden="true" id="highlight"></pre><textarea wrap="off" autocapitalize="off" autocorrect="off" id="code" spellcheck="false" aria-label="JSON code"></textarea></div></div>
 <div id="feedback" role="status"></div>
 <div class="row gap actions">

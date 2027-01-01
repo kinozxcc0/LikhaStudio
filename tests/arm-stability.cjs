@@ -26,15 +26,18 @@ function image(name){fs.writeFileSync(path.join(out,name+'.png'),elements.get('f
 const assert=require('assert');
 (async()=>{
  const f=elements.get('film');f.clientHeight=712;context.devicePixelRatio=1;
+ assert.equal(run('shots.length'),4);
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'walk-fixture.js'),'utf8'),context);
+ run('editor.value=JSON.stringify(WALK_FIXTURE);generate(false,false)');
  assert.equal(run('total'),10);assert.equal(run('shots.length'),1);assert.equal(webgl,0);assert.equal(run('cache.size'),0);
- assert.equal(run('SHORT_VOICE_PROFILE.envelope.length'),500);
+ assert.equal(run('WALK_LEVELS.envelope.length'),500);
  const actor=run('shots[0].layout[0]');assert.equal(actor.route.pts.length,9);
  const record=run(`(level)=>{
  const r=shots[0],a=r.layout[0],series=[];
  for(let i=0;i<600;i++){
  const t=i/60,person=motionPose(a,r,t,t/10);
  globalThis.wristLog=[];
- const power=level==='voice'?SHORT_VOICE_PROFILE.envelope[Math.floor(t/.02)]:level==='pulse'?i%2:0;
+ const power=level==='voice'?WALK_LEVELS.envelope[Math.floor(t/.02)]:level==='pulse'?i%2:0;
  drawApprovedActor(person,270,716,person.k,r,t,t/10,power);
  series.push(wristLog)
  }
