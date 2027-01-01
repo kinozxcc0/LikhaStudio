@@ -35,10 +35,11 @@ const LIVE_STAGE=(()=>{
  float shade(vec3 p,float bias){
    vec3 uv=(lightSpace*vec4(p,1.)).xyz*.5+.5;
    if(min(uv.x,uv.y)<.008||max(uv.x,uv.y)>.992)return 0.;
+   if(uv.z<=0.||uv.z>=1.)return 0.;
    float f=0.;
    for(int i=0;i<9;i++){
-    vec2 v=vec2(float(i/3)-1.,float(i-3*(i/3))-1.)*.0016;
-    f+=step(texture2D(shadeMap,uv.xy+v).x+bias,uv.z);
+    vec2 v=vec2(float(i/3)-1.,float(i-3*(i/3))-1.)/768.;
+    f+=smoothstep(bias,bias+.0011,uv.z-texture2D(shadeMap,uv.xy+v).x);
    }
    return f/9.;
  }
@@ -52,14 +53,42 @@ const LIVE_STAGE=(()=>{
    if(pass>.5&&(world.y<.05||abs(tag-7.)<.1))discard;
    float d=distance(world,cameraPosition);
    vec3 n=normalize(N); if(dot(n,cameraPosition-world)<0.)n=-n;
+   // World-space patterns stay attached to the mesh during glides.
+   vec3 face=abs(n);
+   vec2 st=face.y>.72?world.xz:(face.x>face.z?world.zy:world.xy);
+   float fade=1.-smoothstep(.45,1.45,length(fwidth(st))*24.);
+   float detail=grain(st*21.)*.043;
+   float gloss=.018,exponent=10.;
+   if(abs(tag-1.)<.1){
+     float phase=st.y*73.+sin(st.x*4.+st.y*8.)*1.7;
+     detail+=.051*sin(phase)+.025*sin(phase*2.13);
+     gloss=.043;exponent=19.;
+   }else if(abs(tag-4.)<.1||abs(tag-5.)<.1||abs(tag-15.)<.1){
+     gloss=.29;exponent=47.;detail*=.23;
+     if(tag>14.)detail+=.074*sin(st.x*40.);
+   }else if(abs(tag-13.)<.1||abs(tag-14.)<.1||abs(tag-20.)<.1){
+     vec2 tile=st*(tag<13.5?vec2(1.39):vec2(1.9,3.8));
+     if(tag>13.5)tile.x+=.5*mod(floor(tile.y),2.);
+     vec2 edge=abs(fract(tile)-.5);
+     float aa=max(.006,length(fwidth(tile))*.44);
+     detail-=.17*smoothstep(.482-aa,.482+aa,max(edge.x,edge.y));
+     detail+=grain(tile)*.071;
+     if(tag<13.5){gloss=.11;exponent=29.;}
+   }else if(abs(tag-10.)<.1||abs(tag-9.)<.1||abs(tag-17.)<.1){
+     detail+=grain(st*39.)*.094;
+   }else if(abs(tag-3.)<.1||abs(tag-19.)<.1)detail+=grain(st*32.)*.15;
+   vec3 V=normalize(cameraPosition-world);
    float diffuse=max(dot(n,sun),0.);
-   float occ=shade(world,.00065+.0013*(1.-diffuse));
-   float light=(.80+.064*n.y+.32*diffuse*(1.-cloud))*(1.-occ*(1.-cloud)*.245);
-   vec2 coord=world.xz+world.y*vec2(.21,1.);
-   light+=(grain(coord*35.)*.056+grain(coord*9.)*.029)*(1.-smoothstep(8.,29.,d));
-   if(abs(tag-20.)<.1)light+=.014*sin(world.z*17.)+.018*sin(world.x*32.);
-   if(abs(tag-19.)<.1)light+=grain(coord*65.)*.13;
-   vec3 rgb=base*light*lightTint;
+   float occ=shade(world,.00043+.0012*(1.-diffuse));
+   float visibility=(1.-occ)*(1.-cloud*.85);
+   float contact=1.-.145*(1.-abs(n.y))*(1.-smoothstep(0.,.42,world.y));
+   float fill=.706+.091*n.y+.015*inside+.035*cloud;
+   vec3 bounce=mix(vec3(1.03,.977,.933),vec3(.967,1.,1.065),n.y*.5+.5);
+   vec3 key=vec3(1.06,1.,.908)*diffuse*(.45-.105*inside)*visibility;
+   float sheen=pow(max(0.,dot(n,normalize(V+sun))),exponent)*gloss*visibility;
+   vec3 albedo=mix(vec3(dot(base,vec3(.26,.63,.11))),base,1.105);
+   vec3 rgb=(albedo*(bounce*fill+key)*(1.+detail*fade)*contact+sheen)*lightTint;
+   if(abs(tag-5.)<.1)rgb=mix(rgb,mist,.08+.2*pow(1.-clamp(dot(V,n),0.,1.),3.));
    if(abs(tag-11.)<.1){if(texture2D(atlas,tex).a<.48)discard;rgb=base*lightTint;}
    if(abs(tag-7.)<.1){
      float rip=sin(world.z*19.+seconds*1.6+sin(world.x*4.))+sin(world.z*31.+world.x*2.-seconds);
@@ -190,6 +219,7 @@ const LIVE_STAGE=(()=>{
   });
   return {sky:{eye:camera.position.toArray(),pitch:offset,yaw:-yaw,focal:f,cy,cx},projected}
  }
+ const roomLight=T&&new T.Vector3(1.08,1.01,.91);
  let depthTarget,mirrorTarget,lamp,depthMat,lastShadow;
  const waterways=new Set(['lake','coast','beach','waterfall','fishing_dock','riverside']);
  function passes(r,m,l,w,h){
@@ -232,8 +262,13 @@ const LIVE_STAGE=(()=>{
    const start=performance.now(),m=cache.get(r.place),U=m.material.uniforms;
    const v=view(r,q,t,poses);
    U.seconds.value=t;U.mist.value.fromArray(skyRGB(l.horizon));U.cloud.value=l.blend;
-   U.sun.value.set(l.side*.7,l.elev+.24,-.43).normalize();
+   if(indoor)U.sun.value.set(-.62,.69,.67).normalize();
+   else U.sun.value.set(l.side*.232,.218+.265*l.elev,-1).normalize();
    U.lightTint.value.fromArray(l.night?[.43,.52,.76]:r.light==='afternoon'?[1.12,.91,.75]:r.light==='evening'?[.97,.78,.75]:r.light==='dawn'?[.96,.81,.81]:[1.03,1.02,.99]).multiplyScalar(1-l.blend*.16);
+   if(indoor){
+    U.lightTint.value.lerp(roomLight,l.night?.66:.48);
+    U.cloud.value*=.38
+   }
    U.inside.value=+!!indoor;U.night.value=+l.night;
    const scale=exportQuality?1:Math.min(.5,renderScale);
    const w=Math.round(1080*scale),h=Math.round(1920*scale);

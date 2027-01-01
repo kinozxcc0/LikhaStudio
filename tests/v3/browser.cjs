@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os');
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const name=process.argv[2];
-if(!['sky','cam','live','director','lens','adaptive','perf','showcase','export','recovery'].includes(name))throw Error('Select a V3 case');
+if(!['sky','cam','live','director','lens','adaptive','perf','showcase','export','materials','recovery'].includes(name))throw Error('Select a V3 case');
 const root=path.resolve(__dirname,'../..');
 const dest=fs.mkdtempSync(path.join(os.tmpdir(),'likha-v3-'));
 const type={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',svg:'image/svg+xml',wav:'audio/wav'};

@@ -40,10 +40,29 @@ const STABLE_PLATES=(()=>{
  function paint(r,look){
   const e=request(r);if(!e?.ready)return false;
   c.save();c.drawImage(e.img,-165,0,870,960);
-  // Daytime geometry and shadows are real offline renders; local grading supplies the other moods.
-  if(look.night){c.globalCompositeOperation='source-atop';rect(-165,0,870,960,'#23345c88')}
-  else if(r.light&&r.light!=='day'){c.globalCompositeOperation='source-atop';c.globalAlpha=look.opacity*.9;rect(-165,0,870,960,look.tint)}
-  if(look.blend>.15){c.globalCompositeOperation='source-atop';c.globalAlpha=look.blend*.25;rect(-165,0,870,960,look.horizon)}
+  // Shade only the opaque set, never the sky or actors. Cached per shot key.
+  const inside=NATURE_WORLD.has(r.place)?NATURE_WORLD.interiors.has(r.place):SKY_INDOOR.has(r.place);
+  c.globalCompositeOperation='source-atop';
+  const side=look.side<0?0:540;
+  const light=c.createLinearGradient(side,120,540-side,815);
+  if(look.night){
+   light.addColorStop(0,inside?'#ffcc8c17':'#435a9826');
+   light.addColorStop(.65,inside?'#24234e51':'#10245283');
+   light.addColorStop(1,inside?'#211c4174':'#121e45b5');
+  }else{
+   light.addColorStop(0,look.sun+(look.elev<.5?'38':'16'));
+   light.addColorStop(.52,look.sun+'00');
+   light.addColorStop(1,look.elev<.5?'#45274431':'#2036501b');
+  }
+  if(r.place!=='park'){
+   if(look.night){c.globalAlpha=inside?.17:.39;rect(-165,0,870,960,'#1b2a58')}
+   else if(r.light&&r.light!=='day'){c.globalAlpha=look.opacity;rect(-165,0,870,960,look.tint)}
+  }
+  c.globalAlpha=1-look.blend*.7;rect(-165,0,870,960,light);
+  if(look.blend>.15){
+   c.globalAlpha=look.blend*(inside?.1:.33);
+   rect(-165,0,870,960,look.weather==='storm'?'#293654':look.horizon)
+  }
   c.restore();return true
  }
  // Screen-space projection for the editor's pan/zoom camera. No sky bitmaps.
