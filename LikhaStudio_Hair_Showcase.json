@@ -1,0 +1,607 @@
+{
+  "title": "Likha Studio — Hair styles",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male",
+      "hairStyle": "two_block"
+    }
+  },
+  "scenes": [
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "sidepart"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "two_block"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "middle_part"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "low_fade"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "undercut"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "pompadour"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "wavy"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "messy"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "swept"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "crop"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "buzzcut"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "mohawk"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "pixie"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "spiky"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "curls"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "afro"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "mullet"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "top_knot"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "ponytail"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "bob"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "long"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "bun"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "pigtails"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "braid"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "double_bun"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "curtain_bangs"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "wavy_long"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "wolf_cut"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "half_ponytail"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "blunt_bangs"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "twin_braids"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "high_pony"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "tuft"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "bald"
+        }
+      ]
+    },
+    {
+      "place": "park",
+      "seconds": 1.6,
+      "light": "day",
+      "camera": "Nico",
+      "speaker": "Narrator",
+      "text": "",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "emotion": "happy",
+          "facing": "front",
+          "hairStyle": "cap"
+        }
+      ]
+    }
+  ]
+}

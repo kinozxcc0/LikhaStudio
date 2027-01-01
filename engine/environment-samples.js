@@ -5,7 +5,7 @@ function environmentSample(placeList=ALL_PLACES){
  const workplace=new Set(['office','municipal_hall','workshop','hardware_store']);
  const titleFor=id=>id.split('_').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
  const characters={
-  Nico:{preset:'ls_casual_male'},Lia:{preset:'ls_ponytail_female'},
+  Nico:{preset:'ls_casual_male',hairStyle:'two_block'},Lia:{preset:'ls_ponytail_female'},
   StudentNico:{preset:'ls_student_male'},StudentLia:{preset:'ls_student_female'},
   Nurse:{preset:'ls_nurse'},Visitor:{preset:'ls_basic_tee'},
   Staff:{preset:'ls_businessman'},Teacher:{preset:'ls_teacher'}
@@ -17,7 +17,7 @@ function environmentSample(placeList=ALL_PLACES){
  return {title:placeList.length===1?'Location sample — '+titleFor(placeList[0]):'Likha Studio — All '+placeList.length+' locations',subtitleMode:'chunk',characters,scenes};
 }
 // Only this small demo is loaded at startup. The location registry is unchanged.
-const SHORT_VOICE_DEMO={title:'Likha Studio — 10-second walking voice demo',subtitleMode:'none',characters:{Nico:{preset:'ls_casual_male'}},scenes:[
+const SHORT_VOICE_DEMO={title:'Likha Studio — 10-second walking voice demo',subtitleMode:'none',characters:{Nico:{preset:'ls_casual_male',hairStyle:'two_block'}},scenes:[
  {place:'park',seconds:10,timing:'manual',speaker:'Nico',cast:[{name:'Nico',action:'walk_talk',emotion:'happy',facing:'auto',movement:{from:[210,665],via:[[210,735],[265,790],[345,790],[400,735],[400,665],[345,610],[265,610]],to:[210,665],duration:10,avoidObstacles:false}}],camera:'push',cameraFollow:true,emotion:'happy',light:'day',weather:'clear',text:''}
 ]};
 const SHORT_VOICE_URL='./assets/audio/demo-voice.wav';

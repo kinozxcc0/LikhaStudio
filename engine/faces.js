@@ -86,7 +86,6 @@ function drawPortrait(q,t,p,power,mood,crying,sad,angry,shy,wow,laugh,talk,hinge
   }
   if(hs==='braid'){at(-49,19,()=>{for(let i=0;i<6;i++){let x=-i*1.8,y=i*12;oval(x-4,y,11,9,hairFill,hairEdge,2,-.45);oval(x+4,y+5,10,8,hairFill,hairEdge,2,.48);path('M'+(x-8)+' '+(y-3)+'q7 -4 11 2',null,shade(dark,.3),1.5)}rect(-22,66,19,6,'#709b91',3,hairEdge,1.4);path('M-21 72Q-35 88 -13 92Q2 84 -4 72Z',hairFill,hairEdge,2)},.04*sin(t*2+phase))}
   if(hs==='cap'){path('M-60 -39Q-66 -76 0 -78Q60 -76 61 -39Z','#607b86',hairEdge,3);path('M-5 -40Q53 -45 79 -26Q48 -22 -7 -31Z','#42616b',hairEdge,3);path('M-35 -61Q4 -73 33 -59',null,'#a0babe',2)}
-  if(hs==='bald'&&elder){for(let d of [-1,1])path('M'+d*53+' -36q'+d*5+' 12 0 21',null,dark,4)}
   if(q.accessory==='headband'){path('M-54 -37Q-2 -83 54 -37',null,'#c58f55',6)}
   // Expressive, modest-sized almond/rounded eye openings; aligned pupils.
   const blink=abs((t+phase+.65)%3.15-1.49)<.075;

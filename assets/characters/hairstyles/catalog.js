@@ -1,1 +1,1 @@
-const haircuts='messy ponytail bob bun sidepart cap bald curls long crop pixie buzzcut mohawk braid double_bun swept spiky'.split(' ');
+const haircuts='sidepart two_block middle_part low_fade undercut pompadour wavy messy swept crop buzzcut mohawk pixie spiky curls afro mullet top_knot ponytail bob long bun pigtails braid double_bun curtain_bangs wavy_long wolf_cut half_ponytail blunt_bangs twin_braids high_pony tuft bald cap'.split(' ');

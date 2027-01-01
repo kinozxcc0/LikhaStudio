@@ -36,7 +36,7 @@ const take=(src=$('code').value)=>{
  let id=0;for(const letter of name)id=(31*id+letter.codePointAt(0))>>>0;
  const girl=config.style?config.style==='female':name==='Tina';
  for(const [field,values] of [['faceShape',faces],['top',tops],['hairStyle',haircuts],['eyes',EYE_IDS]])if(config[field]&&!values.includes(config[field]))fail('Choose '+field+' from '+values.join(', ')+'.');
- const look={girl,top:config.top||'classic',eyes:config.eyes||'round',hairStyle:config.hairStyle|| (girl?'ponytail':'messy'),mustache:config.mustache===true,faceShape:config.faceShape||'round',phase:name==='Miguel'?0:name==='Tina'?2.1:id%97*.05,
+ const look={girl,top:config.top||'classic',eyes:config.eyes||'round',hairStyle:config.hairStyle||APPROVED_DESIGNS[config.approvedDesign]?.hairStyle|| (girl?'ponytail':'messy'),mustache:config.mustache===true,faceShape:config.faceShape||'round',phase:name==='Miguel'?0:name==='Tina'?2.1:id%97*.05,
  cloth:config.shirt||(name==='Tina'?'#d24a45':name==='Miguel'?'#187975':palette[id%palette.length]),
  hair:config.hair||(girl?'#602b2a':'#1f2031'),skin:config.skin||(girl?'#ffcf9c':'#f2ae75'),
  hem:config.bottom||(girl?'#354265':'#263652'),outfit:config.outfit||(girl?'skirt':'shorts'),glasses:config.glasses===true,pattern:config.pattern||'plain',accessory:config.accessory||'none'};

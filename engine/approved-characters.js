@@ -3,10 +3,45 @@
 const APPROVED_DESIGNS={"casual_male":{"hairStyle":"sidepart","hair":"#302621","skin":"#ce9b72","shirt":"#437d99","bottom":"#283b50","outfit":"polo","pants":"long"},"curly_male":{"hairStyle":"curls","hair":"#33271e","skin":"#bd865c","shirt":"#d5793b","bottom":"#4e4b40","outfit":"pattern","pants":"shorts"},"tank_sample":{"hairStyle":"spiky","hair":"#292c2b","skin":"#b9815f","shirt":"#ebe5d5","bottom":"#373f56","outfit":"tank","pants":"shorts","sleeves":"none","showShorts":true},"basic_tee":{"hairStyle":"spiky","hair":"#292b32","skin":"#e3b181","shirt":"#718c64","bottom":"#a38b69","outfit":"tee","pants":"shorts","sleeves":"none","showShorts":false},"businessman":{"hairStyle":"sidepart","hair":"#24292e","skin":"#c68e65","shirt":"#36465c","bottom":"#293648","outfit":"suit","pants":"long"},"cook":{"hairStyle":"bun","hair":"#362b24","skin":"#b98259","shirt":"#e6cfa5","bottom":"#545d55","outfit":"apron","pants":"long","accent":"#467f78"},"delivery_rider":{"hairStyle":"spiky","hair":"#272923","skin":"#ce9b75","shirt":"#3b8469","bottom":"#36443e","outfit":"delivery","pants":"long","hat":"basecap","accent":"#ecc29b"},"teacher":{"hairStyle":"bob","hair":"#462f28","skin":"#ce9a76","shirt":"#657b94","bottom":"#3e4052","outfit":"blazer","pants":"long","accessory":"glasses"},"nurse":{"hairStyle":"bob","hair":"#382c25","skin":"#e4b68a","shirt":"#75b5c5","bottom":"#4c8599","outfit":"scrubs","pants":"long"},"student_male":{"hairStyle":"sidepart","hair":"#302621","skin":"#ca936c","shirt":"#ebeadf","bottom":"#344b60","outfit":"uniform","pants":"long"},"student_female":{"hairStyle":"ponytail","hair":"#594034","skin":"#e8b58d","shirt":"#f4e8d6","bottom":"#577181","outfit":"uniform","pants":"skirt"},"mom_casual":{"hairStyle":"bob","hair":"#674b3b","skin":"#e0ae87","shirt":"#c98180","bottom":"#6b4e55","outfit":"floral_dress","pants":"skirt"},"bob_female":{"hairStyle":"bob","hair":"#332c38","skin":"#e8bd96","shirt":"#8072a4","bottom":"#3a4258","outfit":"sweater","pants":"long"},"ponytail_female":{"hairStyle":"ponytail","hair":"#443129","skin":"#cf9b72","shirt":"#bb647c","bottom":"#6e3e52","outfit":"dress"},"lolo":{"hairStyle":"bald","hair":"#d6d4cb","skin":"#d5a17b","shirt":"#aec0b1","bottom":"#716b52","outfit":"polo","pants":"long","ageStyle":"senior","mustache":true,"accessory":"cane"},"senior_man":{"hairStyle":"sidepart","hair":"#8c8b80","skin":"#ba8967","shirt":"#996340","bottom":"#574735","outfit":"vest","pants":"long","ageStyle":"senior","mustache":true,"accessory":"glasses","hat":"flatcap"},"grandpa_formal":{"hairStyle":"bald","hair":"#d9d5ce","skin":"#e0af89","shirt":"#eee5ce","bottom":"#494747","outfit":"barong","pants":"long","ageStyle":"senior"},"grandpa_farmer":{"hairStyle":"bald","hair":"#c2b7a3","skin":"#b78460","shirt":"#ac5e50","bottom":"#5f5545","outfit":"plaid","pants":"long","ageStyle":"senior","hat":"straw"},"lola":{"hairStyle":"bun","hair":"#b6b4ae","skin":"#e2b794","shirt":"#698fa2","bottom":"#344958","outfit":"floral","pants":"skirt","ageStyle":"senior","accessory":"glasses"},"senior_woman":{"hairStyle":"curls","hair":"#bcb7b1","skin":"#dca77f","shirt":"#9c5363","bottom":"#763d52","outfit":"cardigan","pants":"skirt","ageStyle":"senior"},"grandma_casual":{"hairStyle":"bun","hair":"#bcb5a9","skin":"#d9a783","shirt":"#7e956b","bottom":"#494b41","outfit":"blouse","pants":"skirt","ageStyle":"senior","accent":"#8272a2"},"boy":{"hairStyle":"spiky","hair":"#342d29","skin":"#d8a373","shirt":"#bd5547","bottom":"#3b5b73","outfit":"striped","pants":"shorts","size":0.78},"girl":{"hairStyle":"pigtails","hair":"#48362f","skin":"#e5b38b","shirt":"#d9b34a","outfit":"dress","size":0.78},"baby_onesie":{"hairStyle":"tuft","hair":"#42352b","skin":"#dfab82","shirt":"#e2bc64","bottom":"#e2bc64","outfit":"onesie","pants":"shorts","size":0.57}};
 for(const [id,p] of Object.entries(APPROVED_DESIGNS)){
  const female=['ponytail','bob','long','bun','pigtails'].includes(p.hairStyle);
- CHARACTER_PRESETS['ls_'+id]={approvedDesign:id,style:female?'female':'male',skin:p.skin,hair:p.hair,shirt:p.shirt,bottom:p.bottom||'#344957'};
+ CHARACTER_PRESETS['ls_'+id]={approvedDesign:id,hairStyle:p.hairStyle,style:female?'female':'male',skin:p.skin,hair:p.hair,shirt:p.shirt,bottom:p.bottom||'#344957'};
 }
 const drawApprovedActor=(()=>{
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},tone=(hex,k)=>'#'+hex.slice(1).match(/../g).map(v=>Math.round(clamp(parseInt(v,16)/255*k)*255).toString(16).padStart(2,'0')).join('');
+// The fringe is sampled in scalp longitude, so it turns with the head.
+// Each entry defines the fringe from temple to temple, then the crown.
+const CUTS={
+ bob:[[.03,.16,.25,.23,.27,.24,.28,.23,.23,.15,.03],.036,0,0],
+ two_block:[[.00,.145,.208,.215,.248,.216,.281,.35,.221,.167,.015],.107,.105,.036],
+ middle_part:[[.02,.14,.19,.24,.31,.388,.31,.24,.19,.14,.02],.101,0,.065],
+ low_fade:[[.07,.22,.29,.33,.35,.36,.36,.34,.30,.22,.07],.045,-.01,0],
+ undercut:[[.08,.22,.26,.245,.27,.30,.34,.39,.38,.26,.08],.13,-.11,0],
+ pompadour:[[.05,.16,.255,.31,.35,.38,.39,.37,.335,.24,.05],.206,-.12,0],
+ wavy:[[0,.14,.27,.21,.235,.31,.27,.2,.29,.17,.02],.105,-.036,.02],
+ messy:[[0,.2,.29,.18,.34,.22,.31,.19,.31,.15,.01],.073,.03,0],
+ swept:[[0,.12,.15,.185,.245,.32,.38,.39,.31,.18,0],.109,.115,0],
+ crop:[[.04,.21,.274,.26,.265,.253,.27,.27,.28,.20,.04],.025,0,0],
+ buzzcut:[[.065,.24,.307,.35,.36,.366,.36,.35,.31,.24,.065],0,0,0],
+ mohawk:[[.07,.25,.37,.448,.40,.315,.40,.448,.37,.25,.07],.018,0,0],
+ pixie:[[0,.17,.3,.23,.35,.24,.29,.34,.23,.19,.03],.058,.06,0],
+ curtain_bangs:[[0,.10,.15,.175,.223,.33,.223,.175,.15,.1,0],.071,.01,.04],
+ wavy_long:[[0,.09,.153,.23,.271,.314,.389,.274,.216,.14,0],.087,.02,.015],
+ wolf_cut:[[0,.144,.22,.15,.274,.19,.27,.155,.28,.17,0],.077,.018,0],
+ half_ponytail:[[0,.118,.207,.284,.298,.34,.366,.28,.25,.15,0],.045,.064,0],
+ afro:[[0,.15,.244,.26,.292,.27,.31,.30,.25,.19,.04],.088,0,0],
+ top_knot:[[.013,.15,.26,.312,.36,.34,.36,.312,.26,.15,.013],.025,0,0],
+ blunt_bangs:[[0,.185,.232,.227,.232,.23,.225,.224,.226,.18,0],.058,0,0],
+ braid:[[0,.124,.21,.22,.26,.34,.28,.29,.20,.16,0],.054,0,0],
+ twin_braids:[[0,.15,.21,.25,.307,.361,.307,.25,.21,.15,0],.046,0,.02],
+ double_bun:[[0,.152,.204,.31,.27,.34,.27,.31,.204,.152,0],.023,0,.02],
+ high_pony:[[.01,.14,.24,.285,.319,.335,.34,.33,.25,.11,0],.04,0,0],
+ mullet:[[0,.17,.32,.27,.26,.25,.278,.301,.31,.13,0],.077,0,0]
+};
+function scalpFringe(cut,longitude){
+ const u=(longitude/PI+.5)*(cut.length-1),i=Math.floor(u),k=u-i;
+ const P=j=>cut[Math.min(cut.length-1,Math.max(0,i+j))];
+ const a=P(-1),b=P(0),d=P(1),e=P(2);
+ return b+.5*k*(d-a+k*(2*a-5*b+4*d-e+k*(3*(b-d)+e-a)));
+}
  function poly2(points){return {points}}
 function circlePoints(n=72){return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [Math.cos(a),Math.sin(a)]})}
 function outlineRoundRect(w,h,r){let p=[];for(let j=0;j<4;j++){let a=j*Math.PI/2,cx=(j===0||j===3?1:-1)*(w-r),cy=(j<2?1:-1)*(h-r);for(let k=0;k<=14;k++){let t=a+k/14*Math.PI/2;p.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}}return p}
@@ -72,6 +107,8 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
 
  return function(person,x,y,k,r,t,p,power){
   const spec=APPROVED_DESIGNS[person.approvedDesign],actor={...spec,skin:person.skin,hair:person.hair,shirt:person.cloth,bottom:person.hem,ageStyle:person.ageStyle||spec.ageStyle};
+  if(person.hairStyle)actor.hairStyle=person.hairStyle;
+  
   if(person.legacyDirectional){actor.hairStyle=person.hairStyle;actor.outfit=({classic:'polo',tee:'tee',hoodie:'hoodie',cardigan:'cardigan',polo:'polo',apron:'apron',uniform:'uniform',barong:'barong'})[person.top]||'polo';actor.accessory=person.glasses?'glasses':person.accessory;actor.mustache=person.mustache;}
   if(person.ageStyle==='senior'&&spec.ageStyle!=='senior')actor.hair='#9d9a94';
   if(['child','teen'].includes(person.ageStyle)){actor.mustache=false;}
@@ -296,13 +333,74 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  const project=(lx,z)=>({x:lx*YC+z*YS,depth:z*YC-lx*YS});
  const surface=(lx,yy)=>Math.sqrt(Math.max(.018,radius*radius-lx*lx-yy*yy));
  const rearX=-YS*.43;
+ const cut=CUTS[hs];
+ const curlySide=hs==='wavy_long'||hs==='wolf_cut';
+ const drape=({bob:.49,curtain_bangs:.76,wavy_long:.91,wolf_cut:.65,half_ponytail:.78,blunt_bangs:.65,mullet:.62})[hs];
+ // Rear mass and tapered locks remain behind the cheeks in profile.
+ if(drape){
+  const x=rearX*.46,w=hs==='mullet'?.50:.62;
+  for(const sign of [-1,1]){
+   const broad=hs==='mullet'?.26:.31;
+   const center=x+sign*(w-broad);
+   const lock=poly2(pathParts(
+    cubic([-.22,.31],[-.07,.52],[.28,.45],[broad,.05]),
+    cubic([broad,.05],[broad+.04,-.37],[broad-.04,-drape+.20],[broad+.045,-drape+.06]),
+    cubic([broad+.045,-drape+.06],[.10,-drape-.05],[-.25,-drape],[-.32,-drape+.075]),
+    cubic([-.32,-drape+.075],[-.22,-.45],[-.39,.01],[-.22,.31])));
+   head(lock,center,0,-.037,sign*1.066,1.026,ink);
+   head(lock,center,0,-.028,sign,1,h);
+   if(curlySide||hs==='mullet'){
+    const n=hs==='wavy_long'?4:3;
+    for(let j=0;j<n;j++){
+     const xp=x+sign*(w-.077+.035*sin(j*4)),yp=-.08-j*.19;
+     hOval(xp,yp,-.031,.145,.21,ink,-sign*.32);
+     hOval(xp,yp,-.025,.124,.193,h,-sign*.32);
+     hOval(xp+sign*.08,yp,-.016,.01,.10,hairLight,-sign*.32);
+    }
+   }else hOval(x+sign*(w-.033),-.29,-.017,.011,.258,hairLight,sign*.052);
+  }
+ }
+ if(hs==='double_bun'||hs==='top_knot'){
+  for(const sign of hs==='double_bun'?[-1,1]:[0]){
+   const xp=sign*.44*YC-.23*YS,yp=sign?.425:.605,a=sign?.212:.154;
+   hOval(xp,yp,-.03,a+.025,a+.015,ink);hOval(xp,yp,-.024,a,a-.007,h);
+   hOval(xp-.04,yp+.09,-.018,a*.57,.018,hairLight,.27);
+   if(!sign)hOval(xp,yp-.087,.151,.127,.028,'#774834')
+  }
+ }
+ if(hs==='braid'||hs==='twin_braids'){
+  for(const sign of hs==='braid'?[-1]:[-1,1]){
+   for(let j=0;j<7;j++){
+    const p=project(sign*(.48+.10*Math.sin(j*.38)),-.20);
+    const px=p.x+.012*j*sin(local*2+phase+sign),py=-.115-.102*j,w=.106-.006*j;
+    const z=-.034;
+    hOval(px,py,z,w+.019,.10,ink,sign*.52);
+    hOval(px,py,z+.004,w,.083,j===5?'#db785c':h,sign*.52);
+    if(j<5)hOval(px-.014,py+.018,z+.008,.056,.014,hairLight,sign*.57);
+    const vis=smooth((p.depth+.09)/.23)*smooth(rear/.64);
+    if(vis>.001){
+     hOval(px,py,.150,(w+.019)*vis,.10*vis,ink,sign*.52);
+     hOval(px,py,.153,w*vis,.083*vis,j===5?'#db785c':h,sign*.52)
+    }
+   }
+  }
+ }
+ if(hs==='high_pony'||hs==='half_ponytail'){
+  const high=hs==='high_pony',xx=-.53*YS+.37*front,yy=high?.49:.31,sw=.038*sin(local*3+phase);
+  hOval(xx,yy,-.029,.211,.22,ink);hOval(xx,yy,-.023,.19,.20,h);
+  const tail=poly2(pathParts(cubic([-.07,.11],[.38,.19],[.20,-.60],[.40,-.79]),cubic([.40,-.79],[.06,-.88],[.08,-.39],[-.08,-.20]),cubic([-.08,-.20],[-.16,-.05],[-.17,.07],[-.07,.11])));
+  const w=.98*front-YS*.59;
+  head(tail,xx,yy,-.04,w,1.18,ink,sw);head(tail,xx,yy,-.032,w*.90,1.14,h,sw);
+  if(rear>0){hOval(xx,yy-.39,.151,.17*rear,.50*rear,ink,sw);hOval(xx,yy-.39,.153,.15*rear,.48*rear,h,sw)}
+  hOval(xx,yy,.155,.105,.033,'#dd8367',-.38*front)
+ }
  if(hs==='ponytail'){
   const sw=.020*sin(local*3.5+phase)+.034*gait.swing(1),px=rearX+front*.43;
   hOval(px,-.22,-.027,.18,.37,ink,sw-.18*YS);hOval(px,-.22,-.019,.158,.345,h,sw-.18*YS);
   hOval(px-.035,-.19,-.012,.026,.23,hairLight,sw-.18*YS);hOval(px,.105,-.007,.063,.048,'#ae7770');
   if(rear>.15){const f=smooth(rear);hOval(px,-.22,.151,.18*f,.37*f,ink,sw);hOval(px,-.22,.154,.158*f,.345*f,h,sw);hOval(px,.105,.158,.063*f,.048*f,'#ae7770')}
  }
- if(hs==='long'||hs==='bob'){hOval(rearX*.32,-.13,-.025,.56,hs==='long'?.65:.43,ink);hOval(rearX*.32,-.13,-.019,.535,hs==='long'?.62:.405,h)}
+ if(hs==='long'){hOval(rearX*.32,-.13,-.025,.58,.69,ink);hOval(rearX*.32,-.13,-.019,.56,.67,h)}
  if(hs==='bun'){hOval(rearX*.45,.60,-.025,.22,.185,ink);hOval(rearX*.45,.60,-.019,.195,.162,h);hOval(rearX*.45-.055,.65,-.012,.027,.10,hairLight,-.25)}
  if(hs==='pigtails')for(const d of [-1,1]){const p=project(d*.49,-.15);hOval(p.x,.22,p.depth>0?.126:-.02,.17,.145,ink,d*.45);hOval(p.x,.22,p.depth>0?.129:-.014,.148,.123,h,d*.45)}
  // Far ears are behind the outline; near ear moves naturally across the skull.
@@ -331,27 +429,78 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  }
  head(disc,0,0,.10,.579,.579,ink);head(disc,0,0,.112,radius,radius,skin,0,2);
  if(hs==='bald'){
-  for(const d of [-1,1]){const p=project(d*.47,-.08);if(p.depth>-.18){const f=smooth((p.depth+.18)/.24);hOval(p.x,.12,.137,.076*f,.205,h,d*.20)}}
-  if(rear>.01)hOval(0,-.30,.134,.43*rear,.16,h);
-  hOval(-.12*YC,.515,.142,.19,.014,h,.18);
+  // Plain scalp in every view. The skull and ears were already painted.
  }else if(hs==='tuft'){
   const p=project(-.06,.08);hOval(p.x,.48,.137,.19,.12,ink,-.25*YC);hOval(p.x,.49,.141,.166,.10,h,-.25*YC);
  }else{
-  // Smooth hairline around the visible hemisphere, low nape in rear.
-  const edge=[],n=32;
+  // Interpolate the forehead and nape continuously as the actor turns.
+  const edge=[],n=cut?64:32;
   for(let i=0;i<=n;i++){
    const theta=-PI/2+i*PI/n,longitude=theta-yaw,f=Math.max(0,cos(longitude)),b=Math.max(0,-cos(longitude));
    const sweep=hs==='spiky'?.07*sin(longitude*11):hs==='curls'?.018*sin(longitude*17):.095*sin(longitude+.45)*f;
-   const hairline=.075+.18*f-.43*b+sweep+(female?.025:0);
+   let hairline=.075+.18*f-.43*b+sweep+(female?.025:0);
+   if(cut){
+    const angle=Math.atan2(sin(longitude),cos(longitude));
+    hairline=scalpFringe(cut[0],angle)-.39*b;
+   }
    const yy=mix(hairline,-.55*cos(theta),smooth(rear/.95));
    const xx=Math.sqrt(Math.max(.02,radius*radius-hairline*hairline))*sin(theta);
    edge.push([mix(xx,.562*sin(theta),smooth(rear/.95)),yy]);
   }
   const right=edge.at(-1),left=edge[0],a0=Math.atan2(right[1],right[0]),a1=Math.atan2(left[1],left[0]);
-  const arc=[];for(let i=0;i<=32;i++){let a=mix(a0,a1<0?a1+TAU:a1,i/32),rad=.567+(hs==='spiky'?.035*Math.max(0,cos(a*13-yaw*3))**5:0);arc.push([rad*cos(a),rad*sin(a)])}
-  const cap=poly2([...edge,...arc]);head(cap,0,0,.132,1.026,1.025,ink);head(cap,0,0,.138,1,1,h);
-  if(hs==='curls'){for(let j=0;j<9;j++){let a=.14+j*(PI-.28)/8;hOval(.458*cos(a),.21+.30*sin(a),.144,.135,.132,ink);hOval(.458*cos(a),.21+.30*sin(a),.147,.116,.114,h);hOval(.458*cos(a)-.024,.23+.30*sin(a),.149,.042,.016,hairLight,-.4)}}
-  else{head(hairSweep,-YS*.035,0,.144,.91,1,hairLight);head(hairSweep2,-YS*.045,0,.145,.82,1,tone(h,1.15));if(rear>.12)head(hairSweep3,-.015,.002,.146,.9,.96,tone(h,1+.18*rear))}
+  const arc=[];
+  for(let i=0;i<=n;i++){
+   const a=mix(a0,a1<0?a1+TAU:a1,i/n),up=Math.max(0,sin(a)),u=cos(a);
+   let rad=.567+(hs==='spiky'?.035*Math.max(0,cos(a*13-yaw*3))**5:0);
+   if(cut){
+    const shift=cut[2]*YC+.14*YS;
+    rad+=cut[1]*up**1.4*(1+2.6*shift*u)-cut[3]*Math.exp(-((u-shift)**2)/.012)*up;
+    if(['wavy','wolf_cut','wavy_long','two_block'].includes(hs))rad+=(hs==='two_block'?.013:.034)*sin(a*10-YS*2.2)*up;
+    if(hs==='messy'||hs==='pixie'||hs==='mullet')rad+=up*(.025+.063*Math.max(0,cos(a*17-YS*2))**4+.019*sin(7*a));
+    if(hs==='mohawk')rad+=.186*Math.exp(-((u-.24*YS)**2)/.055)*up*(.8+.2*cos(27*a))
+   }
+   arc.push([rad*cos(a),rad*sin(a)])
+  }
+  const cap=poly2([...edge,...arc]);
+  head(cap,0,0,.132,1.026,1.025,ink);head(cap,0,0,.138,1,1,h);
+  if(hs==='curls'||hs==='afro'){
+   const big=hs==='afro',n=big?15:9;
+   for(let j=0;j<n;j++){
+    const a=big?-.13+j*(PI+.26)/(n-1):.14+j*(PI-.28)/8;
+    const x=(big?.55:.458)*cos(a),y=(big?.115:.21)+(big?.47:.30)*sin(a),w=big?.173+.019*cos(j*4):.135;
+    hOval(x,y,.144,w,w-.003,ink);hOval(x,y,.147,w-.019,w-.021,h);hOval(x-.024,y+.02,.149,.042,.016,hairLight,-.4)
+   }
+  }else if(cut){
+   // Highlights follow each crown instead of drawing a fixed stripe.
+   for(const [a,b] of [[.56,.79],[.26,.42]]){
+    const m=Math.floor(a*n),k=Math.floor(b*n),pts=[];
+    for(let j=m;j<=k;j++)pts.push(arc[j].map(v=>v*.926));
+    for(let j=k;j>=m;j--)pts.push(arc[j].map(v=>v*(.926-.044*sin(PI*(j-m)/(k-m)))));
+    head(poly2(pts),0,0,.144,1,1,tone(h,hs==='buzzcut'?1.09:1.34));
+   }
+   if(['undercut','low_fade','two_block','buzzcut'].includes(hs)){
+    const fade=hs==='low_fade'||hs==='undercut';
+    const strip=edge.map(([x,y])=>[x,y]).concat(edge.slice().reverse().map(([x,y])=>{
+     const f=Math.min(1,Math.abs(x)*1.9);
+     return [x*(1-.066*f),y+(fade?.156:.055)*f**3*(1-rear)]
+    }));
+    head(poly2(strip),0,0,.141,1,1,tone(h,fade?1.60:1.21));
+   }
+   if(hs==='pompadour'||hs==='swept'||hs==='undercut'){
+    const x=YS*.15-.02*YC,w=hs==='pompadour'?.42:.35;
+    hOval(x,.505,.143,w,.136,h,.20*YC);
+    hOval(x-.062,.563,.145,w*.72,.017,tone(h,1.34),.20*YC);
+   }
+  }else{head(hairSweep,-YS*.035,0,.144,.91,1,hairLight);head(hairSweep2,-YS*.045,0,.145,.82,1,tone(h,1.15));if(rear>.12)head(hairSweep3,-.015,.002,.146,.9,.96,tone(h,1+.18*rear))}
+ }
+ if(hs==='cap'&&!actor.hat){
+  const brim=YS*.34,cc='#48788b';
+  const crown=poly2(pathParts(cubic([-.585,.275],[-.55,.82],[.55,.82],[.585,.275]),cubic([.585,.275],[.37,.33],[-.37,.33],[-.585,.275])));
+  head(crown,0,0,.169,1.035,1.035,ink);head(crown,0,0,.17,1,1,cc);
+  hOval(0,.691,.171,.056,.027,ink);
+  hOval(brim,.282,.173,.55-.18*sideView,.066,ink,-YS*.082);
+  hOval(brim,.283,.174,.535-.18*sideView,.045,'#35576e',-YS*.082);
+  if(front>.01)hOval(YS*.44,.464,.174,.068*front,.065,'#ffdc86');
  }
  if(actor.hat){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='flatcap'?'#8d7751':actor.hat==='helmet'?'#e5b94e':actor.accent||tone(shirt,.88);hOval(0,.47,.17,.56,.19,ink);hOval(0,.49,.173,.53,.16,hc);hOval(YS*.22,.36,.178,actor.hat==='straw'?.67:.36+.12*sideView,.061,hc)}
  const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),op=eyeOpen*blink;

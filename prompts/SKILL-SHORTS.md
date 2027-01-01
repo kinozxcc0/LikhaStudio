@@ -92,3 +92,13 @@ lighting and grading. Keep captions enabled when you need lower screen space.
 Use the existing story fields and original Stage 2 stick hands. The live sky uses
 three drifting vector cloud layers and a fixed light position during tracking.
 V2_Stage3_Demo.json shows the park by day, afternoon and night.
+
+## Hair options for approved characters
+
+Use an ls_ preset and set hairStyle on the character. An individual cast entry can override it for a single shot. If the field is omitted the preset keeps its usual hair. Use hair to set a color separately. For the full set use the approved presets. Older face renderers have a smaller selection. The bald style leaves the scalp completely clear. Hats and facial hair remain separate preset features.
+
+    "characters": {"Nico": {"preset": "ls_casual_male", "hairStyle": "two_block"}}
+
+The exact hairStyle IDs are
+
+sidepart, two_block, middle_part, low_fade, undercut, pompadour, wavy, messy, swept, crop, buzzcut, mohawk, pixie, spiky, curls, afro, mullet, top_knot, ponytail, bob, long, bun, pigtails, braid, double_bun, curtain_bangs, wavy_long, wolf_cut, half_ponytail, blunt_bangs, twin_braids, high_pony, tuft, bald, cap.
