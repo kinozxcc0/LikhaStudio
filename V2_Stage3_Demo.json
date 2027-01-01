@@ -1,0 +1,102 @@
+{
+  "title": "Likha Studio — Kamay at langit",
+  "subtitleMode": "none",
+  "characters": {
+    "Nico": {
+      "preset": "ls_casual_male"
+    }
+  },
+  "scenes": [
+    {
+      "place": "park",
+      "speaker": "Narrator",
+      "text": "",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "idle",
+          "facing": "front",
+          "emotion": "happy"
+        }
+      ],
+      "action": "idle",
+      "seconds": 2,
+      "camera": "wide"
+    },
+    {
+      "place": "park",
+      "speaker": "Narrator",
+      "text": "",
+      "light": "day",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "knock",
+          "facing": "front",
+          "emotion": "happy"
+        }
+      ],
+      "action": "knock",
+      "seconds": 2,
+      "camera": "wide"
+    },
+    {
+      "place": "park",
+      "speaker": "Narrator",
+      "text": "",
+      "light": "afternoon",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "point",
+          "facing": "front",
+          "emotion": "happy"
+        }
+      ],
+      "action": "point",
+      "seconds": 2,
+      "camera": "wide"
+    },
+    {
+      "place": "park",
+      "speaker": "Narrator",
+      "text": "",
+      "light": "afternoon",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "wave",
+          "facing": "front",
+          "emotion": "happy"
+        }
+      ],
+      "action": "wave",
+      "seconds": 2,
+      "camera": "wide"
+    },
+    {
+      "place": "park",
+      "speaker": "Narrator",
+      "text": "",
+      "light": "night",
+      "weather": "clear",
+      "cast": [
+        {
+          "name": "Nico",
+          "action": "hold",
+          "facing": "front",
+          "emotion": "happy",
+          "hold": "hammer"
+        }
+      ],
+      "action": "hold",
+      "seconds": 2,
+      "camera": "wide"
+    }
+  ]
+}

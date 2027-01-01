@@ -2,10 +2,10 @@
 // Canvas fallback uses the same palette/time/weather and remains fully exportable.
 const SKY_PRESETS={
  dawn:{top:'#526a9e',mid:'#dfa3ac',horizon:'#ffd1a0',sun:'#ffe2ad',elev:.18,side:-1,tint:'#e9a27c',opacity:.14},
- day:{top:'#327fc2',mid:'#80c8ed',horizon:'#d6eee6',sun:'#fff8dc',elev:.69,side:-1,tint:'#fff1cd',opacity:.035},
- afternoon:{top:'#5296cd',mid:'#a7d8e3',horizon:'#f6d5a1',sun:'#ffe7a7',elev:.39,side:1,tint:'#e9ae6c',opacity:.12},
+ day:{top:'#1287ed',mid:'#76d4ff',horizon:'#fff9df',sun:'#fff8dc',elev:.69,side:-1,tint:'#fff1cd',opacity:.035},
+ afternoon:{top:'#518dea',mid:'#ffbf8c',horizon:'#f6d5a1',sun:'#ffe7a7',elev:.39,side:1,tint:'#e9ae6c',opacity:.12},
  evening:{top:'#394e83',mid:'#ba7f94',horizon:'#f8bc84',sun:'#ffd6a1',elev:.13,side:1,tint:'#d58b77',opacity:.22},
- night:{top:'#101a39',mid:'#273c61',horizon:'#63788b',sun:'#e8eddd',elev:.57,side:1,tint:'#28395d',opacity:.35}
+ night:{top:'#102354',mid:'#354f9d',horizon:'#63788b',sun:'#e8eddd',elev:.57,side:1,tint:'#28395d',opacity:.35}
 };
 const SKY_WEATHER={
  clear:{cover:.26,blend:0,color:'#d3d8d8',speed:1},rain:{cover:.68,blend:.48,color:'#687f91',speed:1.9},
@@ -18,6 +18,10 @@ function skyMix(a,b,k){return '#'+skyRGB(a).map((x,i)=>Math.round((x*(1-k)+skyRG
 function getSkyLook(light,weather){
  const l=SKY_PRESETS[light]||SKY_PRESETS.day,w=SKY_WEATHER[weather]||SKY_WEATHER.clear;
  return {...l,...w,weather:weather||"clear",night:light==='night',top:skyMix(l.top,w.color,w.blend),mid:skyMix(l.mid,w.color,w.blend*.8),horizon:skyMix(l.horizon,w.color,w.blend*.65),opacity:Math.min(.48,l.opacity+w.blend*.16),tint:skyMix(l.tint,w.color,w.blend)};
+}
+function skyLightPosition(l){
+ // Use the same horizontal light direction as the sole and cast shadows.
+ return {x:270+l.side*143,y:42+(1-l.elev)*50};
 }
 let skyBakeLook=getSkyLook('day','clear');
 function skyWindow(x,y,w,h){

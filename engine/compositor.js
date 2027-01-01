@@ -86,7 +86,7 @@ function paintFrame(sec,forced){
  }
 
  drawEffects((indoor||room)&&!(room&&ROOM_WORLD.facades.has(r.place))?{...r,weather:'clear'}:r,t);
- const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,indoor?'#2a122c26':'#2a122c0b');rect(0,0,540,960,shade);
+ if(indoor){const shade=c.createRadialGradient(267,430,255,270,465,579);shade.addColorStop(0,'#2a193100');shade.addColorStop(1,'#2a122c26');rect(0,0,540,960,shade)}
  if(r.camera==='phone_screen')drawPhoneScreen(r);
  let j=r.breaks.findIndex(end=>end>p);if(j<0)j=r.chunks.length-1;
  const cue=r.cues?.find(q=>t-r.start>=q.start&&t-r.start<q.end);

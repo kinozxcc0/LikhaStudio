@@ -84,5 +84,15 @@ The renderer uses route positions for smooth tracking. Use facing auto with
 movement for turns. The rear panel hides front closures and pockets while retaining
 fabric prints. Use park with light dawn, day, afternoon, evening or night.
 Weather accepts clear, wind, rain, storm, snow or fog. The standard park uses
-offline 3D renders and two moving cloud layers. Other locations retain their own
+offline 3D renders and three moving cartoon cloud layers. Other locations retain their own
 lighting and grading. Keep captions enabled when you need lower screen space.
+
+## V2 Stage 3 hands and cartoon sky
+
+Use existing story fields. The renderer selects the hands automatically.
+Use idle for an open relaxed hand, knock for a fist, point to indicate something,
+wave for an animated greeting, and hold with a hand-sized hold ID for grasping.
+Do not add a new action named fist or grip. The live sky is drawn in Canvas.
+It has three drifting cloud layers. Day, afternoon and night use distinct
+palettes with a fixed light position during camera tracking. For examples,
+see V2_Stage3_Demo.json. The default story and voice are unchanged.

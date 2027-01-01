@@ -2,7 +2,7 @@
 // Only the current and next environment are fetched; the source meshes remain available for offline baking.
 const LIVE_GPU_ENABLED=false;
 const STABLE_PLATES=(()=>{
- const images=new Map(),skyImages=new Map();
+ const images=new Map();
  const bound=6, base='./assets/environments/baked/';
  function invalidate(place){
   for(const key of cache.keys()){
@@ -46,47 +46,72 @@ const STABLE_PLATES=(()=>{
   if(look.blend>.15){c.globalCompositeOperation='source-atop';c.globalAlpha=look.blend*.25;rect(-165,0,870,960,look.horizon)}
   c.restore();return true
  }
- // The dome is projected into two periodic density maps. Only the x
- // offsets evolve; absolute shot time keeps seeks and exports repeatable.
- const banks=()=>[0,1].map(i=>load(skyImages,i,base+'cloud-bank-'+i+'.webp'));
+ // Screen-space projection for the editor's pan/zoom camera. No sky bitmaps.
+ // The light stays at infinity. Only the cloud banks drift with scene time.
+ const cloudShapes=[
+  'M-80 4 C-81 -6 -70 -12 -58 -10 C-52 -28 -36 -33 -24 -27 C-15 -60 29 -58 36 -25 C54 -30 64 -14 62 -9 C83 -11 90 6 72 10 Q45 15 14 13 Q-16 20 -39 12 C-55 15 -79 14 -80 4Z',
+  'M-86 6 C-85 -3 -75 -9 -61 -7 C-62 -24 -44 -31 -31 -22 C-24 -33 -9 -33 1 -26 C13 -52 48 -48 50 -17 C58 -19 66 -15 68 -7 C88 -5 91 9 75 11 Q39 15 19 11 Q-8 16 -28 11 C-47 13 -87 16 -86 6Z',
+  'M-88 4 Q-84 -6 -63 -5 C-58 -20 -44 -22 -35 -16 C-30 -39 1 -43 10 -21 C25 -30 39 -20 41 -9 Q52 -15 59 -5 C78 -6 85 4 75 7 Q23 12 -24 9 Q-98 12 -88 4Z'
+ ];
+ let paths;
+ // Periodic placement keeps the complete silhouette beyond both screen edges.
+ const banks=[
+  [[-42,149,.58,2],[130,138,.59,1],[309,156,.55,0],[495,130,.65,2],[665,151,.64,1]],
+  [[-15,100,.89,0],[238,111,.78,2],[520,95,.94,1],[790,93,.95,0]],
+  [[-56,53,1.03,1],[309,57,.87,0],[623,47,1.25,2]]
+ ];
  function sky(l,t,cam){
-  const layers=banks(),pan=(cam?.pos||0),pitch=(cam?.dip||0);
-  const horizon=Math.max(270,Math.min(470,335+(cam?.zoom-1||0)*-137+pitch));
-  const g=c.createLinearGradient(0,0,0,horizon+30);
-  g.addColorStop(0,l.top);g.addColorStop(.55,l.mid);g.addColorStop(1,l.horizon);
+  paths??=cloudShapes.map(str=>new Path2D(str));
+  const g=c.createLinearGradient(0,0,0,303);
+  g.addColorStop(0,l.top);g.addColorStop(.54,l.mid);g.addColorStop(1,l.horizon);
   c.save();rect(0,0,540,960,g);
   if(l.night){
-   c.save();c.globalAlpha=1-l.blend;
-   for(let i=0;i<126;i++){
-    const xx=((i*179.41+Math.sin(i*131)*107+pan*.047)%601+601)%601-30;
-    const yy=(i*53.6+47*Math.sin(i*1.2))%(horizon*.83);
-    oval(xx,yy,.38+(i%5)*.13,.38+(i%5)*.13,i%4?'#fcf5d9aa':'#e1eeff')}
-   c.restore();
+   for(let i=0;i<112;i++){
+    const x=(i*257.4+30*Math.sin(i*13)+640)%540,y=(i*73.4+15*Math.cos(i*9)+220)%218;
+    const r=i%9?.64:1.42;c.globalAlpha=(1-l.blend)*(.7+.21*Math.sin(t*.85+i*5));
+    oval(x,y,r,r,'#fffde4');
+    if(!(i%9)){oval(x,y,.39,3.4,'#ffffea');oval(x,y,2.9,.38,'#ffffea')}
+   }
   }
-  const x=270+l.side*147+pan*.08,y=Math.max(43,horizon*(1-l.elev*.95)-19);
-  if(l.blend<.6){
-   c.save();c.globalAlpha=1-l.blend*1.5;
-   const halo=c.createRadialGradient(x,y,5,x,y,l.night?74:155);
-   for(const [stop,alpha] of [[0,'cd'],[.16,'63'],[.5,'1d'],[1,'00']])halo.addColorStop(stop,l.sun+alpha);
-   rect(0,0,540,horizon+130,halo);
-   const radius=l.night?15:17;oval(x,y,radius,radius,l.sun);
-   if(l.night){oval(x+4,y-5,3.3,3.4,'#c6cabe95');oval(x-7,y+3,2.7,2.7,'#b3b7b983')}
-   c.restore()
+  const {x,y}=skyLightPosition(l),radius=l.night?17:21;
+  c.globalAlpha=Math.max(0,1-l.blend*1.4);
+  const halo=c.createRadialGradient(x,y,0,x,y,radius*4.7);
+  for(const [n,a] of [[0,'ff'],[.16,'ff'],[.196,'f6'],[.215,'de'],[.235,'83'],[.33,'4f'],[.68,'16'],[1,'00']])halo.addColorStop(n,l.sun+a);
+  rect(0,0,540,360,halo);
+  if(l.night){
+   oval(x-6,y+5,3.4,3.4,'#c0cce9aa');oval(x+7,y-4,2.5,2.5,'#bccce7aa');oval(x+2,y+8,1.7,1.7,'#b6c3e477');
   }
-  for(let i=0;i<2;i++){
-   if(!layers[i]?.ready)continue;
-   const w=i?900:755,h=w*704/1792;
-   const drift=(t*(i?1.95:.73)*l.speed+pan*(i?.092:.045)+(i?116:354))%w;
-   const start=(drift+w)%w-w,top=i?horizon-h-14:horizon-h*.89;
-   c.globalAlpha=(l.night?.14:l.weather==='storm'?.26:.79)*(i?.94:.75);
-   for(let dx=start;dx<540;dx+=w)c.drawImage(layers[i].img,dx,top,w+.4,h);
+  for(let i=0;i<3;i++){
+   const width=[845,1075,1030][i],speed=[.85,1.64,2.52][i];
+   const drift=t*speed*l.speed+(cam?.pos||0)*(.012+i*.014);
+   const tint=l.night?'#8198c8':skyMix('#ffffff',l.sun,.28);
+   const fill=c.createLinearGradient(0,-46,0,17);
+   fill.addColorStop(0,skyMix(tint,l.color,l.blend*.84));
+   fill.addColorStop(.67,skyMix(tint,l.horizon,.15+l.blend*.65));
+   fill.addColorStop(1,skyMix(l.mid,l.horizon,.46));
+   for(const [u,v,s,j] of banks[i]){
+    const xx=((u+drift+144)%width+width)%width-144;
+    if(xx<-125||xx>665)continue;
+    // Keep the disc readable when a bank moves across it.
+    const distance=Math.hypot((xx-x)*.42,v-15*s-y);
+    const veil=.29+.71*Math.min(1,distance/58);
+    c.save();c.translate(xx,v);c.scale(s,s);
+    c.globalAlpha=(l.night?.34:.89)*(.68+i*.16)*veil;
+    c.fillStyle=fill;c.fill(paths[j]);c.restore();
+   }
   }
-  c.globalAlpha=1;
-  if(l.blend>.12){c.globalAlpha=l.blend*.55;rect(0,0,540,960,l.color)}
   c.restore();return true;
  }
- function needsSky(r){return r&&(NATURE_WORLD.has(r.place)?!NATURE_WORLD.interiors.has(r.place):!SKY_INDOOR.has(r.place)||ROOM_WORLD.facades.has(r.place))}
- function prefetch(r,next){request(r);if(next)request(next);if(needsSky(r)||needsSky(next))banks()}
- async function prepare(r,next){prefetch(r,next);const e=request(r),s=needsSky(r)?banks():[];const pending=[e,...s].filter(x=>x&&!x.ready&&!x.failed);if(pending.length){let timer;await Promise.race([Promise.all(pending.map(x=>x.promise)),new Promise(resolve=>timer=setTimeout(resolve,1800))]);clearTimeout(timer)}}
+ function prefetch(r,next){request(r);if(next)request(next)}
+ async function prepare(r,next){
+  const e=request(r);if(next)request(next);
+  if(!e||e.ready||e.failed)return;
+  // A slow full image must not switch the set between frames zero and one.
+  let timer;
+  try{
+   await Promise.race([e.promise,new Promise(resolve=>timer=setTimeout(resolve,exportQuality?15000:2200))]);
+   if(exportQuality&&!e.ready&&!e.failed)throw Error('The background is still loading. Please retry after it loads.');
+  }finally{clearTimeout(timer)}
+ }
  return {paint,sky,prefetch,prepare,request,eligible};
 })();

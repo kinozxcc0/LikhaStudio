@@ -2,19 +2,44 @@
 // Travel direction and stance trajectory derive from the same root displacement.
 function actorDistance(r,actor){if(!actor||!MOVE_ACTIONS.has(actor.action))return 0;return r.layout.length>2?20:r.layout.length===2?(actor.action==='run'?85:63):(actor.action==='run'?180:145)}
 function actorTravel(r,actor,p){return actorDistance(r,actor)*(actor.left?1:-1)*(1-p)}
+// V2: a deterministic distance-driven gait. Route feet are anchored in scene
+// coordinates for the entire stance, even when the actor changes heading or depth.
+function routeFootAnchor(path,d,side,spacing){
+ const q=routePoint(path,Math.max(0,Math.min(path.length,d)));
+ const a=routePoint(path,Math.max(0,d-12)),b=routePoint(path,Math.min(path.length,d+12));
+ const rad=(Math.hypot(b.x-a.x,b.y-a.y)>.001?facingAngle(b.x-a.x,b.y-a.y):q.angle)*Math.PI/180;
+ return {x:q.x+side*spacing*Math.cos(rad),y:q.y-side*spacing*Math.sin(rad)*.38};
+}
 function actorGait(r,person,t,k){
  const local=Math.max(0,t-r.start),walk=person.motionActive?person.walking:MOVE_ACTIONS.has(person.action),run=person.action==='run',dist=person.route?.length??actorDistance(r,person),duration=Math.max(.5,person.moveDuration||r.seconds||r.end-r.start||3);
  const speed=dist/duration,cycles=run?Math.max(1.25,Math.min(2.5,speed/65)):Math.max(.65,Math.min(1.55,speed/47));
- const stance=run?.51:.62,period=1/cycles,amplitude=Math.max(.018,Math.min(run?.23:.19,speed*period*stance/(2*Math.max(30,k))));
+ const stance=run?.54:.64,period=1/cycles,amplitude=Math.max(.018,Math.min(run?.23:.19,speed*period*stance/(2*Math.max(30,k))));
  const gain=person.motionActive?person.movementGain??1:1;
- const q=person.motionActive?person.distance/Math.max(18,speed/cycles):local*cycles;
+ const stride=Math.max(18,speed/cycles),distance=person.distance??0;
+ const q=person.motionActive?distance/stride:local*cycles;
  function foot(side){
-  const u=phase9Mod(q+(side===1?.5:0),1);let shift,lift;
+  const phase=q+(side===1?.5:0),u=phase9Mod(phase,1);let shift,lift;
   if(u<stance){shift=amplitude*(1-2*u/stance);lift=0}
-  else{const v=(u-stance)/(1-stance),e=v*v*(3-2*v);shift=amplitude*(-1+2*e);lift=Math.sin(Math.PI*v)*(run?.20:.105)}
-  return {shift:walk?shift*gain*(Number.isFinite(person.angle)?1:person.left?-1:1):0,lift:walk?lift*gain:0,phase:u}
+  else{const v=(u-stance)/(1-stance),e=v*v*(3-2*v);shift=amplitude*(-1+2*e);lift=Math.sin(Math.PI*v)*(run?.20:.115)}
+  const result={shift:walk?shift*gain*(Number.isFinite(person.angle)?1:person.left?-1:1):0,lift:walk?lift*gain:0,phase:u};
+  if(walk&&person.route&&person.route.length>0){
+   const spacing=k*(person.baseK||person.k||1)/(person.k||1)*.132;
+   const center=(Math.floor(phase)-(side===1?.5:0)+stance*.5)*stride;
+   const a=routeFootAnchor(person.route,center,side,spacing),b=routeFootAnchor(person.route,center+stride,side,spacing);
+   const f=u<stance?0:smooth10((u-stance)/(1-stance));
+   const x=mix(a.x,b.x,f),y=mix(a.y,b.y,f);
+   // Endpoint settling is confined to the first/last few pixels; ordinary
+   // stance uses precisely the same anchor, with no root-relative sliding.
+   const settle=smooth10(distance/Math.min(12,stride*.25))*smooth10((dist-distance)/Math.min(12,stride*.25));
+   const rad=(person.angle||0)*Math.PI/180;
+   result.worldX=mix(side*.15*Math.cos(rad),(x-person.x)/k,settle);
+   result.worldY=mix(side*.018*Math.sin(rad),-(y-person.y)/k,settle);
+   result.planted=u<stance&&settle>.999;
+   result.anchor={x,y};
+  }
+  return result
  }
- return {q,walk,run,foot,swing:side=>walk?gain*Math.sin((q+(side===1?.5:0))*TAU):0,rootBob:walk?gain*(run?.044:.016)*(1-Math.cos(q*TAU*2)):0}
+ return {q,walk,run,foot,swing:side=>walk?gain*Math.cos((q+(side===1?.5:0))*TAU):0,rootBob:walk?gain*(run?.030:.012)*(1-Math.cos(q*TAU*2)):0}
 }
 function gestureBeat(local,phase){return .60*Math.sin(local*3.4+phase)+.27*Math.sin(local*5.3+phase*1.7)+.13*Math.sin(local*1.32)}
 function drawActor(name,x,y,k,r,t,p,power,pose){
@@ -137,7 +162,7 @@ for(const d of [-1,1]){
  const dx=x-ax,dy=y-ay,len=max(1,Math.hypot(dx,dy)),bend=Math.sqrt(max(20,44**2-(len*.5)**2));
  const elbow=d*Math.tanh((dy-d*dx-9)/10),mx=(x+ax)*.5+elbow*dy/len*bend,my=(y+ay)*.5-elbow*dx/len*bend;
  poly([ax,ay,mx,my,x,y],null,'#000',6.7);
- joints.push({x,y,hand,d})
+ joints.push({x,y,hand,d,mx,my})
 }
 const {x:hx,y:hy}=joints[1];
 const carried=exchange?(exchange.carried?exchange.id:null):grip;
@@ -151,15 +176,11 @@ if(held){
  propArtAt(held,t,r.signboard||undefined,'grip')
  },exchange?0:held==='guitar'?.82:roll,action==='sweep'&&['broom','stick_broom'].includes(held)?(-hy+up)/(propSprite(held).bottom+13):propGripScale(held))
 }
-for(const {x,y,hand,d} of joints){
- at(x,y,()=>{
- oval(0,0,hand==='fist'?8:9,8,'#000');
- if(hand==='point'){line(2,0,17,-4,'#000',5);line(2,0,4,-9,'#000',4)}
- if(hand==='open'||hand==='hand'){
- for(let j=-1;j<=1;j++)line(j*4,-2,j*5,-11-2*(1-abs(j)),'#000',4);
- line(-5,0,-12,-5,'#000',5)
- }
- },hand==='open'?.23*pulse:0,d,1)
+for(const {x,y,hand,d,mx,my} of joints){
+ const gripping=held&&(d>0||twoHand||['read','type','count','text_phone','sweep'].includes(action));
+ const pose=gripping?'grip':d>0&&action==='wave'?'wave':hand==='point'?'point':angry||action==='knock'||action==='run'?'fist':'open';
+ const angle=pose==='wave'?.28+.32*pulse:pose==='point'?1.48:gripping?.21*d:Math.atan2(x-mx,my-y);
+ at(x,y,()=>{CARTOON_HAND(c,pose,skin);if(gripping)CARTOON_HAND(c,'fingers',skin)},angle,.63*d*(pose==='open'?-1:1),.63)
 }
  },0,(person.left?-k:k)*(person.bodyWidth||1),k*(person.bodyHeight||1))
 }

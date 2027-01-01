@@ -8,7 +8,7 @@ const WORLD_ATMOSPHERE={
   c.save();
   // Broad diffuse bounce over the distant part of the scene.
   if(exterior&&!l.night&&l.blend<.6){
-   const x=l.side<0?123:417,y=335*(1-l.elev*.95)-19;
+   const {x,y}=skyLightPosition(l);
    const g=c.createRadialGradient(x,y,12,x,y,395);
    g.addColorStop(0,l.sun+'19');g.addColorStop(.48,l.sun+'09');g.addColorStop(1,l.sun+'00');
    rect(0,0,540,960,g);

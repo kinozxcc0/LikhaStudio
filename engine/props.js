@@ -86,7 +86,7 @@ function propArtAt(id,t,title,kind='center',flip=false){
  const a=propSprite(id,title);let gx=0,gy=0;
  if(kind==='base')gy=a.bottom;
  if(kind==='grip'){
-  const grip={cup:[30,0],bag:[0,-40],bayong:[0,-40],basket:[0,-40],backpack:[0,-37],suitcase:[0,-36],shopping_bag:[0,-36],pail:[0,-49],broom:[0,-13],stick_broom:[0,-13],guitar:[0,-12],paddle:[0,0],fishing_net:[0,38],medal:[0,-35],umbrella:[0,30],pencil:[0,0],spoon:[0,0],phone:[0,7],plate:[0,8],meal:[0,8],rice:[0,8],adobo:[0,8],soup:[0,10],cake:[0,17],book:[0,12],laptop:[0,18],bottle:[0,2],water_bottle:[0,2]};
+  const grip={hammer:[5.54,10.64],paintbrush:[5.54,10.64],flashlight:[5.54,10.64],wrench:[5.54,10.64],microphone:[5.54,10.64],cup:[30,0],bag:[0,-40],bayong:[0,-40],basket:[0,-40],backpack:[0,-37],suitcase:[0,-36],shopping_bag:[0,-36],pail:[0,-49],broom:[0,-13],stick_broom:[0,-13],guitar:[0,-12],paddle:[0,0],fishing_net:[0,38],medal:[0,-35],umbrella:[0,30],pencil:[0,0],spoon:[0,0],phone:[0,7],plate:[0,8],meal:[0,8],rice:[0,8],adobo:[0,8],soup:[0,10],cake:[0,17],book:[0,12],laptop:[0,18],bottle:[0,2],water_bottle:[0,2]};
   [gx,gy]=grip[id]||[0,0]
  }
  c.save();if(flip)c.scale(-1,1);c.translate(-gx,-gy);
