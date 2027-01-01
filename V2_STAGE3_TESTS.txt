@@ -95,3 +95,45 @@ check
 PASS original stick hands, no Stage 3 palm renderer
 PASS 3 full scenes with deterministic redraw after seek
 PASS 5 shot JSON, 10 seconds
+
+PASS 9 preset hairstyles, legacy catalog 17
+PASS 600 demo poses, 3600 leg and foot colors
+{
+  "voice": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "quiet": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ],
+  "pulse": [
+    {
+      "peak": 1.421539960241671,
+      "at": 3.066666666666667,
+      "rms": 0.31349952787263136
+    },
+    {
+      "peak": 1.3289192827173548,
+      "at": 3.066666666666667,
+      "rms": 0.3217432980620452
+    }
+  ]
+}
+PASS matched wrist coordinates for both arms across 600 frames and three audio inputs

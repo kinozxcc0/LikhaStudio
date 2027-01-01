@@ -116,7 +116,7 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
     g.addColorStop(0,'rgba(29,23,26,'+( .44*(1-Math.min(1,foot.lift*7)))+')');g.addColorStop(1,'rgba(29,23,26,0)');
     c.fillStyle=g;c.beginPath();c.arc(0,0,rad,0,TAU);c.fill();c.restore();
    }
-   const dd=directed?-side*YS*.012:0;const legInk=directed&&side*YS>0?'#51434a':ink;bar(hipX,hipY,kx,ky,.011+dd,.017,legInk);bar(kx,ky,fx,fy,.012+dd,.017,legInk);oval(fx,fy,.014+dd,directed?.045+.027*sideView:.072,.031,legInk,-foot.lift*.8*(directed?YS:1))
+   const dd=directed?-side*YS*.012:0;const legInk=ink;bar(hipX,hipY,kx,ky,.011+dd,.017,legInk);bar(kx,ky,fx,fy,.012+dd,.017,legInk);oval(fx,fy,.014+dd,directed?.045+.027*sideView:.072,.031,legInk,-foot.lift*.8*(directed?YS:1))
   }
   upper=true;bodyOffset=-.035;section='torso';
  const dress=['dress','floral_dress'].includes(outfit);
