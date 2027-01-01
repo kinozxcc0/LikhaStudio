@@ -1,0 +1,64 @@
+compare
+PASS 72 front rasters recorded
+PASS 72 front rasters match reference
+PASS demo head and foot margins at 600 timestamps [ 276.9101189567724, 843.7600366264264 ]
+PASS all 30 park light/weather combinations without live WebGL
+
+check
+PASS 600 sequential frames; eight heading sectors 0,1,2,3,4,5,6,7; actual translated route 611.1px; local preview 10.89ms/frame; not browser FPS
+PASS 4 stationary speech arm checks and one-scene startup, no live WebGL
+
+phase10
+PASS 192 distinct per-preset direction rasterizations (24 x 8)
+PASS explicit movement endpoints, continuity across cuts, depth scale, simple obstacle detour, exit offscreen
+PASS 36 real scene frames, 12 shots, no live WebGL
+PASS deterministic camera tracking repeated frame
+PASS child, teen, adult and senior distinct render
+PASS 1080x1920 canvas; actual MP4 encoding / browser FPS not tested
+
+v2-rig
+PASS 641 consecutive stance samples, maximum world foot anchor drift 0.00e+0 logical px (excludes start/end settling)
+PASS 73 continuous yaw rasterizations from -180 to 180 degrees; no errors
+
+short-demo-r6
+PASS default one scene / 10.000 s WAV, auto voice attachment, metadata sync without baking, 61 supported IDs
+PASS 3 actual Canvas frames, one cached world
+PASS sample audio clears when switching to a custom story
+PASS Load sample restores audio and 10-second story
+PASS 1080x1920 canvas, 60 FPS encoder setting verified
+
+codec-contract
+PASS fixed-frame exporter calls encoder exactly 600 times, 10s audio sample durations, rejects intentionally dropped video frame (mock native codecs)
+
+stable-r7
+PASS reload initializes single 10s demo, zero background canvas bakes or GL calls
+PASS 61 locations with two resolution assets each, plus 6 sky assets
+PASS real demo background composed, 540x960 preview, first baked frame 26.86 ms; 10213 sampled colors
+PASS 120 preview frames: 14.98 ms/frame (offscreen Node, not browser FPS)
+PASS full-resolution 1080x1920 export canvas, full 1740x1920 background
+PASS outdoor baked render and custom-sign Canvas fallback, zero WebGL calls
+PASS 60 FPS encoder target preserved (actual encode not verified)
+
+phase11
+location 1 karinderya
+location 11 classroom
+location 21 beach
+location 31 bookstore
+location 41 town_plaza
+location 51 playground
+location 61 underwater
+PASS all 61 locations, bounded plate cache; local first-frame median 34.9 ms, p95 64.1 ms
+PASS named-camera preserves both actors; compatible cuts start from exact previous framing; hardCut override
+PASS manual scene and phrase cue retiming, exact shot boundaries
+PASS 240s story schedules 42 initial audio nodes (18s window); extension has no duplicate nodes
+encoded frame 1
+encoded frame 61
+encoded frame 121
+encoded frame 181
+encoded frame 241
+encoded frame 301
+encoded frame 361
+encoded frame 421
+encoded frame 481
+encoded frame 541
+PASS real MP4 H.264 + AAC, 1080x1920, 60/1 FPS, 600 frames, 10.000s, encoded in 64.0s; offscreen FFmpeg, not browser MediaRecorder

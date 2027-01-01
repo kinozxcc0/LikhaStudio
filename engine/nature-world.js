@@ -14,12 +14,29 @@ const NATURE_WORLD=(()=>{
   M.tag='trunk';branch(M,base,fork,h*.048,h*.026,'#765b40',12);branch(M,fork,top,h*.026,h*.009,'#806348',10);
   for(let k=0;k<6;k++){let a=k*TAU/6+.2;branch(M,P(x+h*.14*cos(a),.015,z+h*.12*sin(a)),P(x,.29,z),.025,h*.029,'#796047',7)}
   function crown(cx,cy,cz,rx,ry,rz,seed2){
-   let rings=[],n=renderScale<1?8:12,rows=renderScale<1?5:7;for(let j=0;j<=rows;j++){let b=PI*j/rows;let row=[];for(let i=0;i<n;i++){let a=i*TAU/n,k=.82+rand(seed2+i*17+j*13)*.36;
-    row.push(P(cx+rx*sin(b)*cos(a)*k,cy+ry*cos(b)*(.88+.17*rand(seed2+j*13+i)),cz+rz*sin(b)*sin(a)*k))}rings.push(row)}
-   for(let j=0;j<rows;j++)for(let i=0;i<n;i++){let k=(i+1)%n,Q=[rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]],col=['#345a36','#486d3b','#628747','#4a763b','#759550'][Math.floor(rand(seed2+j*31+i*7)*5)];
-    M.face(Q,col,null,1,Q.map(v=>[(v[0]-cx)/(rx*rx),(v[1]-cy)/(ry*ry),(v[2]-cz)/(rz*rz)]),3)}
-   for(let k=0;k<(renderScale<1?12:24);k++){let a=rand(seed2+61+k*3)*TAU,b=.35+rand(seed2+62+k*3)*2.15,px=cx+rx*.97*sin(b)*cos(a),py=cy+ry*.96*cos(b),pz=cz+rz*.97*sin(b)*sin(a),w=h*(.032+.019*rand(seed2+63+k*3));
-    let A=P(px-w*.6,py,pz),B=P(px,py+w*.7,pz-w*.26),C=P(px+w,py+.05*w,pz+w*.13),D=P(px,py-w*.43,pz+w*.25);M.face([A,B,C,D],k%2?'#719553':'#4c793d',null,1,null,3)}
+   // One pigment per crown. Dappled variation is continuous in world space.
+   const detailed=typeof OFFLINE_GROVE!=='undefined'&&OFFLINE_GROVE;
+   const n=detailed?15:8,rows=detailed?10:5,rings=[];
+   const pigment=['#41763f','#527e38','#5a853a','#38714a','#709340'][Math.floor(rand(seed2+32)*5)];
+   for(let j=0;j<=rows;j++){let b=PI*j/rows,row=[];
+    for(let i=0;i<n;i++){let a=i*TAU/n,k=1+.105*sin(a*3+seed2)*sin(4*b)+.07*cos(a*5-b*3)*sin(b);
+     row.push(P(cx+rx*sin(b)*cos(a)*k,cy+ry*cos(b)*(.96+.08*sin(a*3)*sin(b)),cz+rz*sin(b)*sin(a)*k))}
+    rings.push(row)}
+   for(let j=0;j<rows;j++)for(let i=0;i<n;i++){let k=(i+1)%n,Q=[rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]];
+    if(j===0)Q.shift();if(j===rows-1)Q.pop();
+    M.face(Q,pigment,null,1,Q.map(v=>[(v[0]-cx)/(rx*rx),(v[1]-cy)/(ry*ry),(v[2]-cz)/(rz*rz)]),3)}
+   // Small irregular leaf sprays break up the outline and cast shadows.
+   for(let k=0;k<(detailed?(cz<21?135:65):14);k++){
+    const seed=seed2*41+17*k,a=rand(seed)*TAU,u=.33+rand(seed+1)*.82;
+    const xx=cx+rx*cos(a)*u,yy=cy+ry*sin(a)*u,zz=cz-rz*Math.sqrt(Math.max(0,1-u*u))*.98;
+    for(let leaf=0;leaf<3;leaf++){
+     const angle=a+leaf*2.25+rand(seed+4),w=(.014+.015*rand(seed+leaf+5))*h;
+     const dx=w*cos(angle),dy=w*sin(angle)*.78,off=w*(rand(seed+leaf+8)-.5);
+     const A=P(xx,yy,zz),B=P(xx+dx*.55-dy*.31,yy+dy*.52+dx*.28,zz+off*.33),C=P(xx+dx,yy+dy,zz+off),D=P(xx+dx*.45+dy*.28,yy+dy*.5-dx*.24,zz+off*.66);
+     const normal=[.42*cos(a),.24+.64*sin(a)+rand(seed+leaf+12)*.3,-.65];
+     M.face([A,B,C,D],tone(pigment,.81+.54*rand(seed+leaf+9)),null,1,[normal,normal,normal,normal],3);
+    }
+   }
   }
   for(let i=0;i<7;i++){let a=i*2.399+rand(seed+i)*.23,rr=h*(.13+.10*rand(seed+67+i)),yy=h*(.69+.25*rand(seed+90+i)),tip=P(x+lean+rr*cos(a),yy,z+.2+rr*sin(a));M.tag='trunk';branch(M,fork,tip,h*.018,h*.007,'#806348',8);M.tag='foliage';crown(tip[0],tip[1],tip[2],h*(.13+.045*rand(seed+i*2)),h*(.10+.055*rand(seed+i*3)),h*.15,seed+i*73)}
   M.tag='foliage';crown(top[0],h*.92,top[2],h*.19,h*.135,h*.16,seed+701);
@@ -232,6 +249,56 @@ const NATURE_WORLD=(()=>{
   else if(r.place==='airport'){let A=project(P(0,4.36,11.88));c.save();c.globalAlpha=.40+.2*sin(t*1.2);oval(A[0]-67,A[1],2.5,2.5,'#8cf3b6');c.restore()}
  }
 
+ // The path and verges share identical sampled edge coordinates.
+ function pathRibbon(M,id,col){
+  const park=id==='park',detailed=typeof OFFLINE_GROVE!=='undefined'&&OFFLINE_GROVE;
+  function edge(z,q){
+   const t=(z-2.1)/12.1;
+   if(park)return .18*sin(z*.74)+.65*sin(z*.39)*Math.min(1,z/14)+q*(1.64+.11*cos(z*.7)+.04*sin(3*z+q)+.018*cos(9*z));
+   return q*(3.5-(q<0?2.55:2.15)*t+.035*sin(z*2+q)+.012*sin(11*z));
+  }
+  const count=park?165:86,far=park?24:14.2,up=Array(4).fill([0,1,0]);
+  for(let j=0;j<count;j++){
+   const z=2.1+(far-2.1)*j/count,b=2.1+(far-2.1)*(j+1)/count;
+   const point=(a,q,y=.014)=>P(edge(a,q),y,a);
+   M.mark('path');M.face([point(z,-1),point(z,1),point(b,1),point(b,-1)],col,null,1,up,park?20:17);
+   for(const q of [-1,1]){
+    const x=edge(z,q),y=edge(b,q);
+    M.mark('lawn-bed');M.face([point(z,q),P(q*10,.014,z),P(q*10,.014,b),point(b,q)],park?'#739e40':'#668944',null,1,up,19);
+    if(z<3.55||z>(park?20:14.2))continue;
+    M.tag='grass';
+    for(let n=0;n<(detailed?(park?255:110):13);n++){
+     const k=j*11723+n*19+q*5873,u=rand(k),zz=mix(z,b,u),gap=rand(k+1)**1.6*3.3;
+     const xx=mix(x,y,u)+q*(gap+.012),h=(.03+rand(k+2)*.087)*(.55+.45*Math.min(1,gap*5));
+     const w=.006+.010*rand(k+3),lean=(rand(k+4)-.5)*.066;
+     M.face([P(xx-w,.014,zz),P(xx+w,.014,zz+.003),P(xx+lean,h+.014,zz+.017)],['#699534','#83a738','#547f35','#96b94f','#779d48'][Math.floor(rand(k+5)*5)],null,1,[[0,.84,-.34],[.12,.81,-.48],[lean*10,1,-.3]],3)
+    }
+   }
+  }
+ }
+ function parkGrove(M){
+  // Distant ridges, residential edge, and a shaded pedestrian avenue.
+  for(let band=0;band<3;band++){
+   M.mark('hill-ridge');
+   const depth=67-band*12;
+   const crest=x=>P(x,10.7-band*2.5+2.3*sin(x*.14+band*4)+1.2*sin(x*.29+band)+.38*sin(x*.84),depth+.75*cos(x*.35));
+   for(let x=-50;x<50;x+=.55)M.face([P(x,-1,depth),P(x+.55,-1,depth),crest(x+.55),crest(x)],['#67899c','#558479','#387259'][band],null,1,Array(4).fill([0,.32,-1]),18)
+  }
+  ground(M,34,68,'#61844b');
+  for(let j=0;j<9;j++)tree(M,-17+j*4.3,34+rand(j)*5,4.8+rand(38+j)*3);
+  for(const [x,z,w,height,col,roof,k] of [[-7.8,28,4,3.2,'#dfb386','#476c73',2],[-2.7,29,4.7,3.8,'#ffdb99','#b74d31',1],[3.9,26.4,4.5,3.35,'#f7d4a4','#367979',0],[10.6,28,5,4,'#faa989','#875138',3]])house(M,x,z,w,height,col,roof,false,k);
+  for(const q of [-1,1]){
+   for(let j=0;j<3;j++)tree(M,q*(3.78+j*.76+rand(87+j+q)*.58),11+j*5.4+(q>0?1.25:0),5.85+rand(j+q*9)*1.84);
+   for(let j=0;j<5;j++)tree(M,q*(9.5+j*1.9),23+rand(16+j)*7,4+rand(87+j*q)*2.6);
+   if(q<0)palm(M,-5.8,24.5,7.15);else palm(M,7.6,23.7,6.6);
+   lamp(M,q*2.38,q<0?13.6:16.3,3.23);
+   bench(M,q*2.82,q<0?11.3:10.3,1.68);
+   hedgerow(M,15.9,q<0?-8:2.7,q<0?-2.7:8,77+q);
+   fence(M,q*4.3,21.6,5.1);
+  }
+  bin(M,-4.3,10.8);M.mark('park-path');
+  M.mark('drinking-fountain');M.cylinder(4.18,0,10.2,.17,.85,'#688989',12);M.cylinder(4.18,.85,10.2,.35,.11,'#ced6c4',20);
+ }
  function make(r,fg=false){
   let M=new MeshScene(),id=r.place;
   if(fg)return M; // no compulsory foreground objects
@@ -242,7 +309,8 @@ const NATURE_WORLD=(()=>{
   if(water){M.mark('water-surface');M.face([P(-35,0,shore),P(35,0,shore),P(35,0,sand?90:28),P(-35,0,sand?90:28)],id==='beach'||id==='coast'?'#277b89':'#4b8c88',null,1,[[0,1,0],[0,1,0],[0,1,0],[0,1,0]],7);
    if(sand){M.mark('shoreline-foam');for(let i=0;i<19;i++){let x=-11+i*1.14,z=shore+.08+rand(i*12+6)*.18,w=.43+rand(i+19)*.65;M.face([P(x,.012,z),P(x+w,.012,z+.06),P(x+w*.8,.014,z+.085),P(x+.11,.014,z+.055)],'#d9e7d6',null,1,null,12);}}
    if(!sand){ground(M,28,70,'#7d9863',18);for(let j=0;j<5;j++)tree(M,-12+j*5.7,29+j%2*2,4.7+j%3*.6);}
-  }else{M.mark('path');let pathcol=id==='forest'?'#aa9875':id==='mountain'?'#a9977b':id==='park'?'#b6b8a5':id==='garden'?'#c5b8a1':id==='countryside'?'#b49b77':'#c0ae86';M.face([P(-3.5,.008,2.1),P(3.5,.008,2.1),P(1.35,.009,14.2),P(-.95,.009,14.2)],pathcol,null,1,null,17)}
+  }else{M.mark('path');let pathcol=id==='forest'?'#aa9875':id==='mountain'?'#a9977b':id==='park'?'#b6b8a5':id==='garden'?'#c5b8a1':id==='countryside'?'#b49b77':'#c0ae86';pathRibbon(M,id,id==='park'?'#d5b98b':pathcol)}
+  if(id==='park'){parkGrove(M);return M}
   if(!['beach','park','garden','playground'].includes(id)){mountain(M,-10,63,32,17,20,'#799b96',11);mountain(M,11,51,30,13,16,'#72928b',41);mountain(M,-6,37,24,id==='mountain'?12:7.5,12,'#7b956a',71)}
   if(sand){for(let q of [-1,1]){palm(M,q*3.65,10.1,4.5);palm(M,q*5.15,10.9,5.2);rock(M,q*2.95,10.6,.64,.53,.43)}if(id==='beach'){M.mark('beach-hut');hut(M,-4.0,9.7,.70);M.mark('beach-umbrella');M.cylinder(3.45,0,10.1,.045,2.15,'#94734f',12);for(let j=0;j<12;j++){let a=j*TAU/12,b=(j+1)*TAU/12;M.face([P(3.45,2.23,10.1),P(3.45+.9*cos(a),1.91,10.1+.9*sin(a)),P(3.45+.9*cos(b),1.91,10.1+.9*sin(b))],j%2?'#eee1bb':'#c56d55',null,1,null,8)}bench(M,3.5,10.2,1.35)}
    else{rock(M,4.3,17.6,1.5,.55,1.65,'#8f927e');M.mark('lighthouse');M.cylinder(4.3,.48,17.6,.62,4.0,'#e0d8c5',24);for(let i=0;i<3;i++)M.cylinder(4.3,.6+i*1.2,17.6,.63,.43,'#b96657',24);M.cylinder(4.3,4.0,17.6,.82,.16,'#526f75',20);M.cylinder(4.3,4.16,17.6,.49,.65,'#b1c5c5',20);M.cylinder(4.3,4.81,17.6,.65,.18,'#5c7070',20);for(let j=0;j<7;j++)rock(M,2.8+j*.49,12.4+j*.66,.55,.5,.46)}
@@ -271,12 +339,6 @@ const NATURE_WORLD=(()=>{
    if(id==='playground'){M.mark('swing');for(let q of [-1,1])for(let e of [-1,1])branch(M,P(-3+q*.83,0,13.1+e*.61),P(-3+q*.69,2.45,13.1),.047,.047,'#5c8e89');M.box(-3,2.44,13.1,1.68,.085,.09,'#628f8b');for(let q of [-1,1])M.stroke(P(-3+q*.27,2.42,13.10),P(-3+q*.27,.66,13.10),'#65776c',.023);M.box(-3,.66,13.1,.72,.095,.31,'#bd8958');M.mark('slide');M.box(3.10,1.60,13.2,.75,.10,.75,'#ba9b65');for(let q of [-1,1])M.box(3.10+q*.32,0,13.15,.085,1.6,.09,'#7f9b83');M.face([P(2.72,1.66,12.89),P(3.48,1.66,12.89),P(3.48,.13,10.8),P(2.72,.13,10.8)],'#d0a04b',null,1,null,4)}
    if(id==='campground'){tent(M,-3.4,12.3);tent(M,3.5,13.0,'#78988b');M.mark('campfire');for(let i=0;i<9;i++)rock(M,3.0+.49*cos(i*TAU/9),9.1+.49*sin(i*TAU/9),.15,.12,.13,'#8d8570');for(let i=0;i<3;i++)branch(M,P(2.75,.13,8.94+i*.2),P(3.25,.14,9.14-i*.2),.07,.07,'#775433');crate(M,-3.35,11.1)}
    
-  }
-  if(!sand&&!water){
-   // Natural lawn starts beyond the tapering dirt path, not on top of it.
-   // Split depth bands so the grass hugs the actual path boundary.
-   for(let j=0;j<5;j++){let z1=4.8+j*1.62,z2=z1+1.61,u=(z1-2.1)/12.1,left=3.5-2.55*u+.18,right=3.5-2.15*u+.18;
-    lawn(M,-7,-left,z1,z2,86+j,95,false);lawn(M,right,7,z1,z2,96+j,95,false)}
   }
   landscapeDetail(M,id);return M
  }

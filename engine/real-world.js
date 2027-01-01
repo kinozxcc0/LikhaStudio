@@ -22,7 +22,8 @@ const REAL_WORLD=(()=>{
  float grain(vec3 v,float m){
   if(m==1.){float g=fb(v*vec3(8.,1.2,8.));return .52+.10*sin((v.x+v.z)*28.+g*7.)+.28*g;}
   if(m==2.){float fine=fb(v*31.);return .58*fb(v*2.7)+.42*fine;}
-  if(m==3.)return .45*fb(v*8.)+.40*fb(v*40.)+.15*sin(v.y*38.+fb(v*6.)*8.);
+  if(m==3.)return .58*fb(v*5.2)+.42*smoothstep(.26,.7,fb(v*vec3(22.,32.,24.)));
+  if(m==20.){vec2 tile=v.xz*vec2(1.7,1.16);tile.x+=.5*mod(floor(tile.y),2.);return .36*fb(v*3.)+.22*fb(v*39.)+.28*mortar(tile)+.14*hash(vec3(floor(tile),1.));}
   if(m==4.)return .65*fb(v*vec3(21.,1.8,19.))+.35*sin((v.x+v.z)*85.);
   if(m==6.)return .75*fb(v*14.)+.25*sin(v.y*92.);
   if(m==8.)return fb(v*12.)*.5+.25*sin(v.x*95.)*sin(v.y*95.+v.z*95.)+.25;
@@ -39,14 +40,21 @@ const REAL_WORLD=(()=>{
  }
  vec3 linearize(vec3 x){return pow(max(x,vec3(0.)),vec3(2.2));}
  vec3 env(vec3 d){float h=max(d.y,0.);vec3 a=mix(linearize(uHorizon),linearize(uSky),smoothstep(0.,.85,h));float sun=pow(max(dot(d,uL),0.),64.);return a*(.42+.7*(1.-uNight))+linearize(uSun)*sun*4.5*(1.-uCloud)*(1.-uNight*.78);}
- float shadowAt(vec3 N){if(sh.x<.004||sh.x>.996||sh.y<.004||sh.y>.996||sh.z<0.||sh.z>1.)return 1.;float f=0.;float bias=.0011+.0013*(1.-max(dot(N,uL),0.));float spread=mix(.0022,.0038,uCloud);for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 d=texture2D(uShadow,sh.xy+vec2(float(i),float(j))*spread).rg;float z=d.x+d.y/255.;f+=step(sh.z-bias,z);}return f/25.;}
+ float shadowAt(vec3 N){if(sh.x<.004||sh.x>.996||sh.y<.004||sh.y>.996||sh.z<0.||sh.z>1.)return 1.;float f=0.;float bias=.0011+.0013*(1.-max(dot(N,uL),0.));float spread=mix(.0033,.006,uCloud);
+ // Rotated taps diffuse the visible grid of the depth texture.
+ float angle=6.283185*hash(vec3(floor(gl_FragCoord.xy),.65));
+ for(int i=0;i<20;i++){float t=angle+float(i)*2.399963;
+  vec2 xy=vec2(cos(t),sin(t))*sqrt((float(i)+.5)/20.)*spread;
+  vec2 d=texture2D(uShadow,sh.xy+xy).rg;
+  f+=step(sh.z-bias,d.x+d.y/255.);}
+ return f/20.;}
  float geometry(float nv,float k){return nv/(nv*(1.-k)+k);}
  vec3 toneMap(vec3 x){x=max(x,vec3(0.));return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
  void main(){float m=floor(mat+.5);if(uMirror>.5&&(p.y<.025||m==7.||m==9.||m==10.||m==13.||m==17.||m==18.||m==19.))discard;
  if(m==11.){vec4 t=texture2D(uAtlas,uv);if(t.a<.45)discard;gl_FragColor=vec4(col,t.a);return;}
  vec3 N=normalize(n);vec3 eye=vec3(0.,mix(3.6,-3.6,uMirror),0.);vec3 V=normalize(eye-p);if(dot(N,V)<0.)N=-N;
  float detail=fb(p*3.3),g=mix(grain(p,m),detail,smoothstep(14.,46.,p.z));float rough=.76,bump=.12,variation=.22,metal=0.;
- if(m==1.){variation=.28;bump=.080;rough=.57;}if(m==2.){variation=.26;bump=.075;rough=.92;}if(m==3.){variation=.25;bump=.075;rough=.57;}if(m==4.){variation=.14;bump=.025;rough=.28;metal=.75;}if(m==5.){variation=.06;bump=.012;rough=.12;metal=.12;}if(m==6.){variation=.25;bump=.08;rough=.30;}if(m==8.){variation=.22;bump=.11;rough=.93;}if(m==9.||m==10.){variation=.30;bump=.075;rough=.91;}if(m==12.){variation=.04;bump=0.;rough=.88;}
+ if(m==1.){variation=.28;bump=.080;rough=.57;}if(m==2.){variation=.26;bump=.075;rough=.92;}if(m==3.){variation=.52;bump=.18;rough=.78;}if(m==20.){variation=.34;bump=.065;rough=.88;}if(m==4.){variation=.14;bump=.025;rough=.28;metal=.75;}if(m==5.){variation=.06;bump=.012;rough=.12;metal=.12;}if(m==6.){variation=.25;bump=.08;rough=.30;}if(m==8.){variation=.22;bump=.11;rough=.93;}if(m==9.||m==10.){variation=.30;bump=.075;rough=.91;}if(m==12.){variation=.04;bump=0.;rough=.88;}
  if(m==13.){rough=.48;variation=.24;bump=.045;}if(m==14.){rough=.88;variation=.22;bump=.055;}if(m==15.){rough=.34;metal=.48;variation=.25;bump=.095;}if(m==16.){rough=.90;variation=.46;bump=.13;}if(m==17.||m==18.){rough=.90;variation=.32;bump=.095;}if(m==19.){rough=.92;variation=.34;bump=.05;}
  if(m==7.){rough=.09;g=.5;bump=0.;}
  vec3 T=normalize(abs(N.y)>.92?cross(N,vec3(1.,0.,0.)):cross(N,vec3(0.,1.,0.)));vec3 B=cross(N,T);
@@ -85,7 +93,7 @@ const REAL_WORLD=(()=>{
  function material(tag,c){let [r,g,b]=rgb(c);if(/water-surface/.test(tag))return 7;if(/tile-floor/.test(tag))return 13;if(/masonry|brick/.test(tag))return 14;if(/timber/.test(tag))return 1;if(/metal-roof|corrugated/.test(tag))return 15;if(/rock|stone|cliff/.test(tag))return 16;if(/sand/.test(tag))return 17;if(/meadow|earth|terrain/.test(tag))return 18;if(/road-surface/.test(tag))return 10;if(/ground-surface/.test(tag))return 9;if(/leaf|foliage|grass/.test(tag)||(/plant|tree/.test(tag)&&g>r*1.03&&g>b*1.08))return 3;if(/glass|window/.test(tag)&&b>r*1.05&&g>r*1.04)return 5;if(/pot|flask|cup|plate/.test(tag))return 6;if(/metal|microscope|computer|vehicle|pole|telescope|fan/.test(tag))return 4;if(/rug|curtain|laundry|sofa|pillow/.test(tag))return 8;if(/bench|desk|table|chair|shelf|crate|wood|fence|cabinet|trunk/.test(tag))return 1;if(/building|house|wall|floor|monument/.test(tag))return r>g*1.24&&g>b*1.14?1:2;return 0}
  function meshData(faces,atlasSurface=atlas){const yes=[],no=[],labels=[];let a=yes;const texts=[],ctx=atlasSurface.getContext('2d');ctx.clearRect(0,0,1024,1024);let row=0;
  const emit=(p,n,col,m,uv=[0,0])=>a.push(...p,...n,...col,m,...uv);
- function tri(p,n,col,m,uv){a=m===11?labels:[7,9,10,12,13,17,18,19].includes(m)?no:yes;for(let k=0;k<3;k++)emit(p[k],Array.isArray(n[0])?n[k]:n,col,m,uv?.[k])}
+ function tri(p,n,col,m,uv){a=m===11?labels:[7,9,10,12,13,17,18,19,20].includes(m)?no:yes;for(let k=0;k<3;k++)emit(p[k],Array.isArray(n[0])?n[k]:n,col,m,uv?.[k])}
  for(const q of faces){if(q.kind==='face'&&q.world){let p=q.world,n=unit(cross(sub(p[1],p[0]),sub(p[2],p[0])));if(Math.hypot(...n)<.1)continue;let col=rgb(q.base||q.col),m=q.material??material(q.tag||'',q.base||q.col);for(let j=1;j<p.length-1;j++)tri([p[0],p[j],p[j+1]],q.normals?[q.normals[0],q.normals[j],q.normals[j+1]]:n,col,m)}
  else if(q.kind==='line'&&q.world){const [p,b]=q.world;let dx=q.points[2]-q.points[0],dy=q.points[3]-q.points[1],d=Math.hypot(dx,dy)||1;let ux=-dy/d*q.w*.5,uy=dx/d*q.w*.5;let offset=(x,k)=>[x[0]+ux*x[2]/F*k,x[1]-uy*x[2]/F*k,x[2]-.012];let Q=[offset(p,-1),offset(p,1),offset(b,1),offset(b,-1)];let col=rgb(q.col);tri([Q[0],Q[1],Q[2]],[0,0,-1],col,12);tri([Q[0],Q[2],Q[3]],[0,0,-1],col,12)}
  else if(q.kind==='text'&&q.world&&row<30){let y=row*34;ctx.font='bold 27px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(q.str,512,y+17,1000);let width=Math.min(1000,ctx.measureText(q.str).width+8),ratio=width/27,ww=Math.min(q.w,q.h*ratio),hh=q.h*34/27;let [x,py,z]=q.world;let dx=ww*z/F/2,dy=hh*z/F;let Q=[[x-dx,py+dy*.82,z-.017],[x+dx,py+dy*.82,z-.017],[x+dx,py-dy*.18,z-.017],[x-dx,py-dy*.18,z-.017]],u0=(512-width/2)/1024,u1=(512+width/2)/1024,v0=y/1024,v1=(y+34)/1024;let uv=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],color=rgb(q.col);texts.push({Q,uv,color});row++}}

@@ -58,9 +58,11 @@ def light(p):
 def clear(r,g,b,a):
  G('glClearColor',[F,F,F,F])(r,g,b,a);G('glClear',[U])(0x4100)
 G('glEnable',[U])(0x0B71);G('glDepthFunc',[U])(0x0203)
+sky_mode=os.environ.get('PARK_SUN','day')
+sun_angles={'dawn':[-.52,.35,.85],'day':[-.32,.69*1.25,.85],'afternoon':[.48,.55,.85],'evening':[.56,.32,.85],'night':[.42,.72,.85],'cloudy':[-.32,.76,.85]}
 for file in sorted(mesh.glob('*.bin')):
  if os.environ.get('ONLY_SCENE') and file.stem!=os.environ['ONLY_SCENE']:continue
- name=file.stem;inside=name.split('-')[0] in ['library','kitchen','gym','classroom','office','school_hall','church','community_center','computer_lab','science_lab','workshop','observatory','karinderya','grocery','bakery','cafe','restaurant','bookstore','hardware_store','convenience_store','pharmacy','bedroom','living_room','laundry','clinic','hospital_ward','hospital_corridor','airport','underwater'];L=norm(np.array([-.62,.69,-.67] if inside else [-.32,.69*1.25,.85]));right=norm(np.cross([0,1,0],L));up=norm(np.cross(L,right));data=np.fromfile(file,np.float32);info=json.loads((mesh/(name+'.json')).read_text());solid,count=info['solid'],info['count'];assert len(data)==count*12
+ name=file.stem;inside=name.split('-')[0] in ['library','kitchen','gym','classroom','office','school_hall','church','community_center','computer_lab','science_lab','workshop','observatory','karinderya','grocery','bakery','cafe','restaurant','bookstore','hardware_store','convenience_store','pharmacy','bedroom','living_room','laundry','clinic','hospital_ward','hospital_corridor','airport','underwater'];L=norm(np.array([-.62,.69,-.67] if inside else sun_angles[sky_mode]));right=norm(np.cross([0,1,0],L));up=norm(np.cross(L,right));data=np.fromfile(file,np.float32);info=json.loads((mesh/(name+'.json')).read_text());solid,count=info['solid'],info['count'];assert len(data)==count*12
  if count==0:
   print('PASS intentionally empty automatic foreground',name,flush=True);continue
  G('glBindBuffer',[U,U])(0x8892,buf);G('glBufferData',[U,C.c_ssize_t,P,U])(0x8892,data.nbytes,data.ctypes.data,0x88E0)
@@ -68,7 +70,7 @@ for file in sorted(mesh.glob('*.bin')):
  G('glBindFramebuffer',[U,U])(0x8D40,0);G('glViewport',[I,I,I,I])(0,0,W,H);clear(0,0,0,0);G('glUseProgram',[U])(lit);light(lit)
  for n,size,offset in [('aP',3,0),('aN',3,3),('aC',3,6),('aM',1,9),('aUV',2,10)]:attr(lit,n,size,offset)
  for n,col in ([('uSky','2e8da8'),('uHorizon','4caeaf'),('uSun','b6f4ed')] if name.startswith('underwater') else [('uSky','327fc2'),('uHorizon','d6eee6'),('uSun','fff8dc')]):vec(lit,n,[int(col[i:i+2],16)/255 for i in (0,2,4)])
- for n,v in [('uNight',0),('uCloud',0),('uInside',int(inside)),('uTime',0),('uMirror',0),('uWet',.8 if name=='city' else 0),('uHasReflection',0)]:num(lit,n,v)
+ for n,v in [('uNight',float(sky_mode=='night')),('uCloud',.94 if sky_mode=='cloudy' else 0),('uInside',int(inside)),('uTime',0),('uMirror',0),('uWet',.8 if name=='city' else 0),('uHasReflection',0)]:num(lit,n,v)
  G('glActiveTexture',[U])(0x84C0);G('glBindTexture',[U,U])(0x0DE1,dt);G('glUniform1i',[I,I])(loc(lit,'uShadow'),0)
  G('glActiveTexture',[U])(0x84C1);bindtex(tex,0x2601);image=np.array(Image.open(mesh/(name+'-atlas.png')).convert('RGBA'));G('glTexImage2D',[U,I,I,I,I,I,U,U,P])(0x0DE1,0,0x1908,1024,1024,0,0x1908,0x1401,image.ctypes.data);G('glUniform1i',[I,I])(loc(lit,'uAtlas'),1)
  G('glUniform2f',[I,F,F])(loc(lit,'uResolution'),W,H)

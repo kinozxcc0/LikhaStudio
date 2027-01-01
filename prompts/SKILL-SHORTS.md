@@ -69,3 +69,20 @@ Optional movement.via is an array of up to 16 intermediate [x,y] waypoints betwe
 
 ## Export correction
 Preview remains real-time. Export renders each 1080×1920 frame at timestamps i/60 and mixes voice, music, ambience and SFX offline. MP4 is finalized only after verifying the fixed frame count and encoded timestamps. Supported native H.264 and AAC WebCodecs encoders are required. No real-time capture fallback; unsupported hardware/browser receives an error. Export can take longer than playback.
+
+V2 stage 1: Use approved presets, existing emotions, and facing:auto with explicit
+movement routes for ground-anchored walking. Continuous yaw projects the same
+facial landmarks; expressive audio-driven mouth movement is not phoneme sync.
+The rig keeps the approved stick limbs and detailed outfits. Keep route speeds
+reasonable and paths on walkable ground.
+
+## V2 Stage 2 — park and walking shots
+
+Keep the existing story JSON. For a single walking actor set cameraFollow to true
+and camera to push, pull or slow_zoom for closer framing. Use wide for more space.
+The renderer uses route positions for smooth tracking. Use facing auto with
+movement for turns. The rear panel hides front closures and pockets while retaining
+fabric prints. Use park with light dawn, day, afternoon, evening or night.
+Weather accepts clear, wind, rain, storm, snow or fog. The standard park uses
+offline 3D renders and two moving cloud layers. Other locations retain their own
+lighting and grading. Keep captions enabled when you need lower screen space.

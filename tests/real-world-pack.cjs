@@ -13,6 +13,7 @@ for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<s
 const run=s=>vm.runInContext(s,context);
 if(elements.get('feedback').textContent)throw Error(elements.get('feedback').textContent);
 
+context.OFFLINE_GROVE=true;
 if(process.env.PREVIEW_SCALE)run('renderScale='+Number(process.env.PREVIEW_SCALE));
 const ids=process.env.ONLY_IDS?process.env.ONLY_IDS.split(','):process.env.ALL_WORLD==='1'?run('[...STREET_WORLD.ids,...ROOM_WORLD.ids,...NATURE_WORLD.ids]'):['baryo','city','town_plaza','library','kitchen','gym'];
 for(const id of ids){context.id=id;for(const fg of [false,true]){context.fg=fg;context.atlas=createCanvas(1024,1024);const result=run("REAL_WORLD.packGeometry((STREET_WORLD.has(id)?STREET_WORLD:ROOM_WORLD.has(id)?ROOM_WORLD:NATURE_WORLD).geometry({place:id,light:'day'},fg),atlas)");const name=id+(fg?'-fg':'');fs.writeFileSync(path.join(out,name+'.bin'),Buffer.from(result.data.buffer));fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify({solid:result.solid,casters:result.casters,count:result.count}));fs.writeFileSync(path.join(out,name+'-atlas.png'),context.atlas.toBuffer('image/png'));console.log(name,result.solid,result.count);}}

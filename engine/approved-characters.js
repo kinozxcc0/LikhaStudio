@@ -21,6 +21,8 @@ const spikeHair=poly2([[-.58,.01],[-.59,.28],[-.44,.47],[-.24,.57],[-.06,.55],[.
 const femaleHair=poly2(pathParts(cubic([-.58,-.04],[-.67,.35],[-.41,.63],[-.05,.60]),cubic([-.05,.60],[.33,.64],[.63,.37],[.59,-.05]),cubic([.59,-.05],[.48,.04],[.41,.24],[.22,.33]),cubic([.22,.33],[.02,.16],[-.24,.20],[-.50,.08]),cubic([-.50,.08],[-.54,.02],[-.56,-.02],[-.58,-.04])).slice(0,-1));
 const fringe=poly2(pathParts(cubic([-.35,.47],[-.20,.55],[.02,.54],[.12,.43]),cubic([.12,.43],[.02,.47],[-.18,.50],[-.35,.47])).slice(0,-1));
 const lensRing={points:circlePoints(48),ring:true};
+const earArt=poly2(pathParts(cubic([-.15,1],[.65,1],[1,.54],[.84,-.15]),cubic([.84,-.15],[.65,-.70],[.20,-1],[-.28,-.91]),cubic([-.28,-.91],[-.9,-.72],[-1,-.16],[-.85,.43]),cubic([-.85,.43],[-.73,.88],[-.40,1],[-.15,1])).slice(0,-1));
+const earFold=poly2(pathParts(cubic([-.55,.43],[-.12,.74],[.65,.38],[.45,-.34]),cubic([.45,-.34],[.39,-.03],[.15,.38],[-.55,.43])).slice(0,-1));
 const hairSweep=poly2(pathParts(cubic([-.48,.24],[-.40,.50],[-.12,.62],[.19,.51]),cubic([.19,.51],[-.06,.55],[-.32,.42],[-.48,.24])).slice(0,-1));
 const hairSweep2=poly2(pathParts(cubic([-.36,.34],[-.19,.46],[.02,.49],[.26,.40]),cubic([.26,.40],[.05,.44],[-.17,.41],[-.36,.34])).slice(0,-1));
 const hairSweep3=poly2(pathParts(cubic([.22,.46],[.37,.44],[.47,.32],[.51,.19]),cubic([.51,.19],[.44,.33],[.33,.40],[.22,.46])).slice(0,-1));
@@ -90,7 +92,7 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   const bob=.005*sin(local*2.2+phase)+gait.rootBob+(action==='laugh'||action==='sit_laugh'?.018*Math.sin(local*12)**2:0)+(mood==='cry'?.008*Math.sin(local*10):0);
   const m={strength};
   function upperPoint(a,b,offset){let Y=b-.95;return {x:a*cos(lean)-Y*sin(lean)+sway,y:.95+a*sin(lean)+Y*cos(lean)+offset+bob+hop-sitDrop}}
-  function art(mesh,a,b,d,sx,ry,col,roll=0,paint=1){let q=upper?upperPoint(a,b,bodyOffset):{x:a,y:b+bodyOffset};if(directed&&section==='torso'){q.x*=.66+.34*Math.abs(YC);sx*=.66+.34*Math.abs(YC)}
+  function art(mesh,a,b,d,sx,ry,col,roll=0,paint=1){let q=upper?upperPoint(a,b,bodyOffset):{x:a,y:b+bodyOffset};if(directed&&section==='torso'){q.x*=.78+.22*Math.abs(YC);sx*=.78+.22*Math.abs(YC)}
  if(directed&&section==='frontCloth'){if(front<.07)return;q.x=q.x*front+.045*YS;sx*=Math.max(.10,front)}
  if(directed&&section==='backCloth'){if(rear<.07)return;q.x=q.x*rear-.040*YS;sx*=Math.max(.10,rear)}
  if(section!=='head'){q.y=ageY(q.y);ry*=bodyRatio}else q.y=ageY(q.y);
@@ -98,13 +100,23 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   function oval(a,b,d,sx,ry,col,roll=0){art(disc,a,b,d,sx,ry,col,roll)}
   function bar(a,b,c,d,depth,w,col){let dx=c-a,dy=d-b;art(rounded,(a+c)/2,(b+d)/2,depth,w,Math.hypot(dx,dy)/2+w*.30,col,Math.atan2(-dx,dy))}
   function outline(mesh,a,b,depth,sx,ry,col,edge=.031){art(mesh,a,b,depth,sx+edge,ry+edge,ink);art(mesh,a,b,depth+.006,sx,ry,col)}
-  skyContactShadow(x,y,k*size,r);
+  skyContactShadow(x,y,k*size,r,walk?.42:1);
   for(const side of [-1,1]){
    const foot=gait.foot(side),danceStep=action==='dance'?side*.065*sin(local*3.5):0,danceFoot=action==='dance'?Math.max(0,side*sin(local*7))*.042:0;
-   const hipX=.115*side*(directed?YC:1)+sway+(directed?side*YS*.024:0),hipY=.905+bob+hop-sitDrop,fx=directed?side*.15*YC+foot.shift*YS+danceStep+side*YS*.034:side*.15+foot.shift+danceStep,fy=.033+foot.lift+jumpLift+danceFoot+(directed?foot.shift*YC*.21+side*YS*.012:0);
+   const hipX=.115*side*(directed?YC:1)+sway+(directed?side*YS*.024:0),hipY=.905+bob+hop-sitDrop,fx=directed?(foot.worldX??(side*.15*YC+foot.shift*YS+side*YS*.018))+danceStep:side*.15+foot.shift+danceStep,fy=.033+foot.lift+jumpLift+danceFoot+(directed?(foot.worldY!=null?foot.worldY/bodyRatio:(foot.shift*YC*.21+side*YS*.018)):0);
    // Knee bend follows the lifted foot; planted soles remain on the baseline.
-   const kx=seated?side*.30*(directed?YC:1):(hipX+fx)*.5+(directed?YS:side)*(.015+foot.lift*.22),ky=seated?.30:(hipY+fy)*.5+foot.lift*.10;
-   const dd=directed?side*YS*.012:0;const legInk=directed&&side*YS>0?'#51434a':ink;bar(hipX,hipY,kx,ky,.011+dd,.017,legInk);bar(kx,ky,fx,fy,.012+dd,.017,legInk);oval(fx+(directed?YS*.028:0),fy,.014+dd,directed?.045+.027*sideView:.072,.031,legInk,-foot.lift*.8*(directed?YS:1))
+   const dx=fx-hipX,dy=fy-hipY,len=Math.max(.01,Math.hypot(dx,dy)),bend=Math.min(.12,Math.sqrt(Math.max(0,.455**2-(len*.5)**2)))*(.25+.75*Math.min(1,foot.lift*9)),dir=directed?YS:side*.32;
+   const kx=seated?side*.30*(directed?YC:1):(hipX+fx)*.5-dir*dy/len*bend,ky=seated?.30:(hipY+fy)*.5+dir*dx/len*bend;
+   // Individual contact occlusion is attached to the projected sole, not the root.
+   if(walk){
+    const groundY=fy-foot.lift-jumpLift-danceFoot;
+    const xx=x+(directed||!person.left?1:-1)*fx*scale,yy=y-ageY(groundY)*scale+ageY(.031)*scale;
+    c.save();c.translate(xx,yy);c.scale(1,.30);
+    const rad=scale*.108,g=c.createRadialGradient(0,0,0,0,0,rad);
+    g.addColorStop(0,'rgba(29,23,26,'+( .44*(1-Math.min(1,foot.lift*7)))+')');g.addColorStop(1,'rgba(29,23,26,0)');
+    c.fillStyle=g;c.beginPath();c.arc(0,0,rad,0,TAU);c.fill();c.restore();
+   }
+   const dd=directed?-side*YS*.012:0;const legInk=directed&&side*YS>0?'#51434a':ink;bar(hipX,hipY,kx,ky,.011+dd,.017,legInk);bar(kx,ky,fx,fy,.012+dd,.017,legInk);oval(fx,fy,.014+dd,directed?.045+.027*sideView:.072,.031,legInk,-foot.lift*.8*(directed?YS:1))
   }
   upper=true;bodyOffset=-.035;section='torso';
  const dress=['dress','floral_dress'].includes(outfit);
@@ -179,16 +191,14 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
 
  if(directed){
  section='backCloth';
- line(-.18,1.07,.18,1.07,seam,.005,.075);stitch(-.16,1.04,.16,1.04,9,lit);
- line(-.17,1.425,.17,1.425,lit,.004,.082);
- if(['suit','blazer','coat','vest','cardigan','barong','uniform','polo','delivery'].includes(outfit)){line(0,1.40,0,1.015,dark,.003,.083);line(-.12,1.39,-.18,1.23,seam,.005,.083);line(.12,1.39,.18,1.23,seam,.005,.083)}
+ // Reverse panels carry fabric prints only. Buttons, lapels and
+ // pocket stitching are confined to the front, including near profile.
  if(['pattern','floral','floral_dress'].includes(outfit)){for(let j=0;j<8;j++){let a=(j%3-1)*.125,b=1.09+Math.floor(j/3)*.15;for(let n=0;n<5;n++){let d=n*TAU/5;art(floralPetal,a+.016*cos(d),b+.016*sin(d),.084,.017,.024,outfit==='pattern'?'#f7cb8e':'#f7e6d5',d-PI/2)}dot(a,b,'#b99b60',.008,.100)}}
  if(outfit==='striped'||outfit==='plaid'){for(let yy of [1.06,1.16,1.26,1.36,1.46])line(-.18,yy,.18,yy,lit,.019,.085);if(outfit==='plaid')for(let xx of [-.13,-.06,0,.06,.13])line(xx,1.02,xx,1.44,dark,.008,.09)}
  if(outfit==='apron'){for(let d of [-1,1])bar(d*.13,1.45,-d*.11,1.12,.09,.026,actor.accent||'#4b8279');line(-.18,1.12,.18,1.12,dark,.012,.09)}
  if(dress||pants==='skirt'){art(hemPanel,0,1.23,.087,1,1,dress?tone(shirt,.94):bottom);for(let d of [-1,1])line(d*.10,1.10,d*.13,.97,seam,.004,.092)}
  section='torso';
- if(sideView>.4){line(-.155*turn,1.45,-.16*turn,1.00,seam,.006,.095);
- if(['polo','uniform','suit','barong','blazer','vest','scrubs','pattern','floral','plaid','blouse','delivery'].includes(outfit)){line(.055*turn,1.49,.14*turn,1.40,lit,.009,.10);line(.14*turn,1.40,.12*turn,1.33,seam,.005,.105);if(['polo','uniform','scrubs','delivery'].includes(outfit))line(.065*turn,1.28,.14*turn,1.28,lit,.006,.11)}
+ if(sideView>.4 && rear<.45){
  if(['striped','plaid'].includes(outfit))for(let yy of [1.08,1.19,1.30,1.41])line(-.143,yy,.143,yy,lit,.012,.095);
  if(['pattern','floral','floral_dress'].includes(outfit))for(let j=0;j<6;j++){let xx=(j%2?-.09:.09),yy=1.08+Math.floor(j/2)*.15;for(let n=0;n<5;n++){let a=n*TAU/5;art(floralPetal,xx+.013*cos(a),yy+.013*sin(a),.102,.013,.018,outfit==='pattern'?'#f7cb8e':'#f7e6d5',a)}}
  if(outfit==='apron')line(.14*turn,1.46,.12*turn,1.03,actor.accent||'#4b8279',.020,.098)}
@@ -205,16 +215,21 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
   // opposite-leg swing, and a single speech-driven gesture rather than akimbo.
   if(!held&&actor.accessory!=='cane'&&(walk||['talk','walk_talk','idle','nod','shake'].includes(action))){
    const swing=walk?-gait.swing(side):0;
-   const emphasis=talk&&right?strength*(.18+.82*mouthPower)*Math.max(0,.45+.55*pulse):0;
-   const upperAngle=.32*swing+.09*emphasis,foreAngle=upperAngle+.12+.72*emphasis;
-   const upperOut=.035+.025*emphasis,foreOut=.025+.095*emphasis;
-   const sx2=directed?sx*YC+side*YS*.034:sx;
+   const emphasis=talk?strength*(.12+.88*mouthPower)*smooth(.46+.54*pulse)*(right?1:.24):0;
+   const upperAngle=.38*swing+.20*emphasis,foreAngle=upperAngle+.12+.89*emphasis;
+   const upperOut=.032+.085*emphasis,foreOut=.018+.13*emphasis;
+   // The rear shoulder follows the silhouette. Ease away from the
+   // centreline so the projected wrist cannot cross the actor's back.
+   const near=side*YS<0,profile=smooth((sideView-.54)/.46);
+   const sx2=directed?sx*YC-.045*YS*profile*(1-smooth(rear/.5)):sx;
+   const followBack=v=>rear>0?mix(v,-side*Math.max(.274*(.82+.18*rear),Math.min(.375,-side*v)),smooth(rear/.56)):v;
+   const boundSwing=(v,reach)=>followBack(mix(v,turn*Math.max(-reach,turn*v),profile));
    const upperForward=.275*Math.sin(upperAngle),foreForward=.265*Math.sin(foreAngle);
-   const ex=sx2+side*upperOut*(directed?YC:1)+(directed?YS*upperForward:side*upperForward*.18);
+   const ex=boundSwing(sx2+side*upperOut*(directed?YC:1)+(directed?YS*upperForward:side*upperForward*.18),.108);
    const ey=sy-.275*Math.cos(upperAngle);
-   const hx=ex+side*foreOut*(directed?YC:1)+(directed?YS*foreForward:side*foreForward*.18);
+   const hx=boundSwing(ex+side*foreOut*(directed?YC:1)+(directed?YS*foreForward:side*foreForward*.18),.132);
    const hy=ey-.265*Math.cos(foreAngle);
-   const depth=directed?(side*YS<0?.138:.010):.028;
+   const depth=directed?(near&&rear<.47?.138:.010):.028;
    bar(sx2,sy,ex,ey,depth,.016,ink);bar(ex,ey,hx,hy,depth+.002,.016,ink);
    oval(hx,hy,depth+.004,.022,.028,ink);hands.push({hx,hy});continue
   }
@@ -257,77 +272,95 @@ const moodAlias={neutral:'calm',serious:'calm',confused:'worried',surprised:'sho
  const C=cos(headRoll),S=sin(headRoll);
  function head(mesh,x,y,z,sx,sy,col,roll=0,paint=1){art(mesh,headScale*(C*x-S*y),hy+expressiveLift+headScale*(S*x+C*y),z,sx*headScale,sy*headScale,col,roll+headRoll,paint)}
  function hOval(x,y,z,sx,sy,col,roll=0){head(disc,x,y,z,sx,sy,col,roll)}
- if(directed&&Math.abs(YS)+rear>.025){
-  // Round skull with an independently built profile/rear hair surface: not a mirrored front face.
-  const back=YC<-.035,profile=Math.abs(YC)<.20,hw=.55-.025*sideView,shade=tone(skin,.91);
-  const hairOffset=-YS*.055;
-  if(hs==='ponytail'){hOval(-YS*.46,-.23,-.03,.23,.43,ink,YS*.25);hOval(-YS*.46,-.23,-.024,.20,.40,h,YS*.25);hOval(-YS*.48,.08,-.015,.074,.072,'#ae7770')}
-  if(hs==='long'||hs==='bob'){hOval(-YS*.15,-.15,-.025,.54,hs==='long'?.67:.43,ink);hOval(-YS*.15,-.15,-.02,.51,hs==='long'?.64:.40,h)}
-  if(hs==='bun'){hOval(-YS*.20,.58,-.025,.22,.20,ink);hOval(-YS*.20,.58,-.019,.19,.17,h)}
-  if(hs==='pigtails'){for(let d of [-1,1]){hOval(d*.45-YS*.10,.22,-.02,.21,.15,ink,d*.5);hOval(d*.45-YS*.10,.22,-.014,.18,.12,h,d*.5)}}
-  hOval(0,0,.10,hw+.025,.574,ink);hOval(0,0,.112,hw,.549,skin);
-  if(back){
-   if(hs==='bald'){hOval(0,-.08,.130,.48,.30,h);hOval(0,.14,.135,.424,.31,skin);for(let d of [-1,1])hOval(d*.45,.04,.140,.09,.24,h,d*.12)}
-   else if(hs==='tuft'){hOval(-YS*.1,.49,.134,.17,.11,h,-.2)}
-   else{hOval(hairOffset,.085,.132,hw,.475,ink);hOval(hairOffset,.085,.138,hw-.022,.453,h);if(hs==='curls')for(let j=0;j<9;j++){const a=.06+j*PI/8;hOval(.46*cos(a),.16+.37*sin(a),.144,.13,.13,ink);hOval(.46*cos(a),.16+.37*sin(a),.147,.11,.11,h)}
-    for(let j=0;j<3;j++)hOval(hairOffset-.12+j*.11,.25,.149,.026,.22,tone(h,1.22),-.25+j*.17);
-    if(hs==='ponytail'){hOval(-YS*.20,-.25,.15,.19,.42,ink,YS*.15);hOval(-YS*.20,-.25,.155,.165,.39,h,YS*.15);hOval(-YS*.20,.10,.16,.075,.05,'#ae7770')}
-   }
-  }else{
-   if(hs==='bald'){hOval(-turn*.44,.14,.137,.085,.225,ink);hOval(-turn*.44,.14,.143,.067,.20,h)}
-   else if(hs==='curls'){for(let j=0;j<8;j++){const a=.08+j*PI/7;hOval(.45*cos(a)+hairOffset,.23+.30*sin(a),.14,.14,.137,ink);hOval(.45*cos(a)+hairOffset,.23+.30*sin(a),.146,.118,.117,h)}}
-   else if(hs==='tuft'){hOval(hairOffset,.47,.14,.20,.13,h,-.3)}
-   else{head(hs==='spiky'?spikeHair:female?femaleHair:maleHair,hairOffset,.01,.137,.93,1,h);head(hairSweep,hairOffset,0,.145,.93,1,tone(h,1.28));hOval(-turn*.43,.06,.142,.10,.24,h,turn*.16)}
-  }
-  if(sideView<.5){for(let d of [-1,1]){hOval(d*.49,-.07,.15,.071,.105,ink);hOval(d*.49,-.07,.155,.046,.078,skin)}}
-  else{const ex=-turn*(.25+.08*rear);hOval(ex,-.065,.15,.063,.092,ink);hOval(ex,-.065,.155,.045,.070,skin);hOval(ex,-.05,.159,.017,.035,shade)}
-  if(actor.hat){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='flatcap'?'#8d7751':actor.accent||tone(shirt,.88);hOval(0,.47,.17,.56,.20,ink);hOval(0,.49,.173,.53,.17,hc);hOval(back?-YS*.12:YS*.23,.36,.178,actor.hat==='straw'?.67:.36,.061,hc)}
-  if(!back){const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),op=eyeOpen*blink,center=YS*.30;
-   const eyes=profile?[turn*.26]:[-.166,.166].map(v=>center+v*Math.max(.40,front));
-   for(let j=0;j<eyes.length;j++){let ex=eyes[j],w=profile?.037:.035*(j===0&&turn===1||j===1&&turn===-1?.78:1);hOval(ex,.02,.17,w,Math.max(.006,.054*op),ink);if(op>.36)hOval(ex-.009,.033,.175,.009,.010,'#fff7df');head(browShape,ex,.135+browUp,.172,.85,1,ink,browAngle*(j===0?-1:1));if(actor.accessory==='glasses')head(lensRing,ex,.024,.179,.084,.103,ink);if(tears)head(tearShape,ex,-.09-phase9Mod(local*.5,1)*.13,.18,.65,.65,'#a9dcf3')}
-   if(profile){hOval(turn*.52,-.063,.109,.060,.045,ink);hOval(turn*.52,-.06,.115,.044,.031,skin)}
-   const mx=profile?turn*.40:center+.02*YS,voice=talk?clamp(power||0):0;
-   if(voice>.28||mood==='shocked'||mood==='laugh')head(openMouth,mx,-.185,.18,profile?.48:.8,Math.max(.32,voice*speech),ink);
-   else head(smile<-.22?mouthFrown:smile>.33?happyMouth:mouthStraight,mx,-.185,.18,profile?.55:.85,.85,ink);
-   if(actor.mustache)hOval(mx,-.11,.182,.08,.026,h);
-   if(actor.ageStyle==='senior'){head(mouthStraight,center-turn*.12,-.12,.18,.44,.4,shade,turn*.45)}
-  }
- }else{
- if(actor.hairStyle==='ponytail'){const swing=.045*Math.sin(t*3.1+phase)+lean*.3;head(ponyLock,0,0,-.027,1.035,1.035,ink,swing);head(ponyLock,0,0,-.02,1,1,h,swing);head(ponyShine,0,0,-.013,1,1,tone(h,1.25),swing);hOval(.53,.21,.002,.07,.048,'#ae7770')}
- if(hs==='long'||hs==='bob'){for(let k of [-1,1]){hOval(k*.43,hs==='long'?-.26:-.115,-.028,.18,hs==='long'?.53:.34,ink);hOval(k*.43,hs==='long'?-.26:-.115,-.021,.15,hs==='long'?.50:.31,h);}}
- if(hs==='bun'){hOval(0,.66,-.025,.22,.21,ink);hOval(0,.66,-.019,.198,.186,h);hOval(-.06,.72,-.012,.032,.12,tone(h,1.22),-.3);}
- if(hs==='pigtails')for(let k of [-1,1]){hOval(k*.54,.24,-.020,.21,.15,ink,k*.6);hOval(k*.54,.24,-.013,.18,.12,h,k*.6);hOval(k*.45,.22,.005,.055,.055,'#d58c63');}
- head(disc,0,0,.10,.579,.579,ink);head(disc,0,0,.112,.55,.55,skin,0,2);
- hOval(-.48,-.07,.106,.071,.112,ink);hOval(-.48,-.07,.115,.045,.080,skin);
- hOval(.48,-.07,.106,.071,.112,ink);hOval(.48,-.07,.115,.045,.080,skin);
- if(hs==='bald'){for(let k of [-1,1]){hOval(k*.49,.17,.14,.075,.23,ink,k*.2);hOval(k*.49,.17,.145,.060,.20,h,k*.2);}hOval(-.12,.52,.143,.24,.018,h,.18);}
- else if(hs==='curls'){for(let k=0;k<9;k++){let a=.13+k*(Math.PI-.26)/8,xx=.48*Math.cos(a),yy=.23+.31*Math.sin(a);hOval(xx,yy,.14,.145,.142,ink);hOval(xx,yy,.146,.124,.122,h);hOval(xx-.027,yy+.028,.149,.050,.018,tone(h,1.25),-.45);}}
- else if(hs==='tuft'){hOval(0,.47,.14,.21,.14,ink,-.3);hOval(0,.49,.146,.18,.12,h,-.3);}
- else{head(hs==='spiky'?spikeHair:female?femaleHair:maleHair,0,0,.13,1.022,1.025,ink);head(hs==='spiky'?spikeHair:female?femaleHair:maleHair,0,0,.137,1,1,h);head(hairSweep,0,0,.143,1,1,tone(h,1.28));head(hairSweep2,0,0,.144,1,1,tone(h,1.19));head(hairSweep3,0,0,.145,1,1,tone(h,1.22));}
- if(actor.hat==='flatcap'){hOval(0,.49,.157,.62,.18,ink,-.06);hOval(0,.51,.163,.58,.15,'#8d7751',-.06);hOval(.12,.39,.167,.38,.075,ink);hOval(.12,.40,.171,.35,.055,'#a08962');}
- if(['basecap','helmet','straw'].includes(actor.hat)){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='helmet'?'#e5b94e':actor.accent||tone(shirt,.88);if(actor.hat==='scarf'){for(let k of [-1,1]){hOval(k*.48,-.04,.137,.13,.36,hc,k*.18);hOval(k*.06,-.48,.15,.13,.07,hc,k*.6);}hOval(0,.44,.152,.51,.16,hc);}else{hOval(0,.48,.153,.54,.22,ink);hOval(0,.49,.159,.51,.19,hc);hOval(.08,.36,.168,actor.hat==='straw'?.72:.52,.067,ink);hOval(.08,.37,.174,actor.hat==='straw'?.68:.48,.044,hc);}}
- const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),eyeScale=Math.max(.035,eyeOpen*blink),eyeY=.02;
- const gaze=(action==='read'||action==='text_phone'?0:.013*Math.sin(local*1.1+phase))+(mood==='shy'?-.012:0),gazeY=['read','text_phone','write','type'].includes(action)?-.019:0;
- for(let side of [-1,1]){
-  let ex=side*.166;
-  if(mood==='laugh'&&eyeScale<.42)head(lashCurve,ex,eyeY,.155,1,1,ink);
-  else{hOval(ex+gaze,eyeY+gazeY,.15,.036,Math.max(.006,.054*eyeScale),ink);if(eyeScale>.36)hOval(ex+gaze-.009,eyeY+gazeY+.018*eyeScale,.155,.009,.011*eyeScale,'#fff7df')}
-  head(browShape,ex,.135+browUp+.012*strength*beatMotion,.151,.97,1,ink,side*(browAngle+.05*strength*beatMotion));
-  if(blush>.08)hOval(side*.26,-.095,.145,.065*blush,.021*blush,tone(skin,.85))
-  if(tears>.08){let down=(local*.52+phase*.16+side*.08)%1;hOval(ex,-.058-down*.16,.16,.016*tears,.030*tears,'#9cd0ed');head(tearShape,ex+.01,-.10-down*.26,.161,.65*tears,.65*tears,'#a9dcf3')}
+ // One round skull and one set of facial landmarks for the entire turn.
+ // Longitude is measured around the scalp, not changed by discrete direction IDs.
+ const radius=.55,earShade=tone(skin,.76),hairLight=tone(h,1.22);
+ const project=(lx,z)=>({x:lx*YC+z*YS,depth:z*YC-lx*YS});
+ const surface=(lx,yy)=>Math.sqrt(Math.max(.018,radius*radius-lx*lx-yy*yy));
+ const rearX=-YS*.43;
+ if(hs==='ponytail'){
+  const sw=.020*sin(local*3.5+phase)+.034*gait.swing(1),px=rearX+front*.43;
+  hOval(px,-.22,-.027,.18,.37,ink,sw-.18*YS);hOval(px,-.22,-.019,.158,.345,h,sw-.18*YS);
+  hOval(px-.035,-.19,-.012,.026,.23,hairLight,sw-.18*YS);hOval(px,.105,-.007,.063,.048,'#ae7770');
+  if(rear>.15){const f=smooth(rear);hOval(px,-.22,.151,.18*f,.37*f,ink,sw);hOval(px,-.22,.154,.158*f,.345*f,h,sw);hOval(px,.105,.158,.063*f,.048*f,'#ae7770')}
  }
- if(actor.accessory==='glasses'){for(let k of [-1,1])head(lensRing,k*.166,.022,.167,.12,.105,ink);hOval(0,.028,.17,.052,.014,ink);}
- if(actor.mustache){hOval(-.056,-.105,.165,.080,.030,h,-.14);hOval(.056,-.105,.165,.080,.030,h,.14);}
- // Deterministic speech-mouth amplitude; no actual phoneme recognition.
- const voicing=talk?clamp(power||0)*(.84+.16*Math.abs(sin(local*9+phase))):0;
- if(mood==='shocked'&&!talk){head(openMouth,0,-.186,.155,.71,.98,ink)}
- else if(mood==='laugh'){head(mouthWide,0,-.175,.155,1.02,1.05,ink);head(teeth,0,-.175,.157,.87,.8,'#fff4e5');head(tongue,0,-.189,.158,.85,.8,'#d28c82')}
- else if(voicing>.30){head(openMouth,0,-.182,.155,.70+.35*voicing,Math.max(.18,voicing*speech),ink);if(voicing>.52)head(tongue,0,-.187,.158,.70,voicing*.65,'#d28c82')}
- else if(smile<-.22){head(mouthFrown,0,-.18,.155,.68+.36*Math.abs(smile),1,ink)}
- else if(smile>.33){head(happyMouth,0,-.185,.155,.72+.3*smile,.84+.16*smile,ink)}
- else{head(mouthStraight,0,-.186,.155,1,.85,ink)}
- if(['senior','elder'].includes(actor.ageStyle)||['lolo','lola'].includes(actor.preset)){for(let side of [-1,1]){head(mouthStraight,side*.24,-.068,.156,.46,.40,tone(skin,.69),side*.44);head(mouthStraight,side*.27,-.125,.156,.36,.39,tone(skin,.69),side*.55)}}
+ if(hs==='long'||hs==='bob'){hOval(rearX*.32,-.13,-.025,.56,hs==='long'?.65:.43,ink);hOval(rearX*.32,-.13,-.019,.535,hs==='long'?.62:.405,h)}
+ if(hs==='bun'){hOval(rearX*.45,.60,-.025,.22,.185,ink);hOval(rearX*.45,.60,-.019,.195,.162,h);hOval(rearX*.45-.055,.65,-.012,.027,.10,hairLight,-.25)}
+ if(hs==='pigtails')for(const d of [-1,1]){const p=project(d*.49,-.15);hOval(p.x,.22,p.depth>0?.126:-.02,.17,.145,ink,d*.45);hOval(p.x,.22,p.depth>0?.129:-.014,.148,.123,h,d*.45)}
+ // Far ears are behind the outline; near ear moves naturally across the skull.
+ for(const d of [-1,1]){
+  const ear=project(d*.555,-.035),near=ear.depth>0;
+  // Preserve the approved straight-on artwork exactly.
+  if(sideView<.00001&&!rear){
+   const visibility=near?1:smooth(1-Math.abs(ear.depth)/.27);
+   const ex=ear.x,ey=-.075,ez=near?.150:.092,w=(.053+.013*sideView)*visibility;
+   head(earArt,ex,ey,ez,d*(w+.008),.092*visibility,ink,d*.16);
+   head(earArt,ex,ey,ez+.003,d*w,.080*visibility,skin,d*.16);
+   head(earFold,ex,ey+.006,ez+.005,d*.030*visibility,.049*visibility,earShade,d*.14);
+   continue;
+  }
+  const rearView=smooth(rear/.84),toward=-d*YS,visible=toward>=0?1:Math.max(rearView,1-smooth(sideView/.34));
+  if(visible<.015)continue;
+  const ex=mix(ear.x-.092*YS, -d*.578,rearView),ey=-.061-.014*(1-sideView);
+  const z=toward>.13&&rearView<.98?.150:.092;
+  const w=(.050+.016*sideView)*visible,height=(.085+.009*sideView)*visible;
+  const orientation=turn;
+  head(earArt,ex,ey,z,orientation*(w+.008*visible),height,ink,-turn*.13);
+  head(earArt,ex,ey,z+.003,orientation*w,height*.86,skin,-turn*.13);
+  head(earFold,ex,ey+.006,z+.005,turn*.044*visible,.060*visible,earShade,-turn*.13);
+  if(toward>.2&&rearView<.98)hOval(ex-turn*.012,ey-.011,z+.007,.008,.015,earShade,-turn*.24);
 
+ }
+ head(disc,0,0,.10,.579,.579,ink);head(disc,0,0,.112,radius,radius,skin,0,2);
+ if(hs==='bald'){
+  for(const d of [-1,1]){const p=project(d*.47,-.08);if(p.depth>-.18){const f=smooth((p.depth+.18)/.24);hOval(p.x,.12,.137,.076*f,.205,h,d*.20)}}
+  if(rear>.01)hOval(0,-.30,.134,.43*rear,.16,h);
+  hOval(-.12*YC,.515,.142,.19,.014,h,.18);
+ }else if(hs==='tuft'){
+  const p=project(-.06,.08);hOval(p.x,.48,.137,.19,.12,ink,-.25*YC);hOval(p.x,.49,.141,.166,.10,h,-.25*YC);
+ }else{
+  // Smooth hairline around the visible hemisphere, low nape in rear.
+  const edge=[],n=32;
+  for(let i=0;i<=n;i++){
+   const theta=-PI/2+i*PI/n,longitude=theta-yaw,f=Math.max(0,cos(longitude)),b=Math.max(0,-cos(longitude));
+   const sweep=hs==='spiky'?.07*sin(longitude*11):hs==='curls'?.018*sin(longitude*17):.095*sin(longitude+.45)*f;
+   const hairline=.075+.18*f-.43*b+sweep+(female?.025:0);
+   const yy=mix(hairline,-.55*cos(theta),smooth(rear/.95));
+   const xx=Math.sqrt(Math.max(.02,radius*radius-hairline*hairline))*sin(theta);
+   edge.push([mix(xx,.562*sin(theta),smooth(rear/.95)),yy]);
+  }
+  const right=edge.at(-1),left=edge[0],a0=Math.atan2(right[1],right[0]),a1=Math.atan2(left[1],left[0]);
+  const arc=[];for(let i=0;i<=32;i++){let a=mix(a0,a1<0?a1+TAU:a1,i/32),rad=.567+(hs==='spiky'?.035*Math.max(0,cos(a*13-yaw*3))**5:0);arc.push([rad*cos(a),rad*sin(a)])}
+  const cap=poly2([...edge,...arc]);head(cap,0,0,.132,1.026,1.025,ink);head(cap,0,0,.138,1,1,h);
+  if(hs==='curls'){for(let j=0;j<9;j++){let a=.14+j*(PI-.28)/8;hOval(.458*cos(a),.21+.30*sin(a),.144,.135,.132,ink);hOval(.458*cos(a),.21+.30*sin(a),.147,.116,.114,h);hOval(.458*cos(a)-.024,.23+.30*sin(a),.149,.042,.016,hairLight,-.4)}}
+  else{head(hairSweep,-YS*.035,0,.144,.91,1,hairLight);head(hairSweep2,-YS*.045,0,.145,.82,1,tone(h,1.15));if(rear>.12)head(hairSweep3,-.015,.002,.146,.9,.96,tone(h,1+.18*rear))}
+ }
+ if(actor.hat){const hc=actor.hat==='straw'?'#be9b5d':actor.hat==='flatcap'?'#8d7751':actor.hat==='helmet'?'#e5b94e':actor.accent||tone(shirt,.88);hOval(0,.47,.17,.56,.19,ink);hOval(0,.49,.173,.53,.16,hc);hOval(YS*.22,.36,.178,actor.hat==='straw'?.67:.36+.12*sideView,.061,hc)}
+ const blinkPhase=phase9Mod(t+phase*.71+.7,3.85),blink=Math.abs(blinkPhase-1.82)>.105?1:Math.max(.045,Math.abs(blinkPhase-1.82)/.105),op=eyeOpen*blink;
+ const lookingDown=['read','text_phone','write','type'].includes(action),gaze=lookingDown?0:.010*sin(local*1.1+phase);
+ for(const d of [-1,1]){
+  const lx=d*.166,eye=project(lx,surface(lx,.02)),vis=smooth((eye.depth+.015)/.19);
+  if(vis<.03)continue;
+  const ex=eye.x*(1-.13*sideView),ey=.02-(lookingDown?.020:0),w=Math.max(.53,eye.depth/.51)*vis;
+  if(mood==='laugh'&&op<.42)head(lashCurve,ex,ey,.156,w,vis,ink);
+  else{hOval(ex+gaze*w,ey,.156,.036*w,Math.max(.005,.054*op)*vis,ink);if(op>.36)hOval(ex-.008*w,ey+.016*op,.159,.008*w,.010*op*vis,'#fff7df')}
+  const brow=project(lx,surface(lx,.135+browUp));head(browShape,brow.x*(1-.13*sideView),.135+browUp+.009*strength*beatMotion,.155,w,vis,ink,d*(browAngle+.04*strength*beatMotion));
+  if(blush>.08)hOval(ex,-.095,.151,.058*blush*w,.021*blush*vis,tone(skin,.88));
+  if(tears>.08)head(tearShape,ex,-.095-phase9Mod(local*.55+phase*.15,1)*.17,.161,.65*w,.65*vis,'#a9dcf3');
+  if(actor.accessory==='glasses')head(lensRing,ex,.024,.167,.12*w,.103*vis,ink);
+ }
+ if(actor.accessory==='glasses'&&front>.12)hOval(YS*.48,.028,.17,.052*front,.012,ink);
+ // Nose emerges gradually at profile; no floating/disconnected facial feature.
+ const nose=project(0,.535),noseVis=smooth((nose.depth+.085)/.20);
+ if(noseVis>.02&&sideView>.10)hOval(nose.x,-.058,.164,.028*sideView*noseVis,.018*noseVis,tone(skin,.85),-.2*YS);
+ const mouth=project(0,surface(0,-.185)),mv=smooth((mouth.depth+.16)/.20),mw=Math.max(.57,front)*mv;
+ if(mv>.025){
+  const mx=mouth.x*(1-.13*sideView),voice=talk?clamp(power||0)*(.88+.12*Math.abs(sin(local*9+phase))):0;
+  if(actor.mustache){for(const d of [-1,1])hOval(mx+d*.048*mw,-.108,.171,.07*mw,.027*mv,h,d*.14)}
+  if(mood==='laugh'){head(mouthWide,mx,-.175,.165,1.02*mw,1.05*mv,ink);head(teeth,mx,-.175,.167,.87*mw,.8*mv,'#fff4e5');head(tongue,mx,-.189,.168,.85*mw,.8*mv,'#d28c82')}
+  else if(voice>.14||mood==='shocked'){const opening=Math.max(mood==='shocked'?.65:.10,voice*speech);head(openMouth,mx,-.182,.165,(.72+.28*voice)*mw,opening*mv,ink);if(voice>.52)head(tongue,mx,-.187,.168,.70*mw,voice*.65*mv,'#d28c82')}
+  else head(smile<-.22?mouthFrown:smile>.33?happyMouth:mouthStraight,mx,-.185,.165,mw,.85*mv,ink);
+  if(['senior','elder'].includes(actor.ageStyle))for(const d of [-1,1]){const z=project(d*.24,surface(d*.24,-.08));if(z.depth>0)head(mouthStraight,z.x,-.08,.156,.42*mw,.40*mv,tone(skin,.69),d*.44)}
  }
  // Stable z sort recreates the approved vector planes; paths are reused per character.
  c.save();c.translate(x,y);c.scale(directed?scale:person.left?-scale:scale,-scale);

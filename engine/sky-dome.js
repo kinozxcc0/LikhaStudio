@@ -87,6 +87,18 @@ const SKY_DOME=(()=>{
  return {paint(l,t,cam){if(typeof LIVE_GPU_ENABLED!=='undefined'&&!LIVE_GPU_ENABLED){if(!STABLE_PLATES.sky(l,t,cam))fallback(l,t,cam);else lastMode='baked';return}if(!draw(l,t,cam))fallback(l,t,cam)},mode:()=>lastMode};
 })();
 function skySceneLight(l,indoor){if(l.opacity>0){const k=indoor?l.opacity*.60:l.opacity;c.save();c.globalAlpha=k;rect(0,0,540,960,l.tint);c.restore()}}
-function skyContactShadow(x,y,k,r){const l=getSkyLook(r.light,r.weather),shift=(l.night?5:8)*(-l.side)*k;
- c.save();c.translate(x+shift,y+3*k);c.scale(k,k);const g=c.createRadialGradient(0,0,1,0,0,1*53);g.addColorStop(0,'#18182091');g.addColorStop(.34,'#211d285e');g.addColorStop(.66,'#211d282a');g.addColorStop(1,'#211d2800');c.scale(1,.23);oval(0,0,53,53,g);c.restore();
+function skyContactShadow(x,y,k,r,opacity=1){const l=getSkyLook(r.light,r.weather),shift=(l.night?5:8)*(-l.side)*k;
+ c.save();c.globalAlpha*=opacity;c.translate(x+shift,y+3*k);c.scale(k,k);const g=c.createRadialGradient(0,0,1,0,0,1*53);g.addColorStop(0,'#18182091');g.addColorStop(.34,'#211d285e');g.addColorStop(.66,'#211d282a');g.addColorStop(1,'#211d2800');c.scale(1,.23);oval(0,0,53,53,g);c.restore();
+}
+
+// Soft directional shadow under the approved 2.5D actors. Original front art is unchanged.
+function directionalGroundShadow(a,l){
+ const d=APPROVED_DESIGNS[a.approvedDesign];if(!d)return;
+ const size=a.k*(a.ageStyle==='child'?.88:a.ageStyle==='teen'?.96:a.ageStyle?1:d.size||1);
+ const reach=size*(l.night?26:43+49*(1-l.elev)),dx=-l.side*reach,dy=reach*.48;
+ const alpha=(l.night?.09:.21)*(1-l.blend);
+ c.save();c.translate(a.x-270+dx*.48,a.y-472+dy*.48);c.rotate(Math.atan2(dy,dx));
+ c.scale(reach*.79,Math.max(1,18*size));const g=c.createRadialGradient(0,0,.04,0,0,1);
+ g.addColorStop(0,'rgba(32,36,53,'+alpha+')');g.addColorStop(.52,'rgba(32,36,53,'+alpha*.78+')');g.addColorStop(1,'rgba(32,36,53,0)');
+ oval(0,0,1,1,g);c.restore();
 }

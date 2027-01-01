@@ -25,8 +25,9 @@ for(const id of ids){
  context.nativeWorld=await loadImage(path.join(native,id+'.png'));context.loc=id;
  const baked=run(`(()=>{REAL_WORLD.render=(faces)=>{if(!faces.length)return false;c.drawImage(nativeWorld,-165,0,870,960);return true};REAL_WORLD.mode=()=> 'webgl';cache.clear();renderScale=1;let r={place:loc,light:'day',weather:'clear'};let world=STREET_WORLD.has(loc)?STREET_WORLD:ROOM_WORLD.has(loc)?ROOM_WORLD:NATURE_WORLD;let look=getSkyLook(r.light,r.weather);skyBakeLook=look;plate('offline',()=>{world.paint(r,look);sceneFinish(loc)});return cache.get('offline')})()`);
  if(baked.width!==1740||baked.height!==1920)throw Error(id+' wrong size '+baked.width+'x'+baked.height);
- fs.writeFileSync(path.join(dir,id+'.webp'),baked.toBuffer('image/webp',90));
- const cv=createCanvas(870,960);cv.getContext('2d').drawImage(baked,0,0,870,960);fs.writeFileSync(path.join(dir,id+'-preview.webp'),cv.toBuffer('image/webp',87));
+ const key=id+(process.env.PARK_SUN?'-'+process.env.PARK_SUN:'');
+ fs.writeFileSync(path.join(dir,key+'.webp'),baked.toBuffer('image/webp',90));
+ const cv=createCanvas(870,960);cv.getContext('2d').drawImage(baked,0,0,870,960);fs.writeFileSync(path.join(dir,key+'-preview.webp'),cv.toBuffer('image/webp',87));
  console.log('PASS baked full and preview',id);
 }
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -67,7 +67,22 @@ function build(paint=true){
 // Camera framing is computed from the same world positions as the characters.
 function resolveShotCamera(r,time,base,poses){
  const q={...base},focus=poses.find(a=>a.name===r.camera),follow=focus||(r.cameraFollow?poses.find(a=>a.motionActive):null);
- if(follow){q.pos=270-follow.x;q.dip+=(716-follow.y)*q.zoom;}
+ if(follow){
+  q.pos=270-follow.x;q.dip+=(716-follow.y)*q.zoom;
+  if(!focus&&follow.route&&r.layout.length===1&&['wide','push','slow_zoom','pull'].includes(r.camera)){
+   // Sample across a short interval instead of carrying state between frames.
+   // This keeps tracking identical after a seek and softens waypoint corners.
+   const atTime=dt=>{const u=reach10((time+dt-r.start-follow.moveDelay)/follow.moveDuration);return routePoint(follow.route,follow.route.length*u)};
+   const past=atTime(-.32),future=atTime(.32),ahead=atTime(.55);
+   const targetX=(past.x+follow.x*2+future.x)/4;
+   const targetY=(past.y+follow.y*2+future.y)/4;
+   const canPush=r.camera!=='wide';
+   if(canPush)q.zoom=1.35+(q.zoom-1)*.63;
+   q.pos=(270-targetX)*.89-(ahead.x-past.x)*.23;
+   const footLine=r.subtitleMode==='none'?816:714;
+   q.dip=footLine-472-(targetY-472)*q.zoom;
+  }
+ }
  // Baked plate covers [-165,705]. Never pan beyond its horizontal overscan.
  const maxPan=Math.max(0,435-270/q.zoom);q.pos=Math.max(-maxPan,Math.min(maxPan,q.pos));
  const up=Math.max(0,488*(q.zoom-1)),down=Math.max(0,472*(q.zoom-1));q.dip=Math.max(-up,Math.min(down,q.dip));
